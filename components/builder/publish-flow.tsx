@@ -31,8 +31,6 @@ type Props = {
   claimRef: string;
   /** A first-timer code already checked on the server (saved on this device, or used at an earlier checkout) */
   coupon: { code: string; percent: number } | null;
-  /** "Engagement" etc. when it isn't a wedding invitation */
-  occasion?: string;
 };
 
 type RzpResponse = { razorpay_payment_id: string; razorpay_order_id: string; razorpay_signature: string };
@@ -368,7 +366,7 @@ export function PublishFlow(p: Props) {
           </ul>
           <div className="mt-1 grid gap-1.5 border-t pt-3">
             <p className="flex items-baseline justify-between gap-3">
-              <span>Invitation{p.occasion ? ` · ${p.occasion}` : ""}</span>
+              <span>Invitation</span>
               <span className="lining-nums">
                 {p.prices.was > p.prices.base ? <s className="text-muted-foreground mr-1.5">{rupee(p.prices.was)}</s> : null}
                 {rupee(p.prices.base)}

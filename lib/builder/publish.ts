@@ -76,7 +76,7 @@ export async function completePayment(siteId: string, p: { amount: number; ref: 
     bought.includes("seal") ? "We'll make your wax seal and let you know on WhatsApp when it's on your invitation." : "",
     bought.includes("build") ? "We'll message you on WhatsApp to collect your details and photos, and build it for you." : "",
   ].filter(Boolean);
-  const extraLines = [s.occasion && s.occasion !== "wedding" ? `Occasion: ${s.occasion}` : "", s.coupon ? `First-timer code: ${s.coupon}` : "", cur !== "INR" ? `About ₹${Math.round(p.amount * INR_PER[cur]).toLocaleString("en-IN")}` : ""].filter(Boolean);
+  const extraLines = [s.coupon ? `First-timer code: ${s.coupon}` : "", cur !== "INR" ? `About ₹${Math.round(p.amount * INR_PER[cur]).toLocaleString("en-IN")}` : ""].filter(Boolean);
   if (s.lead_id && getLead(s.lead_id)) {
     updateLead(s.lead_id, { status: "booked", amount: Math.round(p.amount * INR_PER[cur]) });
     addEvent(s.lead_id, "builder", `Paid ${paid} (${p.method}${p.ref ? ` ${p.ref}` : ""}) and published ${url}`);

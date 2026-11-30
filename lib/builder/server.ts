@@ -7,7 +7,7 @@ import { isAdmin } from "@/lib/auth";
 import { builderUrl, publicWhatsApp, siteUrl } from "@/lib/config";
 import { ADDONS, parseAddons, totalFor, type AddonId, type Prices } from "@/lib/builder/addons";
 import { usableCoupon } from "@/lib/builder/offer";
-import { DEFAULT_PRICES, afterCoupon, isCurrency, isOccasion, occasionPrice, parsePriceLines, type Currency, type Occasion, type PriceRow } from "@/lib/money";
+import { DEFAULT_PRICES, afterCoupon, isCurrency, parsePriceLines, type Currency, type PriceRow } from "@/lib/money";
 import { getLang } from "@/lib/builder/locale";
 import { getSettings } from "@/lib/settings";
 import { BUILT_IN, trackSrc, type Track } from "@/lib/builder/music";
@@ -138,30 +138,29 @@ export function priceRow(cur: Currency = "INR"): PriceRow {
 }
 
 /** Prices for one design (its own publish price), or the simpler designs' price when no design is given,
-    in one currency and for one occasion (smaller occasions cost less to publish; add-ons cost the same). */
-export function prices(template?: string, cur: Currency = "INR", occasion: Occasion = "wedding"): Prices {
+    in one currency. One price covers every function on the invitation. */
+export function prices(template?: string, cur: Currency = "INR"): Prices {
   const s = getSettings();
   const r = priceRow(cur);
-  const wedding = template && findDesign(template) ? r.story : r.simple;
+  const base = template && findDesign(template) ? r.story : r.simple;
   const wasRaw = cur === "INR" ? String(s.builder_price_was ?? "").trim() : "";
-  // A crossed-out "original" price only shows when one is set in Admin, and only for weddings in rupees.
-  const was = wasRaw && occasion === "wedding" ? num(wasRaw, 0) : 0;
-  const p = { base: occasionPrice(wedding, occasion, cur), was, cur } as Prices;
+  // A crossed-out "original" price only shows when one is set in Admin, and only in rupees.
+  const was = wasRaw ? num(wasRaw, 0) : 0;
+  const p = { base, was, cur } as Prices;
   for (const a of ADDONS) p[a.id] = a.id === "build" ? num(s.addon_b_build, a.price) : r[a.id as keyof PriceRow];
   return p;
 }
 
-/** What publishing a site costs: in the currency they chose at checkout (or the one given), for its occasion,
+/** What publishing a site costs: in the currency they chose at checkout (or the one given),
     with its add-ons and first-timer code. `net` is what to charge. */
 export function siteDue(s: Site, o: { cur?: Currency; addons?: AddonId[]; coupon?: string | null } = {}) {
   const cur: Currency = o.cur ?? (isCurrency(s.currency) ? s.currency : "INR");
-  const occasion: Occasion = isOccasion(s.occasion) ? s.occasion : "wedding";
-  const pr = prices(s.template, cur, occasion);
+  const pr = prices(s.template, cur);
   const addons = o.addons ?? parseAddons(s.addons);
   const total = totalFor(pr, addons);
   const c = usableCoupon(o.coupon !== undefined ? o.coupon : s.coupon, s.id);
   const net = c ? afterCoupon(total, c.percent, cur) : total;
-  return { cur, occasion, prices: pr, addons, total, net, coupon: c ? { code: c.code, percent: c.percent } : null };
+  return { cur, prices: pr, addons, total, net, coupon: c ? { code: c.code, percent: c.percent } : null };
 }
 
 export type Support = { phone: string; hours: string; email: string; call: string };

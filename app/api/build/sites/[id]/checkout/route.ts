@@ -54,7 +54,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   const amount = due.net;
   const price = money(amount, cur);
   const extras = addons.map((a) => ADDONS.find((x) => x.id === a)!.title);
-  const what = [due.occasion !== "wedding" ? `Occasion: ${due.occasion}.` : "", extras.length ? `Add-ons: ${extras.join(", ")}.` : "", due.coupon ? `Code ${due.coupon.code} (${due.coupon.percent}% off ${money(due.total, cur)}).` : ""].filter(Boolean).join("\n");
+  const what = [extras.length ? `Add-ons: ${extras.join(", ")}.` : "", due.coupon ? `Code ${due.coupon.code} (${due.coupon.percent}% off ${money(due.total, cur)}).` : ""].filter(Boolean).join("\n");
 
   if (!razorpayReady()) {
     const first = !site.publish_requested_at;

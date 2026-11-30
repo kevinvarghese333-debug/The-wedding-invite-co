@@ -16,10 +16,9 @@ import { getSettings } from "@/lib/settings";
 import { startDesign } from "@/app/build/actions";
 import { builderUrl } from "@/lib/config";
 import { LANGS, type Key } from "@/lib/i18n/builder";
-import { OCCASIONS, isOccasion, money, type Occasion } from "@/lib/money";
-import type { Prices } from "@/lib/builder/addons";
+import { money } from "@/lib/money";
 
-type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ p?: string; o?: string }> };
+type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ p?: string }> };
 
 export async function generateMetadata({ params }: Props) {
   const { id } = await params;
@@ -58,14 +57,13 @@ const ON_IT: [Key, boolean][] = [
    the extras and one button that opens it for editing. */
 export default async function DesignPage({ params, searchParams }: Props) {
   const { id } = await params;
-  const { p: palette, o } = await searchParams;
+  const { p: palette } = await searchParams;
   const design = findDesign(id);
   const template = design ? undefined : findTemplate(id);
   const d = design ?? template;
   if (!d) notFound();
   const [base, root, t, cur, saved] = await Promise.all([getBase(), getRoot(), getT(), getCurrency(), savedOffer()]);
-  const occasion: Occasion = isOccasion(o) ? o : "wedding";
-  const pricesBy = Object.fromEntries(OCCASIONS.map((x) => [x, prices(d.id, cur, x)])) as Record<Occasion, Prices>;
+  const pr = prices(d.id, cur);
   const sup = support();
   const payLine = razorpayReady() ? t("pay_rzp") : cur === "INR" && getSettings().upi_id ? t("pay_upi") : t("pay_manual");
   const preview = `${root}/thumb/${d.id}?full=1${palette ? `&p=${encodeURIComponent(palette)}` : ""}`;
@@ -110,7 +108,7 @@ export default async function DesignPage({ params, searchParams }: Props) {
               {t("blurb_note") ? <p className="text-muted-foreground mt-1 text-xs italic">{t("blurb_note")}</p> : null}
             </div>
 
-            <DesignOrder pricesBy={pricesBy} initial={occasion} coupon={saved} payLine={payLine}>
+            <DesignOrder prices={pr} coupon={saved} payLine={payLine}>
               <div className="grid gap-8 sm:grid-cols-2">
                 <div>
                   <p className="at-label">{t("d_included")}</p>
@@ -158,7 +156,7 @@ export default async function DesignPage({ params, searchParams }: Props) {
                 <li key={k}>
                   <span className="heading text-primary text-[40px] leading-none lining-nums">0{i + 1}</span>
                   <span className="mt-3 block text-[17px] font-medium">{t(k)}</span>
-                  <span className="text-muted-foreground mt-1 block text-[15px]">{t(kd, { price: money(pricesBy[occasion].base, cur, t.lang) })}</span>
+                  <span className="text-muted-foreground mt-1 block text-[15px]">{t(kd, { price: money(pr.base, cur, t.lang) })}</span>
                 </li>
               ))}
             </ol>

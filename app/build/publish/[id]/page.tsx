@@ -35,7 +35,6 @@ export default async function PublishPage({ params }: { params: Promise<{ id: st
         names={d.names}
         prices={due.prices}
         coupon={due.coupon}
-        occasion={due.occasion === "wedding" ? undefined : t.occasion(due.occasion)}
         addons={addons}
         host={`${siteUrl().replace(/^https?:\/\//, "")}/i/`}
         initialSlug={slug}

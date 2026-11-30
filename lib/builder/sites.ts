@@ -36,7 +36,7 @@ export type Site = {
   addons: string | null; // JSON: add-ons chosen (before paying) or bought (after)
   links: string | null; // JSON: guest links
   live_until: string | null; // the invitation stays live until this date
-  occasion: string | null; // wedding, engagement, reception, save-the-date, haldi, mehndi (null: wedding)
+  occasion: string | null; // no longer used: one price covers every function
   currency: string | null; // what they pay (or paid) in; null: rupees
   coupon: string | null; // first-timer code used at checkout
 };
@@ -136,11 +136,10 @@ export function newSiteId() {
   return crypto.randomBytes(8).toString("base64url").replace(/[-_]/g, "x").slice(0, 10).toLowerCase();
 }
 
-export function createSite(templateId: string, ip: string, palette?: string, addons: string[] = [], occasion?: string) {
+export function createSite(templateId: string, ip: string, palette?: string, addons: string[] = []) {
   const id = newSiteId();
   const withAddons = () => {
     if (addons.length) setAddons(id, addons);
-    if (occasion && occasion !== "wedding") db().prepare("UPDATE sites SET occasion = ? WHERE id = ?").run(occasion, id);
   };
   const design = findDesign(templateId);
   if (design) {

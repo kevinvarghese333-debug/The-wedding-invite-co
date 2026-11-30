@@ -35,8 +35,8 @@ One Next.js app serves **two sites** from one Docker container on Kev's Hostinge
   MYR, HKD, CHF, SEK, NOK, DKK, JPY, ZAR. Picked by cookie `twic_cur`, else visitor country (`lib/geo.ts`, DB-IP
   Lite CSV downloaded monthly into `DATA_DIR/geo`, credited in the builder footer), else browser language, else INR.
   INR prices come from Admin → Settings; others from `DEFAULT_PRICES`, overridden by the `intl_prices` setting.
-  Engagement and reception cost 75% of the wedding price; save-the-date, haldi and mehndi 50%. Signature from
-  99 in EUR and GBP. Card payment in foreign currencies needs Razorpay international payments; until then the
+  One price covers every function (engagement to reception) on one invitation: no per-function prices
+  (Kev's call, 2026-11-30). Signature from 99 in EUR and GBP. Card payment in foreign currencies needs Razorpay international payments; until then the
   team arranges payment on WhatsApp.
 - First-timer offer (`lib/builder/offer.ts`, setting `first_offer`): bar above the builder header; names, WhatsApp
   and email (then an optional wedding date) give a 10% code like `TWIC-7KQ2MX` and a lead with source

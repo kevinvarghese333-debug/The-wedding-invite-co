@@ -113,22 +113,10 @@ export function parsePriceLines(text: string | undefined): Partial<Record<Curren
 
 export const priceLine = (c: Currency, r: PriceRow) => `${c} ${PRICE_KEYS.map((k) => `${k} ${r[k]}`).join(", ")}`;
 
-/* ---------- occasions ----------
-   Smaller occasions cost less to publish. Same designs; couples change the wording. */
+/* ---------- functions ----------
+   One price covers every function (engagement to reception) on one invitation. Names only, for the RSVP example. */
 export const OCCASIONS = ["wedding", "engagement", "reception", "save-the-date", "haldi", "mehndi"] as const;
 export type Occasion = (typeof OCCASIONS)[number];
-export const isOccasion = (v: unknown): v is Occasion => typeof v === "string" && (OCCASIONS as readonly string[]).includes(v);
-export const OCCASION_SHARE: Record<Occasion, number> = { wedding: 1, engagement: 0.75, reception: 0.75, "save-the-date": 0.5, haldi: 0.5, mehndi: 0.5 };
-
-/** A price that looks set by hand: ₹2,249 rather than ₹2,249.25, 229 kronor rather than 224.25. */
-export function nicePrice(x: number, c: Currency) {
-  if (c === "INR") return Math.max(99, Math.round((x + 1) / 50) * 50 - 1);
-  if (c === "JPY") return Math.max(100, Math.round(x / 100) * 100);
-  if (x >= 100) return Math.round((x + 1) / 10) * 10 - 1;
-  return Math.max(1, Math.round(x));
-}
-
-export const occasionPrice = (wedding: number, o: Occasion, c: Currency) => (o === "wedding" ? wedding : nicePrice(wedding * OCCASION_SHARE[o], c));
 
 /* ---------- amounts ---------- */
 /** Smallest unit per main unit, as payment gateways count it. Razorpay wants three-decimal currencies

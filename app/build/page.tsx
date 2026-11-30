@@ -13,7 +13,7 @@ import { getCurrency, getT } from "@/lib/builder/locale";
 import { offerOn, savedOffer } from "@/lib/builder/offer";
 import { OFFERED } from "@/lib/builder/addons";
 import { LANGS, type Key } from "@/lib/i18n/builder";
-import { OCCASIONS, money, type Occasion } from "@/lib/money";
+import { money, type Occasion } from "@/lib/money";
 import { builderUrl, siteUrl } from "@/lib/config";
 
 export async function generateMetadata() {
@@ -49,9 +49,7 @@ export default async function BuilderHome({ searchParams }: { searchParams: Prom
   const simple = prices(undefined, cur);
   const sup = support();
 
-  const priceBy = Object.fromEntries(
-    OCCASIONS.map((o) => [o, { story: prices(DESIGNS[0].id, cur, o).base, simple: prices(undefined, cur, o).base }]),
-  ) as Record<Occasion, { story: number; simple: number }>;
+  const priceBy = { story: prices(DESIGNS[0].id, cur).base, simple: simple.base };
   const items: CollectionItem[] = [
     ...DESIGNS.map((d) => ({ id: d.id, name: d.name, tags: d.tags, kind: "studio" as const, thumb: designThumb(d.id), photos: samplePhotoCount(d, d.sample) > 0 })),
     ...TEMPLATES.map((x) => ({

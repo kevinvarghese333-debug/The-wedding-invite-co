@@ -4,7 +4,6 @@ import * as React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useBase, useMoney, useRoot, useT } from "@/components/builder/base";
-import { OCCASIONS, type Occasion } from "@/lib/money";
 import { cn } from "@/lib/utils";
 
 export type CollectionItem = {
@@ -17,14 +16,13 @@ export type CollectionItem = {
   palettes?: { id: string; label: string; bg: string; accent: string; ink: string }[];
 };
 
-type PriceBy = Record<Occasion, { story: number; simple: number }>;
+type PriceBy = { story: number; simple: number };
 
-/* The gallery: occasion tabs (each with its starting price), style filters with counts, and tall phones
-   that play the real opening when you hover. Filters combine: "Christian" + "Floral" shows designs with both. */
+/* The gallery: style filters with counts, and tall phones that play the real opening when you hover.
+   Filters combine: "Christian" + "Floral" shows designs with both. One price covers every function. */
 export function Collection({ items, priceBy, was }: { items: CollectionItem[]; priceBy: PriceBy; was: number }) {
   const t = useT();
   const m = useMoney();
-  const [occ, setOcc] = React.useState<Occasion>("wedding");
   const [picked, setPicked] = React.useState<string[]>([]);
 
   const shown = items.filter((d) => picked.every((p) => d.tags.includes(p)));
@@ -40,29 +38,6 @@ export function Collection({ items, priceBy, was }: { items: CollectionItem[]; p
   return (
     <div>
       <div className="grid grid-cols-[minmax(0,1fr)] gap-7">
-        <div>
-          <p className="at-label">{t("occasion")}</p>
-          <div role="tablist" aria-label={t("occasion")} className="no-scrollbar -mx-4 mt-3 flex gap-0 overflow-x-auto border-b border-[#e2d6c8] px-4 sm:mx-0 sm:px-0">
-            {OCCASIONS.map((o) => (
-              <button
-                key={o}
-                type="button"
-                role="tab"
-                aria-selected={occ === o}
-                onClick={() => setOcc(o)}
-                className={cn(
-                  "-mb-px flex-none border-b-2 px-4 pt-1 pb-3 text-left transition-colors sm:px-5",
-                  occ === o ? "border-foreground text-foreground" : "text-muted-foreground hover:text-foreground border-transparent",
-                )}
-              >
-                <span className="block text-[12px] font-semibold tracking-[0.16em] whitespace-nowrap uppercase">{t.tag(o)}</span>
-                <span className="mt-0.5 block text-[13px] whitespace-nowrap lining-nums opacity-80">{t("from", { price: m(priceBy[o].simple) })}</span>
-              </button>
-            ))}
-          </div>
-          <p className="text-muted-foreground mt-3 text-sm">{t("occ_note")}</p>
-        </div>
-
         <div>
           <p className="at-label">{t("style")}</p>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -89,7 +64,7 @@ export function Collection({ items, priceBy, was }: { items: CollectionItem[]; p
       ) : (
         <div className="mt-5 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((d) => (
-            <Card key={d.id} d={d} occ={occ} price={d.kind === "studio" ? priceBy[occ].story : priceBy[occ].simple} was={occ === "wedding" ? was : 0} />
+            <Card key={d.id} d={d} price={d.kind === "studio" ? priceBy.story : priceBy.simple} was={was} />
           ))}
         </div>
       )}
@@ -117,7 +92,7 @@ function Chip({ on, onClick, disabled, children }: { on: boolean; onClick: () =>
 // The phone's screen is 228×470; the invitation renders at 390 wide and is scaled down to fit.
 const SCALE = 228 / 390;
 
-function Card({ d, occ, price, was }: { d: CollectionItem; occ: Occasion; price: number; was: number }) {
+function Card({ d, price, was }: { d: CollectionItem; price: number; was: number }) {
   const t = useT();
   const m = useMoney();
   const base = useBase();
@@ -126,7 +101,6 @@ function Card({ d, occ, price, was }: { d: CollectionItem; occ: Occasion; price:
   const [hover, setHover] = React.useState(false);
   const [loaded, setLoaded] = React.useState(false);
   const q = new URLSearchParams();
-  if (occ !== "wedding") q.set("o", occ);
   if (palette) q.set("p", palette);
   const href = `${base}/d/${d.id}${q.size ? `?${q}` : ""}`;
   const live = `${root}/thumb/${d.id}${palette ? `?p=${palette}` : ""}`;

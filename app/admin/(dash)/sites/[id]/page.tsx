@@ -36,7 +36,6 @@ export default async function SiteAdminPage({ params, searchParams }: Props) {
   const cash = (n: number | null) => money(n, due.cur);
   const rows: [string, React.ReactNode][] = [
     ["Design", t.name],
-    ["Occasion", due.occasion === "wedding" ? "Wedding" : due.occasion],
     ["Currency", due.cur],
     ["First-timer code", s.coupon ? `${s.coupon} (${due.coupon ? `${due.coupon.percent}% off` : "no longer valid"})` : "None"],
     ["Wedding", d.date ? fmtDate(d.date) : "Not set"],
