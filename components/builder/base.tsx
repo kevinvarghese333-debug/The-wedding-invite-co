@@ -39,5 +39,16 @@ export function BaseProvider({ children, ...v }: Partial<Ctx> & { base: string; 
     () => ({ base: v.base, root: v.root ?? v.base, lang: v.lang ?? "en", cur: v.cur ?? "INR", words: v.words ?? null, tags: v.tags ?? {} }),
     [v.base, v.root, v.lang, v.cur, v.words, v.tags],
   );
+  // The root layout is shared with the main site and stays static, so it always says lang="en".
+  // Builder pages set the page language here once loaded (the content div carries it from the server).
+  React.useEffect(() => {
+    if (!v.lang) return;
+    const el = document.documentElement;
+    const before = el.lang;
+    el.lang = v.lang;
+    return () => {
+      el.lang = before;
+    };
+  }, [v.lang]);
   return <BaseContext.Provider value={value}>{children}</BaseContext.Provider>;
 }
