@@ -90,7 +90,7 @@ export function StudioEditor({
   initial: Config;
   html: string;
   library: Track[];
-  price: number;
+  price: string;
 }) {
   const base = useBase();
   const [config, setConfig] = React.useState<Config>(initial);
@@ -240,7 +240,7 @@ export function StudioEditor({
         ) : (
           <Button size="sm" asChild>
             <Link href={`${base}/publish/${site.id}`} onClick={() => void ensureSaved()}>
-              <Sparkles /> Publish · ₹{price.toLocaleString("en-IN")}
+              <Sparkles /> Publish · {price}
             </Link>
           </Button>
         )}

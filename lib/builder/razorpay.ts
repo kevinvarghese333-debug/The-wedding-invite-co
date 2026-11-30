@@ -2,21 +2,24 @@
    signature before publishing. The webhook (order.paid) publishes too, in case the browser closes mid-way.
    Docs: https://razorpay.com/docs/payments/server-integration/nodejs/ */
 import crypto from "node:crypto";
+import { toMinor, type Currency } from "@/lib/money";
 
 export const razorpayReady = () => !!(process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET);
 export const razorpayKeyId = () => process.env.RAZORPAY_KEY_ID || "";
 
-export async function createRazorpayOrder(amountRupees: number, receipt: string, notes: Record<string, string>) {
+/** An order for `amount` in `currency` (main units: 29.5 dollars, 1999 rupees). Foreign currencies need
+    international payments switched on in the Razorpay dashboard. */
+export async function createRazorpayOrder(amount: number, currency: Currency, receipt: string, notes: Record<string, string>) {
   const auth = Buffer.from(`${process.env.RAZORPAY_KEY_ID}:${process.env.RAZORPAY_KEY_SECRET}`).toString("base64");
   const res = await fetch("https://api.razorpay.com/v1/orders", {
     method: "POST",
     headers: { Authorization: `Basic ${auth}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ amount: Math.round(amountRupees * 100), currency: "INR", receipt: receipt.slice(0, 40), notes }),
+    body: JSON.stringify({ amount: toMinor(amount, currency), currency, receipt: receipt.slice(0, 40), notes }),
     signal: AbortSignal.timeout(15_000),
   });
   const body = (await res.json().catch(() => ({}))) as { id?: string; amount?: number; error?: { description?: string } };
   if (!res.ok || !body.id) throw new Error(body.error?.description || `Razorpay returned ${res.status}`);
-  return { id: body.id, amount: body.amount ?? Math.round(amountRupees * 100) };
+  return { id: body.id, amount: body.amount ?? toMinor(amount, currency) };
 }
 
 function hmacHex(secret: string, payload: string) {

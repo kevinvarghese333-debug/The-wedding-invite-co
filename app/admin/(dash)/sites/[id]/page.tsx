@@ -8,12 +8,13 @@ import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { SiteBadge } from "@/components/admin/site-badge";
 import { expired, getSite, hasUnpublishedChanges, listRsvps, siteSummary, suggestSlug } from "@/lib/builder/sites";
-import { ADDONS, linkLimit, parseAddons, parseLinks, totalFor } from "@/lib/builder/addons";
+import { ADDONS, linkLimit, parseAddons, parseLinks } from "@/lib/builder/addons";
 import { findDesign } from "@/lib/builder/designs";
-import { editLink, liveUrl, prices } from "@/lib/builder/server";
+import { editLink, liveUrl, siteDue } from "@/lib/builder/server";
+import { money } from "@/lib/money";
 import { templateOrDefault } from "@/lib/builder/templates";
 import { deleteSiteAction, markPaidAction, publishChangesAction, revokeAction, setPlanAction, setSlugAction, setStatusAction } from "@/app/admin/site-actions";
-import { fmtDate, fmtDateTime, fmtPhone, rupees } from "@/lib/format";
+import { fmtDate, fmtDateTime, fmtPhone } from "@/lib/format";
 import { whatsappHref } from "@/lib/whatsapp";
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string; error?: string }> };
@@ -30,9 +31,14 @@ export default async function SiteAdminPage({ params, searchParams }: Props) {
   const slug = s.slug || suggestSlug(d, s.id);
   const addons = parseAddons(s.addons);
   const links = parseLinks(s.links, addons);
-  const pr = prices(s.template);
+  const due = siteDue(s);
+  const pr = due.prices;
+  const cash = (n: number | null) => money(n, due.cur);
   const rows: [string, React.ReactNode][] = [
     ["Design", t.name],
+    ["Occasion", due.occasion === "wedding" ? "Wedding" : due.occasion],
+    ["Currency", due.cur],
+    ["First-timer code", s.coupon ? `${s.coupon} (${due.coupon ? `${due.coupon.percent}% off` : "no longer valid"})` : "None"],
     ["Wedding", d.date ? fmtDate(d.date) : "Not set"],
     ["Contact", s.contact_name || "Not saved"],
     ["WhatsApp", s.phone ? <a key="w" className="underline underline-offset-4" href={`https://wa.me/${s.phone}`} target="_blank" rel="noopener">{fmtPhone(s.phone)}</a> : "Not saved"],
@@ -41,7 +47,7 @@ export default async function SiteAdminPage({ params, searchParams }: Props) {
     ["Last edited", fmtDateTime(s.updated_at)],
     ["Asked to publish", s.publish_requested_at ? fmtDateTime(s.publish_requested_at) : "No"],
     ["Says they paid", s.claim_ref ? `UTR ${s.claim_ref} · ${fmtDateTime(s.claimed_at)}` : "No"],
-    ["Paid", s.paid_at ? `${rupees(s.amount)} · ${s.payment_method}${s.payment_ref ? ` · ${s.payment_ref}` : ""} · ${fmtDateTime(s.paid_at)}` : "Not yet"],
+    ["Paid", s.paid_at ? `${cash(s.amount)} · ${s.payment_method}${s.payment_ref ? ` · ${s.payment_ref}` : ""} · ${fmtDateTime(s.paid_at)}` : "Not yet"],
     ["Add-ons", addons.length ? addons.map((a) => ADDONS.find((x) => x.id === a)!.title).join(", ") : "None"],
     ["Live until", s.live_until ? `${fmtDate(s.live_until)}${expired(s) ? " (ended)" : ""}` : s.paid_at ? "No end date" : "Starts when paid"],
     ["Guest links", `${links.length} of ${linkLimit(addons)}`],
@@ -110,8 +116,8 @@ export default async function SiteAdminPage({ params, searchParams }: Props) {
                   <Input id="m-slug" name="slug" defaultValue={slug} />
                 </div>
                 <div className="grid gap-1.5">
-                  <Label htmlFor="m-amount">Amount received (₹)</Label>
-                  <Input id="m-amount" name="amount" inputMode="numeric" defaultValue={String(totalFor(pr, addons))} />
+                  <Label htmlFor="m-amount">Amount received ({due.cur})</Label>
+                  <Input id="m-amount" name="amount" inputMode="decimal" defaultValue={String(due.net)} />
                 </div>
                 <div className="grid gap-1.5">
                   <Label htmlFor="m-method">How</Label>
@@ -171,7 +177,7 @@ export default async function SiteAdminPage({ params, searchParams }: Props) {
                       {a.title}
                       {a.offered === false ? <span className="text-muted-foreground"> (no longer offered)</span> : null}
                     </span>
-                    <span className="text-muted-foreground lining-nums">{rupees(pr[a.id])}</span>
+                    <span className="text-muted-foreground lining-nums">{cash(pr[a.id])}</span>
                   </label>
                 ))}
               </fieldset>

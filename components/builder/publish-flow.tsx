@@ -7,10 +7,11 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useBase } from "@/components/builder/base";
+import { useBase, useLocale } from "@/components/builder/base";
 import { AddonPicker } from "@/components/builder/funnel";
 import { ADDONS, totalFor, type AddonId, type Prices } from "@/lib/builder/addons";
 import { cn } from "@/lib/utils";
+import { afterCoupon, money } from "@/lib/money";
 
 type Props = {
   siteId: string;
@@ -28,6 +29,10 @@ type Props = {
   razorpay: boolean;
   upi: { id: string; name: string; uri: string; qr: string; note: string } | null;
   claimRef: string;
+  /** A first-timer code already checked on the server (saved on this device, or used at an earlier checkout) */
+  coupon: { code: string; percent: number } | null;
+  /** "Engagement" etc. when it isn't a wedding invitation */
+  occasion?: string;
 };
 
 type RzpResponse = { razorpay_payment_id: string; razorpay_order_id: string; razorpay_signature: string };
@@ -49,10 +54,11 @@ function loadCheckout() {
   });
 }
 
-const rupee = (n: number) => `₹${n.toLocaleString("en-IN")}`;
-
 export function PublishFlow(p: Props) {
   const base = useBase();
+  const { lang } = useLocale();
+  const cur = p.prices.cur;
+  const rupee = (n: number) => money(n, cur, lang);
   const [slug, setSlug] = React.useState(p.initialSlug);
   const [slugState, setSlugState] = React.useState<{ ok: boolean; problem?: string; checking?: boolean }>({ ok: true });
   const [f, setF] = React.useState(p.contact);
@@ -63,7 +69,38 @@ export function PublishFlow(p: Props) {
   const [copied, setCopied] = React.useState(false);
   const [addons, setAddons] = React.useState<AddonId[]>(p.addons);
   const [upi, setUpi] = React.useState(p.upi);
+  const [code, setCode] = React.useState(p.coupon?.code ?? "");
+  const [coupon, setCoupon] = React.useState(p.coupon);
+  const [codeState, setCodeState] = React.useState<"" | "checking" | "bad">("");
   const total = totalFor(p.prices, addons);
+  const net = coupon ? afterCoupon(total, coupon.percent, cur) : total;
+
+  // Check a typed first-timer code.
+  const checked = React.useRef(p.coupon?.code ?? "");
+  React.useEffect(() => {
+    const c = code.trim().toUpperCase();
+    if (c === checked.current) return;
+    if (!c) {
+      checked.current = "";
+      setCoupon(null);
+      setCodeState("");
+      return;
+    }
+    setCodeState("checking");
+    const id = setTimeout(async () => {
+      checked.current = c;
+      const r = await fetch(`/api/build/offer?code=${encodeURIComponent(c)}&site=${p.siteId}`).catch(() => null);
+      const j = r ? await r.json().catch(() => null) : null;
+      if (j?.ok) {
+        setCoupon({ code: j.code, percent: j.percent });
+        setCodeState("");
+      } else {
+        setCoupon(null);
+        setCodeState("bad");
+      }
+    }, 400);
+    return () => clearTimeout(id);
+  }, [code, p.siteId]);
 
   React.useEffect(() => {
     if (stage !== "form") return;
@@ -82,7 +119,7 @@ export function PublishFlow(p: Props) {
     setError("");
     setErrors({});
     setStage("paying");
-    const r = await fetch(`/api/build/sites/${p.siteId}/checkout`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ slug, ...f, addons }) });
+    const r = await fetch(`/api/build/sites/${p.siteId}/checkout`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ slug, ...f, addons, currency: cur, coupon: coupon?.code ?? null }) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.ok) {
       setStage("form");
@@ -189,13 +226,13 @@ export function PublishFlow(p: Props) {
           </Card>
         ) : stage === "manual" ? (
           upi ? (
-            <UpiPay siteId={p.siteId} price={total} url={url} upi={upi} email={f.email} claimRef={p.claimRef} askUs={askUs} onChangeLink={() => setStage("form")} />
+            <UpiPay siteId={p.siteId} price={net} url={url} upi={upi} email={f.email} claimRef={p.claimRef} askUs={askUs} onChangeLink={() => setStage("form")} />
           ) : (
             <Card className="gap-5 p-7">
               <div>
                 <h1 className="heading text-4xl">Almost there.</h1>
                 <p className="text-muted-foreground mt-2">
-                  Message us on WhatsApp and we&apos;ll send you the payment details for {rupee(total)}. We publish it as soon as the payment arrives, usually within the hour, and email you when it&apos;s live.
+                  Message us on WhatsApp and we&apos;ll send you the payment details for {rupee(net)}. We publish it as soon as the payment arrives, usually within the hour, and email you when it&apos;s live.
                 </p>
               </div>
               <div className="bg-muted rounded-lg border p-4 text-sm">
@@ -273,7 +310,22 @@ export function PublishFlow(p: Props) {
                 <h2 className="font-semibold">3. Anything extra? (optional)</h2>
                 <p className="text-muted-foreground mt-1 text-sm">Every plan already has 3 guest links that show different functions to different guests.</p>
               </div>
-              <AddonPicker prices={p.prices} initial={p.addons} onChange={setAddons} mode="publish" />
+              <AddonPicker prices={p.prices} initial={p.addons} onChange={setAddons} mode="publish" coupon={coupon} />
+            </Card>
+            <Card className="gap-3 p-6">
+              <Label htmlFor="p-code" className="font-semibold">First-timer code (optional)</Label>
+              <Input id="p-code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="TWIC-XXXXXX" autoCapitalize="characters" autoComplete="off" spellCheck={false} className="max-w-xs font-mono tracking-wider" aria-describedby="p-code-msg" />
+              <p id="p-code-msg" role="status" className={cn("text-xs", coupon ? "text-[#2F4A2E]" : codeState === "bad" ? "text-destructive" : "text-muted-foreground")}>
+                {coupon ? (
+                  <><Check className="mr-1 inline size-3" />{coupon.percent}% off applied</>
+                ) : codeState === "checking" ? (
+                  "Checking…"
+                ) : codeState === "bad" ? (
+                  "That code isn't valid, or it's been used already."
+                ) : (
+                  "Got a code for 10% off? Enter it here."
+                )}
+              </p>
             </Card>
             <Card className="gap-4 p-6">
               <h2 className="font-semibold">4. Pay and publish</h2>
@@ -283,10 +335,17 @@ export function PublishFlow(p: Props) {
                 </p>
               ) : null}
               <Button type="submit" size="lg" disabled={stage === "paying" || !slugState.ok}>
-                {stage === "paying" ? <Loader2 className="animate-spin" /> : <Lock />} {p.razorpay ? `Pay ${rupee(total)} and publish` : `Continue to pay ${rupee(total)}`}
+                {stage === "paying" ? <Loader2 className="animate-spin" /> : <Lock />} {p.razorpay ? `Pay ${rupee(net)} and publish` : `Continue to pay ${rupee(net)}`}
               </Button>
               <p className="text-muted-foreground text-xs">
-                {p.razorpay ? "UPI, cards and net banking through Razorpay." : "Pay by UPI from any app: Google Pay, PhonePe, Paytm or BHIM."} One-time payment, no subscription.
+                {p.razorpay
+                  ? cur === "INR"
+                    ? "UPI, cards and net banking through Razorpay."
+                    : "Secure card payment through Razorpay."
+                  : cur === "INR" && p.upi
+                    ? "Pay by UPI from any app: Google Pay, PhonePe, Paytm or BHIM."
+                    : "We send you the payment details on WhatsApp."}{" "}
+                One-time payment, no subscription.
               </p>
             </Card>
           </form>
@@ -309,7 +368,7 @@ export function PublishFlow(p: Props) {
           </ul>
           <div className="mt-1 grid gap-1.5 border-t pt-3">
             <p className="flex items-baseline justify-between gap-3">
-              <span>Invitation</span>
+              <span>Invitation{p.occasion ? ` · ${p.occasion}` : ""}</span>
               <span className="lining-nums">
                 {p.prices.was > p.prices.base ? <s className="text-muted-foreground mr-1.5">{rupee(p.prices.was)}</s> : null}
                 {rupee(p.prices.base)}
@@ -322,15 +381,25 @@ export function PublishFlow(p: Props) {
               </p>
             ))}
           </div>
+          {coupon ? (
+            <p className="text-primary flex items-baseline justify-between gap-3">
+              <span>
+                {coupon.code} · {coupon.percent}% off
+              </span>
+              <span className="lining-nums">-{rupee(Math.round((total - net) * 100) / 100)}</span>
+            </p>
+          ) : null}
           <p className="flex items-baseline justify-between border-t pt-3">
             <span>Total</span>
-            <span className="heading text-2xl font-semibold lining-nums">{rupee(total)}</span>
+            <span className="heading text-2xl font-semibold lining-nums">{rupee(net)}</span>
           </p>
         </Card>
       </aside>
     </div>
   );
 }
+
+const inr = (n: number) => money(n, "INR");
 
 /* Paying by UPI to the studio's own account: QR with the amount filled in, a phone button, then the transaction ID. */
 function UpiPay({
@@ -404,11 +473,11 @@ function UpiPay({
   return (
     <Card className="gap-6 p-7">
       <div>
-        <h1 className="heading text-4xl">Pay {rupee(price)} by UPI</h1>
+        <h1 className="heading text-4xl">Pay {inr(price)} by UPI</h1>
         <p className="text-muted-foreground mt-2">Scan the code with any UPI app, or tap the button on your phone. The amount is already filled in.</p>
       </div>
       <div className="grid items-center gap-6 sm:grid-cols-[208px_1fr]">
-        <div className="mx-auto w-52 rounded-xl border bg-white p-2 shadow-sm sm:mx-0 [&_svg]:block [&_svg]:h-auto [&_svg]:w-full" role="img" aria-label={`UPI QR code to pay ${rupee(price)} to ${upi.name || upi.id}`} dangerouslySetInnerHTML={{ __html: upi.qr }} />
+        <div className="mx-auto w-52 rounded-xl border bg-white p-2 shadow-sm sm:mx-0 [&_svg]:block [&_svg]:h-auto [&_svg]:w-full" role="img" aria-label={`UPI QR code to pay ${inr(price)} to ${upi.name || upi.id}`} dangerouslySetInnerHTML={{ __html: upi.qr }} />
         <dl className="grid gap-3 text-sm">
           {upi.name ? (
             <div>
@@ -427,7 +496,7 @@ function UpiPay({
           </div>
           <div>
             <dt className="text-muted-foreground">Amount</dt>
-            <dd className="heading text-2xl font-semibold lining-nums">{rupee(price)}</dd>
+            <dd className="heading text-2xl font-semibold lining-nums">{inr(price)}</dd>
           </div>
           <Button asChild className="sm:hidden">
             <a href={upi.uri}>Pay with a UPI app</a>

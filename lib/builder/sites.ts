@@ -7,6 +7,7 @@ import { normalize, type InviteData } from "@/lib/builder/types";
 import { templateOrDefault } from "@/lib/builder/templates";
 import { findDesign, type Config } from "@/lib/builder/designs";
 import { cleanConfig, startingConfig, studioSummary } from "@/lib/builder/studio";
+import { INR_PER, isCurrency, type Currency } from "@/lib/money";
 
 export type SiteStatus = "draft" | "live" | "paused";
 export type Site = {
@@ -35,6 +36,9 @@ export type Site = {
   addons: string | null; // JSON: add-ons chosen (before paying) or bought (after)
   links: string | null; // JSON: guest links
   live_until: string | null; // the invitation stays live until this date
+  occasion: string | null; // wedding, engagement, reception, save-the-date, haldi, mehndi (null: wedding)
+  currency: string | null; // what they pay (or paid) in; null: rupees
+  coupon: string | null; // first-timer code used at checkout
 };
 
 export type Rsvp = {
@@ -50,7 +54,7 @@ export type Rsvp = {
   via: string | null; // which guest link the reply came through
 };
 
-export type Order = { id: string; site_id: string; amount: number; status: "created" | "paid"; payment_id: string | null; created_at: string; paid_at: string | null };
+export type Order = { id: string; site_id: string; amount: number; currency: string | null; status: "created" | "paid"; payment_id: string | null; created_at: string; paid_at: string | null };
 export type LibraryTrack = { id: string; title: string; by: string; file: string; created_at: string };
 
 let ready = false;
@@ -116,7 +120,9 @@ function db() {
     const cols = (d.prepare("PRAGMA table_info(sites)").all() as { name: string }[]).map((c) => c.name);
     if (!cols.includes("claim_ref")) d.exec("ALTER TABLE sites ADD COLUMN claim_ref TEXT");
     if (!cols.includes("claimed_at")) d.exec("ALTER TABLE sites ADD COLUMN claimed_at TEXT");
-    for (const c of ["addons", "links", "live_until"]) if (!cols.includes(c)) d.exec(`ALTER TABLE sites ADD COLUMN ${c} TEXT`);
+    for (const c of ["addons", "links", "live_until", "occasion", "currency", "coupon"]) if (!cols.includes(c)) d.exec(`ALTER TABLE sites ADD COLUMN ${c} TEXT`);
+    const ocols = (d.prepare("PRAGMA table_info(site_orders)").all() as { name: string }[]).map((c) => c.name);
+    if (!ocols.includes("currency")) d.exec("ALTER TABLE site_orders ADD COLUMN currency TEXT");
     const rcols = (d.prepare("PRAGMA table_info(site_rsvps)").all() as { name: string }[]).map((c) => c.name);
     if (!rcols.includes("via")) d.exec("ALTER TABLE site_rsvps ADD COLUMN via TEXT");
   }
@@ -130,9 +136,12 @@ export function newSiteId() {
   return crypto.randomBytes(8).toString("base64url").replace(/[-_]/g, "x").slice(0, 10).toLowerCase();
 }
 
-export function createSite(templateId: string, ip: string, palette?: string, addons: string[] = []) {
+export function createSite(templateId: string, ip: string, palette?: string, addons: string[] = [], occasion?: string) {
   const id = newSiteId();
-  const withAddons = () => addons.length && setAddons(id, addons);
+  const withAddons = () => {
+    if (addons.length) setAddons(id, addons);
+    if (occasion && occasion !== "wedding") db().prepare("UPDATE sites SET occasion = ? WHERE id = ?").run(occasion, id);
+  };
   const design = findDesign(templateId);
   if (design) {
     db().prepare("INSERT INTO sites (id, template, data, ip) VALUES (?, ?, ?, ?)").run(id, design.id, JSON.stringify(startingConfig(design)), ip);
@@ -270,7 +279,7 @@ export function claimPayment(id: string, ref: string) {
 }
 
 /** Marks the site paid and puts the current design live. Safe to call twice. */
-export function markPaid(id: string, p: { amount: number; ref: string; method: "razorpay" | "manual" | "free"; addons?: string[] }) {
+export function markPaid(id: string, p: { amount: number; ref: string; method: "razorpay" | "manual" | "free"; addons?: string[]; currency?: string }) {
   const s = getSite(id);
   if (!s) return undefined;
   if (s.paid_at) return s;
@@ -280,10 +289,15 @@ export function markPaid(id: string, p: { amount: number; ref: string; method: "
   until.setFullYear(until.getFullYear() + (addons.includes("year") ? 2 : 1)); // a year live, two with the add-on
   db()
     .prepare(
-      "UPDATE sites SET paid_at = ?, amount = ?, payment_ref = ?, payment_method = ?, status = 'live', live_data = data, published_at = COALESCE(published_at, ?), addons = ?, live_until = COALESCE(live_until, ?), updated_at = ? WHERE id = ?"
+      "UPDATE sites SET paid_at = ?, amount = ?, currency = COALESCE(?, currency), payment_ref = ?, payment_method = ?, status = 'live', live_data = data, published_at = COALESCE(published_at, ?), addons = ?, live_until = COALESCE(live_until, ?), updated_at = ? WHERE id = ?"
     )
-    .run(t, p.amount, p.ref, p.method, t, JSON.stringify(addons), until.toISOString().slice(0, 10), t, id);
+    .run(t, p.amount, p.currency ?? null, p.ref, p.method, t, JSON.stringify(addons), until.toISOString().slice(0, 10), t, id);
   return getSite(id);
+}
+
+/** What they'll pay in, and the first-timer code they're using, set at checkout. */
+export function setCheckout(id: string, c: { currency: string; coupon: string | null }) {
+  db().prepare("UPDATE sites SET currency = ?, coupon = ? WHERE id = ? AND paid_at IS NULL").run(c.currency, c.coupon, id);
 }
 
 /** Add-ons chosen before paying (from the design page or the publish page). Locked once paid, except from Admin. */
@@ -361,14 +375,17 @@ export function siteStats() {
     live: one("SELECT COUNT(*) n FROM sites WHERE paid_at IS NOT NULL"),
     requested: one("SELECT COUNT(*) n FROM sites WHERE paid_at IS NULL AND publish_requested_at IS NOT NULL"),
     claimed: one("SELECT COUNT(*) n FROM sites WHERE paid_at IS NULL AND claim_ref IS NOT NULL"),
-    revenue: one("SELECT SUM(amount) n FROM sites WHERE paid_at IS NOT NULL"),
+    revenue: (db().prepare("SELECT amount, currency FROM sites WHERE paid_at IS NOT NULL AND amount IS NOT NULL").all() as { amount: number; currency: string | null }[]).reduce(
+      (n, r) => n + Math.round(r.amount * (INR_PER[(isCurrency(r.currency) ? r.currency : "INR") as Currency] ?? 1)),
+      0
+    ),
     thisWeek: one(`SELECT COUNT(*) n FROM sites WHERE created_at >= '${new Date(Date.now() - 7 * 86_400_000).toISOString()}'`),
   };
 }
 
 /* ---------- payments ---------- */
-export function addOrder(o: { id: string; site_id: string; amount: number }) {
-  db().prepare("INSERT OR IGNORE INTO site_orders (id, site_id, amount) VALUES (?, ?, ?)").run(o.id, o.site_id, o.amount);
+export function addOrder(o: { id: string; site_id: string; amount: number; currency: string }) {
+  db().prepare("INSERT OR IGNORE INTO site_orders (id, site_id, amount, currency) VALUES (?, ?, ?, ?)").run(o.id, o.site_id, o.amount, o.currency);
 }
 
 export function getOrder(id: string): Order | undefined {

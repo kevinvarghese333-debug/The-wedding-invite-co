@@ -22,6 +22,6 @@ export async function POST(req: Request) {
   const order = getOrder(orderId);
   if (!order || !pay?.id) return new Response("unknown order");
   markOrderPaid(order.id, pay.id);
-  await completePayment(order.site_id, { amount: order.amount, ref: pay.id, method: "razorpay" });
+  await completePayment(order.site_id, { amount: order.amount, currency: order.currency, ref: pay.id, method: "razorpay" });
   return new Response("ok");
 }

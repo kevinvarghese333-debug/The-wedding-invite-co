@@ -6,10 +6,12 @@ import { Button } from "@/components/ui/button";
 import { BuilderHeader } from "@/components/builder/header";
 import { GuestLinksEditor } from "@/components/builder/guest-links";
 import { getSite, siteSummary } from "@/lib/builder/sites";
-import { canEdit, getBase, liveUrl, prices, siteEvents } from "@/lib/builder/server";
+import { canEdit, getBase, liveUrl, siteDue, siteEvents } from "@/lib/builder/server";
+import { getCurrency } from "@/lib/builder/locale";
+import { money } from "@/lib/money";
 import { linkLimit, parseAddons, parseLinks } from "@/lib/builder/addons";
 import { publicWhatsApp } from "@/lib/config";
-import { rupees } from "@/lib/format";
+
 
 export const metadata = { title: "Guest links", robots: { index: false } };
 
@@ -21,12 +23,13 @@ export default async function LinksPage({ params }: { params: Promise<{ id: stri
   const addons = parseAddons(site.addons);
   const personal = addons.includes("links");
   const d = siteSummary(site);
-  const price = prices().links;
+  const cur = await getCurrency();
+  const price = money(siteDue(site, { cur }).prices.links, cur);
   const upsell = (
     <Card className="bg-clay-soft/60 gap-2 p-5">
       <p className="font-semibold">Want a personal link for every guest?</p>
       <p className="text-muted-foreground text-sm">
-        Up to 50 separate links, each opening with &ldquo;Dear Sharma family&rdquo; and showing only the functions you choose for them. {rupees(price)}.
+        Up to 50 separate links, each opening with &ldquo;Dear Sharma family&rdquo; and showing only the functions you choose for them. {price}.
       </p>
       {site.paid_at ? (
         <Button variant="outline" size="sm" className="justify-self-start" asChild>

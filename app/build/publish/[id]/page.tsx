@@ -1,9 +1,12 @@
 import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
 import { BuilderHeader } from "@/components/builder/header";
 import { PublishFlow } from "@/components/builder/publish-flow";
 import { getSite, siteSummary, suggestSlug } from "@/lib/builder/sites";
-import { canEdit, getBase, liveUrl, prices } from "@/lib/builder/server";
-import { isOffered, parseAddons, totalFor } from "@/lib/builder/addons";
+import { canEdit, getBase, liveUrl, siteDue } from "@/lib/builder/server";
+import { isOffered, parseAddons } from "@/lib/builder/addons";
+import { getCurrency, getT } from "@/lib/builder/locale";
+import { OFFER_COOKIE } from "@/lib/builder/offer";
 import { publicWhatsApp, siteUrl } from "@/lib/config";
 import { razorpayReady } from "@/lib/builder/razorpay";
 import { upiPayment } from "@/lib/builder/upi";
@@ -17,17 +20,22 @@ export default async function PublishPage({ params }: { params: Promise<{ id: st
   if (!site || !(await canEdit(site))) redirect(`${base}/edit/${id}`);
   const d = siteSummary(site);
   const slug = site.slug || suggestSlug(d, site.id);
-  const pr = prices(site.template);
   const addons = parseAddons(site.addons).filter(isOffered);
+  // Prices in the currency the header shows, with a code saved on this device or used at an earlier checkout.
+  const saved = (await cookies()).get(OFFER_COOKIE)?.value;
+  const due = siteDue(site, { cur: await getCurrency(), addons, coupon: site.coupon || saved || null });
+  const t = await getT();
   const rzp = razorpayReady();
-  const upi = rzp ? null : await upiPayment(totalFor(pr, addons), site.id);
+  const upi = rzp || due.cur !== "INR" ? null : await upiPayment(due.net, site.id);
   return (
     <div className="bg-muted min-h-dvh">
       <BuilderHeader base={base} />
       <PublishFlow
         siteId={site.id}
         names={d.names}
-        prices={pr}
+        prices={due.prices}
+        coupon={due.coupon}
+        occasion={due.occasion === "wedding" ? undefined : t.occasion(due.occasion)}
         addons={addons}
         host={`${siteUrl().replace(/^https?:\/\//, "")}/i/`}
         initialSlug={slug}

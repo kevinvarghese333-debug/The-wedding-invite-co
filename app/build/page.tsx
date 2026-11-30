@@ -1,216 +1,359 @@
-import { CalendarHeart, Check, Images, MapPin, Music2, Palette, Send, Sparkles } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { ArrowRight, CalendarHeart, Check, Download, Images, Link2, MapPin, Send, Sparkles } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { BuilderFooter, BuilderHeader } from "@/components/builder/header";
-import { TemplateCard } from "@/components/builder/template-card";
-import { StudioCard } from "@/components/builder/studio-card";
+import { OfferBar } from "@/components/builder/offer";
+import { Collection, type CollectionItem } from "@/components/builder/collection";
+import { LangDemo } from "@/components/builder/lang-demo";
+import { HelpStrip } from "@/components/builder/help-strip";
 import { DESIGNS, designThumb } from "@/lib/builder/designs";
 import { TEMPLATES } from "@/lib/builder/templates";
-import { getBase, simplePrice, storyPrice, support } from "@/lib/builder/server";
-import { SupportSection } from "@/components/builder/support";
-import { builderUrl, publicWhatsApp, siteUrl } from "@/lib/config";
-import { whatsappHref } from "@/lib/whatsapp";
-import { rupees } from "@/lib/format";
+import { samplePhotoCount } from "@/lib/builder/studio";
+import { getBase, priceRow, prices, support } from "@/lib/builder/server";
+import { getCurrency, getT } from "@/lib/builder/locale";
+import { offerOn, savedOffer } from "@/lib/builder/offer";
+import { OFFERED } from "@/lib/builder/addons";
+import { LANGS, type Key } from "@/lib/i18n/builder";
+import { OCCASIONS, money, type Occasion } from "@/lib/money";
+import { builderUrl, siteUrl } from "@/lib/config";
 
-export function generateMetadata() {
+export async function generateMetadata() {
+  const t = await getT();
+  const home = builderUrl();
   return {
-    title: { absolute: "Wedding Invitation Website Maker · The Wedding Invite Co." },
-    alternates: { canonical: builderUrl() },
+    title: { absolute: `${t("meta_title")} · The Wedding Invite Co.` },
+    description: t("hero_text"),
+    alternates: {
+      canonical: t.lang === "en" ? home : `${home}/${t.lang}`,
+      languages: { ...Object.fromEntries(LANGS.map((l) => [l, l === "en" ? home : `${home}/${l}`])), "x-default": home },
+    },
   };
 }
 
-const INCLUDED: [React.ReactNode, string, string][] = [
-  [<Sparkles key="a" />, "An opening guests tap", "Temple doors, a sealed envelope or a night sky, before the invitation unfolds."],
-  [<CalendarHeart key="b" />, "Every celebration", "Haldi to reception, each with its time, venue and an add-to-calendar button."],
-  [<MapPin key="c" />, "Directions in a tap", "Paste a Google Maps link, or we find the venue for you."],
-  [<Send key="d" />, "RSVPs in one list", "Guests reply on the invitation. You see who's coming, per celebration."],
-  [<Images key="e" />, "Your photos and story", "A cover photo, chapters of how you met, and a gallery."],
-  [<Music2 key="f" />, "Music", "Pick a track or upload your own song. It plays when guests open the invitation."],
-  [<Palette key="g" />, "Your colours and fonts", "Change the colours, the font for your names and the text size."],
+const INCLUDED: [React.ReactNode, Key][] = [
+  [<Sparkles key="1" />, "inc1"],
+  [<CalendarHeart key="2" />, "inc2"],
+  [<MapPin key="3" />, "inc3"],
+  [<Send key="4" />, "inc4"],
+  [<Images key="5" />, "inc5"],
+  [<Link2 key="6" />, "inc6"],
 ];
 
-const FAQ: [string, string][] = [
-  ["Do I pay before I start?", "No. Designing is free and needs no account. You pay once, only when you're happy and want to share it with your guests."],
-  ["Can I change things after it's live?", "Yes, as often as you like until the wedding. Edit, then press \"Update live invitation\". Your link stays the same."],
-  ["Do guests need to install anything?", "No. It's a normal link that opens in the phone's browser, straight from WhatsApp."],
-  ["Can it be in Malayalam?", "Yes. Type in Malayalam anywhere, and pick a Malayalam font in Style for the whole invitation."],
-  ["Can I use our own song?", "Yes. Upload an MP3 in the Music tab. Please only use music you have the right to share."],
-  ["Is it private?", "Your draft is visible only to you. Once live, anyone with the link can open it, and it's hidden from Google."],
-  ["What if I get stuck?", "Message us on WhatsApp. We can also design the whole thing for you, from ₹4,999."],
-];
+const HERO_PHONES = ["fort-gates", "lotus-pond", "four-laavan"];
+
+const wrap = "mx-auto w-full max-w-6xl px-4 sm:px-6";
 
 export default async function BuilderHome({ searchParams }: { searchParams: Promise<{ busy?: string }> }) {
-  const base = await getBase();
-  const price = simplePrice();
-  const story = storyPrice();
+  const [base, t, cur, saved, sp] = await Promise.all([getBase(), getT(), getCurrency(), savedOffer(), searchParams]);
+  const m = (n: number) => money(n, cur, t.lang);
+  const row = priceRow(cur);
+  const simple = prices(undefined, cur);
   const sup = support();
-  const sp = await searchParams;
-  const wrap = "mx-auto w-full max-w-6xl px-4 sm:px-6";
+
+  const priceBy = Object.fromEntries(
+    OCCASIONS.map((o) => [o, { story: prices(DESIGNS[0].id, cur, o).base, simple: prices(undefined, cur, o).base }]),
+  ) as Record<Occasion, { story: number; simple: number }>;
+  const items: CollectionItem[] = [
+    ...DESIGNS.map((d) => ({ id: d.id, name: d.name, tags: d.tags, kind: "studio" as const, thumb: designThumb(d.id), photos: samplePhotoCount(d, d.sample) > 0 })),
+    ...TEMPLATES.map((x) => ({
+      id: x.id,
+      name: x.name,
+      tags: x.tags,
+      kind: "simple" as const,
+      photos: x.tags.includes("Photo"),
+      palettes: x.palettes.map(({ id, label, bg, accent, ink }) => ({ id, label, bg, accent, ink })),
+    })),
+  ];
+
   return (
-    <div className="min-h-dvh">
+    <div className="atelier min-h-dvh">
+      <OfferBar on={offerOn()} saved={saved} />
       <BuilderHeader base={base} active="designs" />
       <main>
-        <section className="border-b py-[clamp(48px,7vw,96px)]">
-          <div className={`${wrap} grid items-center gap-10 text-center`}>
-            <div className="mx-auto max-w-3xl">
-              <Badge variant="clay">Do it yourself · from {rupees(price)}</Badge>
-              <h1 className="heading mt-5 text-[clamp(42px,6.4vw,80px)] leading-[0.98] text-balance">
-                Make your wedding invitation website, <em className="text-clay-ink font-normal">yourself.</em>
+        {/* ---------- hero ---------- */}
+        <section className="overflow-hidden border-b border-[#e9dfd3]">
+          <div className={`${wrap} grid items-center gap-12 py-[clamp(48px,7vw,104px)] lg:grid-cols-[1.05fr_1fr]`}>
+            <div className="max-lg:text-center">
+              <p className="at-label rise">{t("hero_label")}</p>
+              <h1 className="heading rise d1 mt-5 text-[clamp(44px,6.6vw,86px)] leading-[0.98] text-balance">
+                {t("hero_a")} <em className="text-primary">{t("hero_b")}</em>
               </h1>
-              <p className="text-muted-foreground mx-auto mt-5 max-w-2xl text-[17px] text-pretty">
-                Pick a design, type your names, events and story, add photos and music, and watch it change as you go. Designing is free. You pay once, only when you&apos;re ready to send it: {rupees(story)} for our studio designs with a story line, {rupees(price)} for the simpler ones.
-              </p>
-              <div className="mt-7 flex flex-wrap justify-center gap-3">
-                <Button size="lg" asChild>
-                  <a href="#designs">Choose a design</a>
-                </Button>
-                <Button size="lg" variant="outline" asChild>
-                  <a href={`${base}/mine`}>Continue my design</a>
-                </Button>
+              <p className="text-muted-foreground rise d2 mt-6 max-w-xl text-[17px] text-pretty max-lg:mx-auto">{t("hero_text")}</p>
+              <div className="rise d3 mt-8 flex flex-wrap gap-3 max-lg:justify-center">
+                <a href="#designs" className="at-btn">
+                  {t("browse")} <ArrowRight aria-hidden />
+                </a>
+                <a href={`${base}/mine`} className="at-btn-line">
+                  {t("continue_mine")}
+                </a>
               </div>
-              <ul className="text-muted-foreground mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
-                {["Free to design, no account", "Pay once, only to publish", "Change it any time until the wedding"].map((t) => (
-                  <li key={t} className="flex items-center gap-2">
-                    <Check className="text-sage size-4" strokeWidth={2.4} aria-hidden />
-                    {t}
-                  </li>
-                ))}
-              </ul>
+              <p className="rise d3 mt-5 text-[15px] lining-nums">
+                <span className="font-medium">{t("from", { price: m(simple.base) })}</span>
+                {simple.was > simple.base ? <span className="text-muted-foreground ml-2 line-through">{m(simple.was)}</span> : null}
+              </p>
+            </div>
+            <div className="relative mx-auto flex h-[440px] w-full max-w-[520px] items-end justify-center sm:h-[540px]" aria-hidden>
+              {HERO_PHONES.map((id, i) => (
+                <span
+                  key={id}
+                  className="drift absolute block overflow-hidden rounded-[30px] border-[7px] border-[#24090c] bg-[#24090c] shadow-[0_30px_60px_rgba(58,13,18,0.22)]"
+                  style={{
+                    width: i === 1 ? 236 : 196,
+                    height: i === 1 ? 486 : 404,
+                    left: i === 0 ? "4%" : i === 2 ? undefined : "50%",
+                    right: i === 2 ? "4%" : undefined,
+                    bottom: i === 1 ? 24 : 4,
+                    marginLeft: i === 1 ? -118 : undefined,
+                    zIndex: i === 1 ? 2 : 1,
+                    animationDelay: `${i * -2.3}s`,
+                    ["--r" as string]: i === 0 ? "-6deg" : i === 2 ? "6deg" : "0deg",
+                  }}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={designThumb(id)} alt="" className="size-full rounded-[23px] object-cover object-top" fetchPriority={i === 1 ? "high" : "low"} />
+                </span>
+              ))}
             </div>
           </div>
         </section>
 
-        <section aria-labelledby="how-h" className="bg-muted border-b py-14">
-          <div className={wrap}>
-            <h2 id="how-h" className="sr-only">How it works</h2>
-            <ol className="grid gap-4 md:grid-cols-3">
-              {[
-                ["Pick a design", `${DESIGNS.length + TEMPLATES.length} designs, most of them real invitations from our studio. Open any of them before you choose.`],
-                ["Make it yours", "Names, celebrations, venues, story, photos, music, fonts and text size. The phone preview updates as you type."],
-                ["Pay once and share", `Choose your link, pay once (from ${rupees(price)}), and send it on WhatsApp. RSVPs come straight to you.`],
-              ].map(([t, d], i) => (
-                <li key={t} className="bg-card flex gap-4 rounded-xl border p-5">
-                  <span className="bg-primary text-primary-foreground heading grid size-10 flex-none place-items-center rounded-full text-xl">{i + 1}</span>
-                  <span>
-                    <span className="block font-semibold">{t}</span>
-                    <span className="text-muted-foreground mt-1 block text-sm">{d}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </div>
+        {/* ---------- trust strip ---------- */}
+        <section aria-label="Why couples choose us" className="border-b border-[#e9dfd3] bg-white/60">
+          <ul className={`${wrap} grid grid-cols-2 gap-x-4 gap-y-3 py-5 text-[13px] sm:text-sm lg:grid-cols-4`}>
+            {(["trust_free", "trust_once", "trust_year", "trust_people"] as const).map((k) => (
+              <li key={k} className="flex items-center gap-2.5 max-lg:justify-start lg:justify-center">
+                <Check className="text-clay-ink size-4 flex-none" strokeWidth={2.2} aria-hidden />
+                {t(k)}
+              </li>
+            ))}
+          </ul>
         </section>
 
-        <section id="designs" aria-labelledby="designs-h" className="scroll-mt-16 py-[clamp(56px,7vw,96px)]">
+        {/* ---------- the collection ---------- */}
+        <section id="designs" aria-labelledby="designs-h" className="scroll-mt-20 py-[clamp(56px,7vw,104px)]">
           <div className={wrap}>
-            <div className="mx-auto max-w-2xl text-center">
-              <Badge variant="outline">Designs</Badge>
-              <h2 id="designs-h" className="heading mt-4 text-[clamp(36px,4.6vw,58px)] leading-[1.02]">
-                Start from a design you love.
+            <div className="max-w-2xl">
+              <p className="at-label">{t("coll_label")}</p>
+              <h2 id="designs-h" className="heading mt-3 text-[clamp(38px,5vw,62px)] leading-[1.02]">
+                {t("coll_h")}
               </h2>
-              <p className="text-muted-foreground mt-3">Real invitations from our studio, ready for your names, dates and photos. Tap one to open it the way your guests will.</p>
+              <p className="text-muted-foreground mt-3 text-[17px]">{t("coll_text")}</p>
             </div>
             {sp.busy ? (
-              <p role="status" className="bg-destructive/10 text-destructive mx-auto mt-8 max-w-xl rounded-lg px-4 py-3 text-center text-sm">
-                Lots of new designs from this connection. Please continue one from &quot;My designs&quot;, or try again in an hour.
+              <p role="status" className="bg-destructive/10 text-destructive mt-8 max-w-xl px-4 py-3 text-sm">
+                {t("busy")}
               </p>
             ) : null}
-            <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {DESIGNS.map((d) => (
-                <StudioCard key={d.id} id={d.id} name={d.name} blurb={d.blurb} tags={d.tags} thumb={designThumb(d.id)} base={base} price={story} was={0} />
-              ))}
-            </div>
-            <div className="mx-auto mt-20 max-w-2xl text-center">
-              <h3 className="heading text-[clamp(30px,3.6vw,44px)] leading-[1.05]">Or keep it simple.</h3>
-              <p className="text-muted-foreground mt-2">Lighter designs where you also choose the colours, fonts and text size, and see every change as you type.</p>
-            </div>
-            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {TEMPLATES.map((t) => (
-                <TemplateCard key={t.id} id={t.id} name={t.name} blurb={t.blurb} tags={t.tags} palettes={t.palettes.map(({ id, label, bg, accent, ink }) => ({ id, label, bg, accent, ink }))} price={price} was={0} />
-              ))}
+            <div className="mt-10">
+              <Collection items={items} priceBy={priceBy} was={simple.was} />
             </div>
           </div>
         </section>
 
-        <section aria-labelledby="inc-h" className="bg-muted border-y py-[clamp(56px,7vw,96px)]">
-          <div className={`${wrap} grid gap-10 lg:grid-cols-[1fr_380px] lg:items-start`}>
+        {/* ---------- included ---------- */}
+        <section aria-labelledby="inc-h" className="border-y border-[#e9dfd3] bg-white/60 py-[clamp(56px,7vw,104px)]">
+          <div className={wrap}>
+            <p className="at-label">{t("inc_label")}</p>
+            <h2 id="inc-h" className="heading mt-3 max-w-2xl text-[clamp(34px,4.4vw,54px)] leading-[1.04]">
+              {t("inc_h")}
+            </h2>
+            <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {INCLUDED.map(([icon, k]) => (
+                <li key={k} className="border-t border-[#e2d6c8] pt-5">
+                  <span className="text-primary block [&_svg]:size-6 [&_svg]:stroke-[1.4]" aria-hidden>
+                    {icon}
+                  </span>
+                  <span className="heading mt-4 block text-[26px] leading-tight">{t(k)}</span>
+                  <span className="text-muted-foreground mt-1.5 block text-[15px]">{t(`${k}d` as Key)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* ---------- RSVP sample ---------- */}
+        <section aria-labelledby="rsvp-h" className="py-[clamp(56px,7vw,104px)]">
+          <div className={`${wrap} grid items-center gap-12 lg:grid-cols-[1fr_1.15fr]`}>
             <div>
-              <Badge variant="outline">What&apos;s included</Badge>
-              <h2 id="inc-h" className="heading mt-4 text-[clamp(34px,4.2vw,52px)] leading-[1.04]">Everything guests need, in one link.</h2>
-              <ul className="mt-8 grid gap-5 sm:grid-cols-2">
-                {INCLUDED.map(([icon, t, d]) => (
-                  <li key={t} className="flex gap-3.5">
-                    <span className="bg-card text-clay-ink grid size-10 flex-none place-items-center rounded-full border [&_svg]:size-5">{icon}</span>
-                    <span>
-                      <span className="block font-semibold">{t}</span>
-                      <span className="text-muted-foreground text-sm">{d}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              <p className="at-label">{t("rsvp_label")}</p>
+              <h2 id="rsvp-h" className="heading mt-3 text-[clamp(34px,4.4vw,54px)] leading-[1.04]">
+                {t("rsvp_h")}
+              </h2>
+              <p className="text-muted-foreground mt-4 text-[17px]">{t("rsvp_text")}</p>
             </div>
-            <Card className="border-primary gap-0 border-2 p-7 shadow-[0_24px_60px_rgba(74,15,22,0.12)]">
-              <h3 className="text-lg font-semibold">Do it yourself</h3>
-              <p className="text-muted-foreground mt-1 text-sm">You design it, we host it.</p>
-              <div className="mt-5">
-                <p className="flex items-baseline gap-2">
-                  <span className="text-muted-foreground text-sm">from</span>
-                  <span className="heading text-[52px] leading-none font-semibold lining-nums">{rupees(price)}</span>
-                </p>
-                <p className="text-muted-foreground mt-2 text-sm">
-                  One-time, when you publish: {rupees(price)} for the simpler designs, {rupees(story)} for our studio designs with a story line.
-                </p>
+            <RsvpSample t={t} />
+          </div>
+        </section>
+
+        {/* ---------- two languages ---------- */}
+        <section aria-labelledby="lang2-h" className="border-y border-[#e9dfd3] bg-[#f4ede4] py-[clamp(56px,7vw,104px)]">
+          <div className={`${wrap} grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]`}>
+            <div>
+              <p className="at-label">{t("lang2_label")}</p>
+              <h2 id="lang2-h" className="heading mt-3 text-[clamp(34px,4.4vw,54px)] leading-[1.04]">
+                {t("lang2_h")}
+              </h2>
+              <p className="text-muted-foreground mt-4 text-[17px]">{t("lang2_text")}</p>
+              <p className="mt-6 text-[15px] lining-nums">
+                {t("a_language")} · <span className="font-medium">+{m(row.language)}</span>
+              </p>
+            </div>
+            <LangDemo en="English" ml="മലയാളം" />
+          </div>
+        </section>
+
+        {/* ---------- extras ---------- */}
+        <section aria-labelledby="extras-h" className="py-[clamp(56px,7vw,104px)]">
+          <div className={wrap}>
+            <div className="grid gap-6 lg:grid-cols-[1fr_1.3fr] lg:items-end">
+              <div>
+                <p className="at-label">{t("extras_label")}</p>
+                <h2 id="extras-h" className="heading mt-3 text-[clamp(34px,4.4vw,54px)] leading-[1.04]">
+                  {t("extras_h")}
+                </h2>
               </div>
-              <Button className="mt-6 w-full" size="lg" asChild>
-                <a href="#designs">Choose a design</a>
-              </Button>
-              <ul className="mt-6 grid gap-2.5 text-sm">
-                {["Free to design and preview", "Your own link: theweddinginviteco.xyz/i/your-names", "RSVP list you can download", "Edit any time until the wedding", "No ads, no app for guests"].map((t) => (
-                  <li key={t} className="flex gap-2.5">
-                    <Check className="text-sage mt-0.5 size-4 flex-none" strokeWidth={2.4} aria-hidden />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-              <p className="text-muted-foreground mt-6 border-t pt-5 text-sm">
-                Rather we design it for you, with your story illustrated?{" "}
-                <a href={`${siteUrl()}/#pricing`} className="text-foreground font-medium underline underline-offset-4">
-                  See our custom packages
+              <p className="text-muted-foreground text-[17px] lg:pb-2">{t("extras_text")}</p>
+            </div>
+            <ul className="mt-10 border-t border-[#e2d6c8]">
+              {OFFERED.map((a) => (
+                <li key={a.id} className="grid gap-x-8 gap-y-1 border-b border-[#e2d6c8] py-5 sm:grid-cols-[1fr_auto] sm:items-baseline">
+                  <div>
+                    <p className="heading text-[24px] leading-tight">
+                      {t(`a_${a.id}` as Key)}
+                      {a.team ? <span className="text-clay-ink ml-3 align-middle font-sans text-[10.5px] font-semibold tracking-[0.14em] uppercase">{t("by_team")}</span> : null}
+                    </p>
+                    <p className="text-muted-foreground mt-1 text-[15px]">{t(`a_${a.id}_d` as Key)}</p>
+                  </div>
+                  <p className="text-[17px] font-medium lining-nums">+{m(simple[a.id])}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* ---------- The Signature ---------- */}
+        <section aria-labelledby="sig-h" className="bg-foreground text-[#fbf8f3]">
+          <div className={`${wrap} grid gap-10 py-[clamp(64px,8vw,112px)] lg:grid-cols-[1.3fr_1fr] lg:items-center`}>
+            <div>
+              <p className="text-[11px] font-semibold tracking-[0.22em] text-[#e6bf96] uppercase">The Signature</p>
+              <h2 id="sig-h" className="heading mt-3 text-[clamp(38px,5vw,64px)] leading-[1.02]">
+                {t("sig_label")}
+              </h2>
+              <p className="mt-5 max-w-xl text-[17px] text-[#fbf8f3]/80">{t("sig_text")}</p>
+            </div>
+            <div className="border border-[#fbf8f3]/20 p-7 sm:p-9">
+              <p className="heading text-[44px] leading-none lining-nums">{t("from", { price: m(row.signature) })}</p>
+              <a
+                href={`${siteUrl()}/#enquire`}
+                className="mt-7 inline-flex min-h-13 w-full items-center justify-center gap-2.5 bg-[#fbf8f3] px-6 text-[12.5px] font-semibold tracking-[0.18em] text-[#3a0d12] uppercase transition-colors hover:bg-white"
+              >
+                {t("sig_cta")} <ArrowRight className="size-4" aria-hidden />
+              </a>
+              <p className="mt-6 text-sm text-[#fbf8f3]/70">
+                <a href={`${siteUrl()}/#pricing`} className="underline decoration-[#fbf8f3]/30 underline-offset-4 hover:decoration-[#fbf8f3]">
+                  {t("studio_line", { price: m(row.studio) })}
                 </a>
               </p>
-            </Card>
+            </div>
           </div>
         </section>
 
-        <section aria-labelledby="faq-h" className="py-[clamp(56px,7vw,96px)]">
-          <div className={`${wrap} max-w-3xl`}>
-            <h2 id="faq-h" className="heading text-center text-[clamp(34px,4.2vw,52px)] leading-[1.04]">Questions</h2>
-            <Accordion type="single" collapsible className="mt-8">
-              {FAQ.map(([q, a]) => (
-                <AccordionItem key={q} value={q}>
-                  <AccordionTrigger className="text-left text-base">{q}</AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground">{a}</AccordionContent>
+        {/* ---------- questions ---------- */}
+        <section aria-labelledby="faq-h" className="py-[clamp(56px,7vw,104px)]">
+          <div className={`${wrap} grid gap-10 lg:grid-cols-[1fr_1.6fr]`}>
+            <h2 id="faq-h" className="heading text-[clamp(34px,4.4vw,54px)] leading-[1.04]">
+              {t("faq_h")}
+            </h2>
+            <Accordion type="single" collapsible className="border-t border-[#e2d6c8]">
+              {([1, 2, 3, 4, 5, 6] as const).map((i) => (
+                <AccordionItem key={i} value={`q${i}`} className="border-[#e2d6c8]">
+                  <AccordionTrigger className="py-5 text-left text-[17px] font-medium">{t(`q${i}`)}</AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground text-[15px]">{t(`a${i}`)}</AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>
-            <p className="mt-8 text-center">
-              <Button variant="outline" asChild>
-                <a href={whatsappHref(publicWhatsApp(), "Hi! I have a question about the invitation builder.")} target="_blank" rel="noopener">
-                  Ask us on WhatsApp
-                </a>
-              </Button>
-            </p>
           </div>
         </section>
-        <section className="border-t py-[clamp(56px,7vw,96px)]">
+
+        <section className="pb-[clamp(56px,7vw,104px)]">
           <div className={wrap}>
-            <SupportSection {...sup} />
+            <HelpStrip {...sup} />
           </div>
         </section>
       </main>
       <BuilderFooter />
+    </div>
+  );
+}
+
+/* What the couple's reply list looks like, with made-up numbers and clearly marked as an example. */
+function RsvpSample({ t }: { t: Awaited<ReturnType<typeof getT>> }) {
+  const fns: [Occasion, number][] = [
+    ["haldi", 64],
+    ["wedding", 182],
+    ["reception", 146],
+  ];
+  const latest: [string, number, boolean, Occasion][] = [
+    ["The Menon family", 4, true, "wedding"],
+    ["Priya & Arjun", 2, true, "reception"],
+    ["Thomas Kurian", 1, false, "wedding"],
+    ["The Iyer family", 5, true, "haldi"],
+  ];
+  return (
+    <div className="relative border border-[#e2d6c8] bg-white shadow-[0_30px_70px_rgba(58,13,18,0.10)]">
+      <div className="flex items-center justify-between border-b border-[#e9dfd3] px-5 py-3.5">
+        <p className="heading text-[22px]">Anna &amp; Joel</p>
+        <span className="bg-clay-soft text-clay-ink px-2.5 py-1 text-[10.5px] font-semibold tracking-[0.16em] uppercase">{t("example")}</span>
+      </div>
+      <div className="grid grid-cols-3 border-b border-[#e9dfd3] text-center">
+        {(
+          [
+            ["rsvp_yes", t("guests_n", { n: 182 })],
+            ["rsvp_no", "11"],
+            ["rsvp_wishes", "58"],
+          ] as const
+        ).map(([k, v], i) => (
+          <div key={k} className={i ? "border-l border-[#e9dfd3] px-3 py-4" : "px-3 py-4"}>
+            <p className="text-muted-foreground text-[10.5px] font-semibold tracking-[0.14em] uppercase">{t(k)}</p>
+            <p className="heading mt-1 text-[26px] leading-none lining-nums">{v}</p>
+          </div>
+        ))}
+      </div>
+      <div className="grid gap-6 p-5 sm:grid-cols-2">
+        <div>
+          <p className="text-muted-foreground text-[10.5px] font-semibold tracking-[0.14em] uppercase">{t("rsvp_by_fn")}</p>
+          <ul className="mt-3 grid gap-3">
+            {fns.map(([f, n], i) => (
+              <li key={f}>
+                <p className="flex justify-between text-sm">
+                  <span>{t.occasion(f)}</span>
+                  <span className="lining-nums">{n}</span>
+                </p>
+                <span className="mt-1 block h-1.5 bg-[#f1e9df]">
+                  <span className="bar-grow bg-primary block h-full" style={{ width: `${(n / 182) * 100}%`, animationDelay: `${0.2 + i * 0.15}s` }} />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className="text-muted-foreground text-[10.5px] font-semibold tracking-[0.14em] uppercase">{t("rsvp_latest")}</p>
+          <ul className="mt-2 divide-y divide-[#f0e8de] text-sm">
+            {latest.map(([name, n, yes, f]) => (
+              <li key={name} className="flex items-center justify-between gap-3 py-2">
+                <span className="min-w-0 truncate">
+                  {name} <span className="text-muted-foreground lining-nums">· {n}</span>
+                </span>
+                <span className={yes ? "text-[#3d6b3a]" : "text-muted-foreground"}>{yes ? t.occasion(f) : t("rsvp_no")}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-[#e9dfd3] px-5 py-3.5">
+        <span className="text-muted-foreground inline-flex items-center gap-2 text-[11.5px] font-semibold tracking-[0.14em] uppercase">
+          <Download className="size-4" aria-hidden /> {t("rsvp_download")}
+        </span>
+      </div>
     </div>
   );
 }

@@ -4,6 +4,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { BuilderFooter, BuilderHeader } from "@/components/builder/header";
+import { OfferBar } from "@/components/builder/offer";
+import { offerOn, savedOffer } from "@/lib/builder/offer";
 import { getBase, liveUrl, mySites } from "@/lib/builder/server";
 import { listRsvps, siteSummary } from "@/lib/builder/sites";
 import { findDesign } from "@/lib/builder/designs";
@@ -15,9 +17,10 @@ export const metadata = { title: "My designs", robots: { index: false } };
 
 export default async function MinePage() {
   const base = await getBase();
-  const sites = await mySites();
+  const [sites, saved] = await Promise.all([mySites(), savedOffer()]);
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="atelier flex min-h-dvh flex-col">
+      <OfferBar on={offerOn()} saved={saved} />
       <BuilderHeader base={base} active="mine" />
       <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-10 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">

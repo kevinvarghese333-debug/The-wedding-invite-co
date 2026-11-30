@@ -326,3 +326,126 @@
 /* Looping decorations only run while their section is on screen (see components/landing/motion-gate.tsx). */
 [data-motion]:not([data-motion="on"]),
 [data-motion]:not([data-motion="on"]) * { animation-play-state: paused !important; }
+
+/* ---------- Builder: the "atelier" look (ivory, thin serif, spaced caps, square buttons) ---------- */
+.atelier {
+  background: #fbf8f3;
+}
+.atelier .heading {
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+.at-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--clay-ink);
+}
+.at-btn,
+.at-btn-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.at-btn {
+  background: var(--foreground);
+  color: #fbf8f3;
+}
+.at-btn:hover {
+  background: var(--primary);
+}
+.at-btn-line {
+  border: 1px solid color-mix(in oklab, var(--foreground) 35%, transparent);
+  color: var(--foreground);
+}
+.at-btn-line:hover {
+  border-color: var(--foreground);
+  background: #fff;
+}
+.at-btn svg,
+.at-btn-line svg {
+  width: 1rem;
+  height: 1rem;
+}
+.at-rule {
+  border-color: #e9dfd3;
+}
+
+/* Gallery phones: a still first, the live opening on hover. */
+.phone-live {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.phone-live[data-on="true"] {
+  opacity: 1;
+}
+
+/* Sample RSVP bars grow in. */
+@keyframes bar-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.bar-grow {
+  transform-origin: left center;
+  animation: bar-grow 1.4s cubic-bezier(0.22, 0.8, 0.24, 1) both;
+}
+
+/* Hero phones drift gently. */
+@keyframes drift {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-10px) rotate(var(--r, 0deg)); }
+}
+.drift {
+  animation: drift 7s ease-in-out infinite;
+}
+
+/* The first-timer code: the seal stamps in, then the code rises. */
+@keyframes stamp-in {
+  0% { transform: scale(2.2) rotate(-18deg); opacity: 0; }
+  60% { transform: scale(0.92) rotate(4deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.offer-seal {
+  animation: stamp-in 0.7s cubic-bezier(0.22, 0.8, 0.24, 1) both;
+}
+.offer-code {
+  animation: rise 0.7s cubic-bezier(0.22, 0.8, 0.24, 1) 0.35s both;
+}
+
+/* Two-language sample: the words cross-fade. */
+.lang-swap {
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.lang-swap[data-out="true"] {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift,
+  .bar-grow,
+  .offer-seal,
+  .offer-code {
+    animation: none;
+  }
+}
+
+/* Letter-spacing pulls Malayalam and Devanagari letters apart: keep it off for those languages,
+   and make the small labels a touch larger since there are no capitals to carry them. */
+:lang(ml),
+:lang(hi) {
+  letter-spacing: normal !important;
+}
+:lang(ml) .at-label,
+:lang(hi) .at-label {
+  font-size: 12.5px;
+}

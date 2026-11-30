@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { BuilderHeader } from "@/components/builder/header";
+import { getCurrency, getLang } from "@/lib/builder/locale";
+import { money } from "@/lib/money";
 import { Editor } from "@/components/builder/editor";
 import { StudioEditor } from "@/components/builder/studio-editor";
 import { findDesign } from "@/lib/builder/designs";
 import { getSite, hasUnpublishedChanges, listRsvps, siteData, studioConfig } from "@/lib/builder/sites";
-import { builderPrice, canEdit, designHtml, getBase, library, liveUrl } from "@/lib/builder/server";
+import { siteDue, canEdit, designHtml, getBase, library, liveUrl } from "@/lib/builder/server";
 import { builderUrl, siteUrl } from "@/lib/config";
 
 export const metadata = { title: "Edit your invitation", robots: { index: false } };
@@ -48,9 +50,11 @@ export default async function EditPage({ params }: { params: Promise<{ id: strin
     contact: { name: site.contact_name || "", email: site.email || "", phone: site.phone || "" },
     rsvps: site.paid_at ? listRsvps(site.id).length : 0,
   };
+  const cur = await getCurrency();
+  const price = money(siteDue(site, { cur }).prices.base, cur, await getLang());
   const design = findDesign(site.template);
   if (design)
-    return <StudioEditor site={editorSite} design={design} initial={studioConfig(site) ?? design.sample} html={designHtml(design.id)} library={library()} price={builderPrice(site.template)} />;
+    return <StudioEditor site={editorSite} design={design} initial={studioConfig(site) ?? design.sample} html={designHtml(design.id)} library={library()} price={price} />;
   return (
     <Editor
       site={{
@@ -66,7 +70,7 @@ export default async function EditPage({ params }: { params: Promise<{ id: strin
       }}
       initial={siteData(site)}
       library={library()}
-      price={builderPrice(site.template)}
+      price={price}
       siteUrl={siteUrl()}
       builderUrl={builderUrl()}
     />

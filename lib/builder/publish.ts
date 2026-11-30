@@ -8,7 +8,8 @@ import { getSite, markPaid, setLead, siteSummary, type Site } from "@/lib/builde
 import { editLink, liveUrl } from "@/lib/builder/server";
 import { templateOrDefault } from "@/lib/builder/templates";
 import { findDesign } from "@/lib/builder/designs";
-import { rupees } from "@/lib/format";
+import { INR_PER, isCurrency, money, type Currency } from "@/lib/money";
+import { markCouponUsed } from "@/lib/builder/offer";
 import { ADDONS, parseAddons } from "@/lib/builder/addons";
 
 const adminLink = (s: Site) => `${siteUrl()}/admin/sites/${s.id}`;
@@ -48,32 +49,42 @@ export async function onContactSaved(s: Site) {
 }
 
 /** Marks paid, publishes, updates the lead, and tells everyone. Returns the site, or undefined. */
-export async function completePayment(siteId: string, p: { amount: number; ref: string; method: "razorpay" | "manual" | "free" }) {
+export async function completePayment(siteId: string, p: { amount: number; ref: string; method: "razorpay" | "manual" | "free"; currency?: string | null }) {
   const before = getSite(siteId);
   if (!before) return undefined;
-  const s = markPaid(siteId, p);
+  const cur: Currency = isCurrency(p.currency) ? p.currency : isCurrency(before.currency) ? before.currency : "INR";
+  const s = markPaid(siteId, { amount: p.amount, ref: p.ref, method: p.method, currency: cur });
   if (!s || before.paid_at) return s;
+  if (s.coupon) markCouponUsed(s.coupon, s.id);
+  const paid = money(p.amount, cur);
   const d = siteSummary(s);
   const url = s.slug ? liveUrl(s.slug) : "";
   const bought = parseAddons(s.addons);
   const extras = bought.map((a) => ADDONS.find((x) => x.id === a)!.title);
-  // Two add-ons are done by hand: buying their web address, and building it from their WhatsApp messages.
+  // Add-ons done by hand by the team after payment.
   const todo = [
     bought.includes("domain") ? "TO DO: buy and connect their own web address. Ask which one they'd like." : "",
+    bought.includes("language") ? "TO DO: add a second language with a switch. Ask which language, and get the wording from them or translate it." : "",
+    bought.includes("colours") ? "TO DO: recolour the design to match their outfits. Ask for their colours or a photo." : "",
+    bought.includes("seal") ? "TO DO: make a wax seal with their initials for the opening." : "",
     bought.includes("build") ? "TO DO: build it from their WhatsApp messages. Message them for their details and photos." : "",
   ].filter(Boolean);
   const followUp = [
     bought.includes("domain") ? "We'll message you on WhatsApp to choose your own web address and set it up." : "",
+    bought.includes("language") ? "We'll message you on WhatsApp about your second language." : "",
+    bought.includes("colours") ? "We'll message you on WhatsApp for your colours." : "",
+    bought.includes("seal") ? "We'll make your wax seal and let you know on WhatsApp when it's on your invitation." : "",
     bought.includes("build") ? "We'll message you on WhatsApp to collect your details and photos, and build it for you." : "",
   ].filter(Boolean);
+  const extraLines = [s.occasion && s.occasion !== "wedding" ? `Occasion: ${s.occasion}` : "", s.coupon ? `First-timer code: ${s.coupon}` : "", cur !== "INR" ? `About ₹${Math.round(p.amount * INR_PER[cur]).toLocaleString("en-IN")}` : ""].filter(Boolean);
   if (s.lead_id && getLead(s.lead_id)) {
-    updateLead(s.lead_id, { status: "booked", amount: p.amount });
-    addEvent(s.lead_id, "builder", `Paid ${rupees(p.amount)} (${p.method}${p.ref ? ` ${p.ref}` : ""}) and published ${url}`);
+    updateLead(s.lead_id, { status: "booked", amount: Math.round(p.amount * INR_PER[cur]) });
+    addEvent(s.lead_id, "builder", `Paid ${paid} (${p.method}${p.ref ? ` ${p.ref}` : ""}) and published ${url}`);
   }
   await Promise.all([
     notifyStudio(
-      `Builder sale: ${d.names} · ${rupees(p.amount)}`,
-      [`${d.names}${d.date ? ` · ${dayMonth(d.date)}` : ""}`, `Paid ${rupees(p.amount)} by ${p.method}${p.ref ? ` (${p.ref})` : ""}`, extras.length ? `Add-ons: ${extras.join(", ")}` : "", ...todo, `Live: ${url}`, `Admin: ${adminLink(s)}`, s.phone ? `WhatsApp: https://wa.me/${s.phone}` : ""]
+      `Builder sale: ${d.names} · ${paid}`,
+      [`${d.names}${d.date ? ` · ${dayMonth(d.date)}` : ""}`, `Paid ${paid} by ${p.method}${p.ref ? ` (${p.ref})` : ""}`, ...extraLines, extras.length ? `Add-ons: ${extras.join(", ")}` : "", ...todo, `Live: ${url}`, `Admin: ${adminLink(s)}`, s.phone ? `WhatsApp: https://wa.me/${s.phone}` : ""]
         .filter(Boolean)
         .join("\n")
     ),
@@ -81,10 +92,10 @@ export async function completePayment(siteId: string, p: { amount: number; ref: 
       ? sendMailTo(
           s.email,
           `Your invitation is live: ${url}`,
-          `Thank you! ${d.names}'s invitation is live.\n\nShare this link with your guests:\n${url}\n\nKeep editing (changes go live when you press "Update live invitation"):\n${editLink(s)}${followUp.length ? `\n\n${followUp.join("\n")}` : ""}\n\nPaid ${rupees(p.amount)}${p.ref ? ` · Ref ${p.ref}` : ""}`,
+          `Thank you! ${d.names}'s invitation is live.\n\nShare this link with your guests:\n${url}\n\nKeep editing (changes go live when you press "Update live invitation"):\n${editLink(s)}${followUp.length ? `\n\n${followUp.join("\n")}` : ""}\n\nPaid ${paid}${p.ref ? ` · Ref ${p.ref}` : ""}`,
           simpleEmail(
             "Your invitation is live",
-            [`Thank you! ${d.names}'s invitation is ready to share with your guests:`, url, `You can keep editing any time. Changes go live when you press "Update live invitation".`, ...followUp, `Paid ${rupees(p.amount)}${p.ref ? ` · Ref ${p.ref}` : ""}`],
+            [`Thank you! ${d.names}'s invitation is ready to share with your guests:`, url, `You can keep editing any time. Changes go live when you press "Update live invitation".`, ...followUp, `Paid ${paid}${p.ref ? ` · Ref ${p.ref}` : ""}`],
             { href: url, label: "Open the invitation" }
           )
         )

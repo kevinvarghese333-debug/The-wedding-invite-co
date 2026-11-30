@@ -1,14 +1,16 @@
 import { after } from "next/server";
 import { clean, cleanPhone, editable, emailOk, json } from "@/lib/builder/api";
-import { addOrder, cleanSlug, getSite, requestPublish, setAddons, setContact, setSlug, siteSummary, slugProblem } from "@/lib/builder/sites";
-import { ADDONS, cleanAddons, totalFor } from "@/lib/builder/addons";
+import { cookies } from "next/headers";
+import { addOrder, cleanSlug, getSite, requestPublish, setAddons, setCheckout, setContact, setSlug, siteSummary, slugProblem } from "@/lib/builder/sites";
+import { ADDONS, cleanAddons } from "@/lib/builder/addons";
 import { upiPayment } from "@/lib/builder/upi";
-import { liveUrl, prices } from "@/lib/builder/server";
+import { liveUrl, siteDue } from "@/lib/builder/server";
+import { CUR_COOKIE, currencyFrom } from "@/lib/builder/locale";
 import { createRazorpayOrder, razorpayKeyId, razorpayReady } from "@/lib/builder/razorpay";
 import { onContactSaved } from "@/lib/builder/publish";
 import { notifyStudio } from "@/lib/notify";
 import { publicWhatsApp, siteUrl, STUDIO } from "@/lib/config";
-import { rupees } from "@/lib/format";
+import { money } from "@/lib/money";
 import { rateLimited } from "@/lib/auth";
 
 export const runtime = "nodejs";
@@ -37,41 +39,49 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   if (Object.keys(errors).length) return json({ ok: false, errors }, 422);
 
   const addons = cleanAddons(body.addons);
+  // The currency the page showed them, and their first-timer code if they have one.
+  const cur = currencyFrom(body.currency, (await cookies()).get(CUR_COOKIE)?.value ?? site.currency ?? undefined);
+  const due = siteDue(site, { cur, addons, coupon: typeof body.coupon === "string" ? body.coupon : null });
   setSlug(site.id, slug);
   setAddons(site.id, addons);
+  setCheckout(site.id, { currency: cur, coupon: due.coupon?.code ?? null });
   const emailChanged = email !== (site.email || "");
   setContact(site.id, { name, email, phone });
   const fresh = getSite(site.id)!;
   if (!site.lead_id || emailChanged) after(() => onContactSaved(fresh));
 
   const names = siteSummary(fresh).names;
-  const amount = totalFor(prices(site.template), addons);
+  const amount = due.net;
+  const price = money(amount, cur);
   const extras = addons.map((a) => ADDONS.find((x) => x.id === a)!.title);
+  const what = [due.occasion !== "wedding" ? `Occasion: ${due.occasion}.` : "", extras.length ? `Add-ons: ${extras.join(", ")}.` : "", due.coupon ? `Code ${due.coupon.code} (${due.coupon.percent}% off ${money(due.total, cur)}).` : ""].filter(Boolean).join("\n");
 
   if (!razorpayReady()) {
     const first = !site.publish_requested_at;
     requestPublish(site.id);
-    const upi = await upiPayment(amount, site.id);
+    // UPI is rupees only. Other currencies: we send payment details on WhatsApp.
+    const upi = cur === "INR" ? await upiPayment(amount, site.id) : null;
+    const how = upi ? `They're paying ${price} by UPI (note "Invitation ${site.id}").` : `They're paying ${price}${cur === "INR" ? "" : ` (${cur})`}: send them payment details on WhatsApp.`;
     if (first)
       after(() =>
         notifyStudio(
-          `Ready to publish: ${names} · ${rupees(amount)}`,
-          `${name} (+${phone}, ${email}) finished "${names}" and wants it live at ${liveUrl(slug)}.\n${extras.length ? `Add-ons: ${extras.join(", ")}.\n` : ""}They're paying ${rupees(amount)} by UPI (note "Invitation ${site.id}"). Once it's in your account, press "Mark paid and publish": ${siteUrl()}/admin/sites/${site.id}`
+          `Ready to publish: ${names} · ${price}`,
+          `${name} (+${phone}, ${email}) finished "${names}" and wants it live at ${liveUrl(slug)}.\n${what ? `${what}\n` : ""}${how} Once it's in your account, press "Mark paid and publish": ${siteUrl()}/admin/sites/${site.id}`
         )
       );
-    return json({ ok: true, mode: "manual", amount, upi, whatsapp: publicWhatsApp(), url: liveUrl(slug) });
+    return json({ ok: true, mode: "manual", amount, currency: cur, upi, whatsapp: publicWhatsApp(), url: liveUrl(slug) });
   }
 
   try {
-    const order = await createRazorpayOrder(amount, `site_${site.id}`, { site: site.id, slug, couple: names });
-    addOrder({ id: order.id, site_id: site.id, amount });
+    const order = await createRazorpayOrder(amount, cur, `site_${site.id}`, { site: site.id, slug, couple: names, ...(due.coupon ? { code: due.coupon.code } : {}) });
+    addOrder({ id: order.id, site_id: site.id, amount, currency: cur });
     return json({
       ok: true,
       mode: "razorpay",
       key: razorpayKeyId(),
       orderId: order.id,
       amount: order.amount,
-      currency: "INR",
+      currency: cur,
       name: STUDIO,
       description: `Wedding invitation · ${names}${extras.length ? ` + ${extras.length} add-on${extras.length > 1 ? "s" : ""}` : ""}`,
       prefill: { name, email, contact: `+${phone}` },

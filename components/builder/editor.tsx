@@ -41,7 +41,7 @@ const TABS: { id: Tab; label: string; goto: string }[] = [
 
 type SaveState = "saved" | "dirty" | "saving" | "error";
 
-export function Editor({ site, initial, library, price, siteUrl, builderUrl }: { site: EditorSite; initial: InviteData; library: Track[]; price: number; siteUrl: string; builderUrl: string }) {
+export function Editor({ site, initial, library, price, siteUrl, builderUrl }: { site: EditorSite; initial: InviteData; library: Track[]; price: string; siteUrl: string; builderUrl: string }) {
   const base = useBase();
   const [data, setData] = React.useState<InviteData>(initial);
   const [templateId, setTemplateId] = React.useState(site.template);
@@ -202,7 +202,7 @@ export function Editor({ site, initial, library, price, siteUrl, builderUrl }: {
         ) : (
           <Button size="sm" asChild>
             <Link href={`${base}/publish/${site.id}`} onClick={() => void ensureSaved()}>
-              <Sparkles /> Publish · ₹{price.toLocaleString("en-IN")}
+              <Sparkles /> Publish · {price}
             </Link>
           </Button>
         )}

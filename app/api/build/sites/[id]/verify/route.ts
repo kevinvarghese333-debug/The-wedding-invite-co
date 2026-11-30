@@ -20,6 +20,6 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   if (!order || order.site_id !== site.id) return json({ ok: false, error: "We couldn't match that payment. If money was taken, message us and we'll sort it out." }, 400);
   if (!verifyPayment(orderId, paymentId, signature)) return json({ ok: false, error: "We couldn't confirm that payment. If money was taken, message us and we'll sort it out." }, 400);
   markOrderPaid(orderId, paymentId);
-  const s = await completePayment(site.id, { amount: order.amount, ref: paymentId, method: "razorpay" });
+  const s = await completePayment(site.id, { amount: order.amount, currency: order.currency, ref: paymentId, method: "razorpay" });
   return json({ ok: true, url: s?.slug ? liveUrl(s.slug) : "" });
 }

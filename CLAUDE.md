@@ -22,7 +22,25 @@ One Next.js app serves **two sites** from one Docker container on Kev's Hostinge
   - **The Signature**: from ₹8,490, designed around the couple's story.
 - Builder: 16 studio designs (`lib/builder/designs/*.json`, list in `lib/builder/designs.ts`) plus 5 simpler
   templates (Thamara, Verse, Peony, Midnight, Edition in `lib/builder/templates.ts`). Free to design, no account;
-  pay to publish via Razorpay or UPI QR. Add-ons: guest links ₹999, own domain ₹1,599, extra year ₹499.
+  pay to publish via Razorpay or UPI QR. Add-ons (`lib/builder/addons.ts`): guest links ₹999, own domain ₹1,599,
+  extra year ₹499, second language ₹799, matched colours ₹699, initials wax seal ₹499. Domain, language, colours
+  and seal are done by hand by our team (`team: true`): a paid order raises a TO DO alert.
+- Builder look ("atelier"): ivory background, light serif headings, spaced-caps labels (`.at-label`), square dark
+  buttons (`.at-btn`). Home = occasion tabs + style filters + tall phone cards that play on hover
+  (`components/builder/collection.tsx`); design page = phone left, order panel right (`design-order.tsx`).
+- Builder languages (`lib/i18n/builder.ts`, `LANGS`): en, de, es, fr, pt, it, hi, ml, at `/de/...`, `/ml/...`;
+  `middleware.ts` strips the prefix and sets `x-twic-lang`, cookie `twic_lang` remembers it. Editor, publish and
+  links pages are still mostly English. Hindi and Malayalam need a native speaker's check.
+- Builder currencies (`lib/money.ts`): INR, USD, EUR, GBP, Gulf (AED, SAR, QAR, KWD, OMR, BHD), CAD, AUD, NZD, SGD,
+  MYR, HKD, CHF, SEK, NOK, DKK, JPY, ZAR. Picked by cookie `twic_cur`, else visitor country (`lib/geo.ts`, DB-IP
+  Lite CSV downloaded monthly into `DATA_DIR/geo`, credited in the builder footer), else browser language, else INR.
+  INR prices come from Admin → Settings; others from `DEFAULT_PRICES`, overridden by the `intl_prices` setting.
+  Engagement and reception cost 75% of the wedding price; save-the-date, haldi and mehndi 50%. Signature from
+  99 in EUR and GBP. Card payment in foreign currencies needs Razorpay international payments; until then the
+  team arranges payment on WhatsApp.
+- First-timer offer (`lib/builder/offer.ts`, setting `first_offer`): bar above the builder header; names, WhatsApp
+  and email (then an optional wedding date) give a 10% code like `TWIC-7KQ2MX` and a lead with source
+  `builder-offer`. One code per phone, saved in cookie `twic_offer`, used up when an invitation is paid with it.
 - Hero button "Contact us to build your dream invite" opens the names form (main page and audience pages).
   WhatsApp buttons (header, sticky bar, sections) open a chat with "Hi! We said yes. Now we need an invitation
   that says it beautifully. Our names are ". The form button is an A/B test
@@ -48,5 +66,6 @@ One Next.js app serves **two sites** from one Docker container on Kev's Hostinge
 ## Working on it
 - `npm run dev` locally (needs `.env.local` with `ADMIN_PASSWORD`, `SESSION_SECRET`, `SITE_URL`).
 - Deploy: push to `main`, then on the VPS: `cd /opt/wedding-invite-co && git pull && docker compose up -d --build`.
-- Claude cannot reach the VPS; give Kev the commands to paste, one per block.
+- Claude can reach the VPS: `ssh -o BatchMode=yes -i ~/.ssh/kv_vps_deploy root@200.234.34.123`. Back up `.env`
+  before editing it.
 - Check pages at desktop (1440) and phone (390) widths before pushing.
