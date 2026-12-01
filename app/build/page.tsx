@@ -221,7 +221,7 @@ export default async function BuilderHome({ searchParams }: { searchParams: Prom
                     </p>
                     <p className="text-muted-foreground mt-1 text-[15px]">{t(`a_${a.id}_d` as Key)}</p>
                   </div>
-                  <p className="text-[17px] font-medium lining-nums">+{m(simple[a.id])}</p>
+                  <p className="text-[17px] font-medium lining-nums">{a.from ? t("onwards", { price: m(simple[a.id]) }) : `+${m(simple[a.id])}`}</p>
                 </li>
               ))}
             </ul>

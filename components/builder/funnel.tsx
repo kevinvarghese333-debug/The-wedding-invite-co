@@ -52,7 +52,7 @@ export function AddonPicker({
               <span className="text-muted-foreground mt-0.5 block text-[13px] leading-snug">{t(`a_${a.id}_d` as Key)}</span>
               {a.team ? <span className="text-clay-ink mt-1.5 inline-block text-[10.5px] font-semibold tracking-[0.14em] uppercase">{t("by_team")}</span> : null}
             </span>
-            <span className="text-[15px] font-medium whitespace-nowrap lining-nums">+{m(prices[a.id])}</span>
+            <span className={cn("text-[15px] font-medium lining-nums", a.from ? "max-w-[5rem] text-right leading-snug" : "whitespace-nowrap")}>{a.from ? t("onwards", { price: m(prices[a.id]) }) : `+${m(prices[a.id])}`}</span>
           </label>
         );
       })}

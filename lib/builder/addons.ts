@@ -3,17 +3,19 @@
 
 import type { Currency } from "@/lib/money";
 
-export type AddonId = "domain" | "year" | "build" | "links" | "language" | "colours" | "seal";
+export type AddonId = "domain" | "year" | "build" | "links" | "language" | "colours" | "seal" | "custom";
 
 export type Addon = {
   id: AddonId;
   title: string;
   blurb: string;
   /** Admin → Settings key holding the price in rupees */
-  setting: "addon_b_domain" | "addon_b_year" | "addon_b_build" | "addon_b_links" | "addon_b_language" | "addon_b_colours" | "addon_b_seal";
+  setting: "addon_b_domain" | "addon_b_year" | "addon_b_build" | "addon_b_links" | "addon_b_language" | "addon_b_colours" | "addon_b_seal" | "addon_b_custom";
   price: number;
   /** Done by hand by our team after payment (the alert says what to do) */
   team?: boolean;
+  /** The price is a starting price ("+₹5,999 onwards"): the team agrees the details, bigger changes cost more */
+  from?: boolean;
   /** false: no longer sold, but kept so invitations that already have it still show it */
   offered?: boolean;
 };
@@ -25,6 +27,7 @@ export const ADDONS: Addon[] = [
   { id: "language", title: "A second language", blurb: "We add Malayalam, Hindi or any language they choose, with a switch for guests.", setting: "addon_b_language", price: 799, team: true },
   { id: "colours", title: "Colours to match their outfits", blurb: "They send their colours and we recolour the design to match.", setting: "addon_b_colours", price: 699, team: true },
   { id: "seal", title: "A wax seal with their initials", blurb: "The opening gets a wax seal made with their initials.", setting: "addon_b_seal", price: 499, team: true },
+  { id: "custom", title: "Customised entirely for you by our team", blurb: "We rework the whole design around you: layout, colours, photos, wording and the opening. We agree the details on WhatsApp first; bigger changes may cost more.", setting: "addon_b_custom", price: 5999, team: true, from: true },
   { id: "build", title: "We build it from your WhatsApp messages", blurb: "Too busy? Send us your details and photos on WhatsApp and we put it all together for you.", setting: "addon_b_build", price: 2999, offered: false },
 ];
 

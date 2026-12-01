@@ -132,6 +132,8 @@ export function priceRow(cur: Currency = "INR"): PriceRow {
       language: num(s.addon_b_language, d.language),
       colours: num(s.addon_b_colours, d.colours),
       seal: num(s.addon_b_seal, d.seal),
+      custom: num(s.addon_b_custom, d.custom),
+      custom_simple: num(s.addon_b_custom_simple, d.custom_simple),
     };
   }
   return { ...DEFAULT_PRICES[cur], ...(parsePriceLines(s.intl_prices)[cur] ?? {}) };
@@ -142,12 +144,15 @@ export function priceRow(cur: Currency = "INR"): PriceRow {
 export function prices(template?: string, cur: Currency = "INR"): Prices {
   const s = getSettings();
   const r = priceRow(cur);
-  const base = template && findDesign(template) ? r.story : r.simple;
+  const story = !!(template && findDesign(template));
+  const base = story ? r.story : r.simple;
   const wasRaw = cur === "INR" ? String(s.builder_price_was ?? "").trim() : "";
   // A crossed-out "original" price only shows when one is set in Admin, and only in rupees.
   const was = wasRaw ? num(wasRaw, 0) : 0;
   const p = { base, was, cur } as Prices;
   for (const a of ADDONS) p[a.id] = a.id === "build" ? num(s.addon_b_build, a.price) : r[a.id as keyof PriceRow];
+  // Customising a simpler design costs less than customising a studio design.
+  p.custom = story ? r.custom : r.custom_simple;
   return p;
 }
 

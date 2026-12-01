@@ -23,8 +23,9 @@ One Next.js app serves **two sites** from one Docker container on Kev's Hostinge
 - Builder: 16 studio designs (`lib/builder/designs/*.json`, list in `lib/builder/designs.ts`) plus 5 simpler
   templates (Thamara, Verse, Peony, Midnight, Edition in `lib/builder/templates.ts`). Free to design, no account;
   pay to publish via Razorpay or UPI QR. Add-ons (`lib/builder/addons.ts`): guest links ₹999, own domain ₹1,599,
-  extra year ₹499, second language ₹799, matched colours ₹699, initials wax seal ₹499. Domain, language, colours
-  and seal are done by hand by our team (`team: true`): a paid order raises a TO DO alert.
+  extra year ₹499, second language ₹799, matched colours ₹699, initials wax seal ₹499, customised entirely by our
+  team ₹5,999 onwards on studio designs / ₹4,999 onwards on simpler ones (`custom`, a starting price: the team
+  agrees the details on WhatsApp and quotes bigger work). Domain, language, colours, seal and custom are done by hand by our team (`team: true`): a paid order raises a TO DO alert.
 - Builder look ("atelier"): ivory background, light serif headings, spaced-caps labels (`.at-label`), square dark
   buttons (`.at-btn`). Home = occasion tabs + style filters + tall phone cards that play on hover
   (`components/builder/collection.tsx`); design page = phone left, order panel right (`design-order.tsx`).

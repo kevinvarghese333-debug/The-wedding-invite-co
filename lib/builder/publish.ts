@@ -67,6 +67,7 @@ export async function completePayment(siteId: string, p: { amount: number; ref: 
     bought.includes("language") ? "TO DO: add a second language with a switch. Ask which language, and get the wording from them or translate it." : "",
     bought.includes("colours") ? "TO DO: recolour the design to match their outfits. Ask for their colours or a photo." : "",
     bought.includes("seal") ? "TO DO: make a wax seal with their initials for the opening." : "",
+    bought.includes("custom") ? "TO DO: customise the whole design for them (paid the starting price). Message them to agree the changes, and quote any extra for bigger work." : "",
     bought.includes("build") ? "TO DO: build it from their WhatsApp messages. Message them for their details and photos." : "",
   ].filter(Boolean);
   const followUp = [
@@ -74,6 +75,7 @@ export async function completePayment(siteId: string, p: { amount: number; ref: 
     bought.includes("language") ? "We'll message you on WhatsApp about your second language." : "",
     bought.includes("colours") ? "We'll message you on WhatsApp for your colours." : "",
     bought.includes("seal") ? "We'll make your wax seal and let you know on WhatsApp when it's on your invitation." : "",
+    bought.includes("custom") ? "We'll message you on WhatsApp to plan how we customise your invitation." : "",
     bought.includes("build") ? "We'll message you on WhatsApp to collect your details and photos, and build it for you." : "",
   ].filter(Boolean);
   const extraLines = [s.coupon ? `First-timer code: ${s.coupon}` : "", cur !== "INR" ? `About ₹${Math.round(p.amount * INR_PER[cur]).toLocaleString("en-IN")}` : ""].filter(Boolean);

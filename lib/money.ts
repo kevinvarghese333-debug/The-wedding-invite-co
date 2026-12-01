@@ -54,36 +54,37 @@ export function currencyForCountry(country: string | null | undefined): Currency
 }
 
 /* ---------- prices ---------- */
-export const PRICE_KEYS = ["simple", "story", "studio", "signature", "links", "domain", "year", "language", "colours", "seal"] as const;
+export const PRICE_KEYS = ["simple", "story", "studio", "signature", "links", "domain", "year", "language", "colours", "seal", "custom", "custom_simple"] as const;
 export type PriceKey = (typeof PRICE_KEYS)[number];
 export type PriceRow = Record<PriceKey, number>;
 
 /** simple: the simpler designs · story: our studio designs · studio, signature: the team-made packages (from) ·
-    links, domain, year, language, colours, seal: add-ons. */
+    links, domain, year, language, colours, seal: add-ons · custom, custom_simple: "customised entirely by our team"
+    on a studio design and on a simpler design (starting prices). */
 const row = (...n: number[]) => Object.fromEntries(PRICE_KEYS.map((k, i) => [k, n[i]])) as PriceRow;
 export const DEFAULT_PRICES: Record<Currency, PriceRow> = {
-  INR: row(1999, 2999, 4999, 8490, 999, 1599, 499, 799, 699, 499),
-  USD: row(29, 39, 69, 119, 15, 25, 9, 12, 10, 7),
-  EUR: row(27, 35, 59, 99, 14, 23, 8, 11, 9, 6),
-  GBP: row(23, 29, 49, 99, 12, 19, 7, 9, 8, 5),
-  AED: row(99, 149, 249, 399, 55, 89, 29, 45, 39, 25),
-  SAR: row(109, 149, 259, 449, 55, 95, 35, 45, 39, 25),
-  QAR: row(105, 145, 249, 439, 55, 89, 33, 45, 37, 25),
-  KWD: row(9, 12, 21, 37, 5, 8, 3, 4, 3, 2),
-  OMR: row(11, 15, 26, 46, 6, 10, 4, 5, 4, 3),
-  BHD: row(11, 15, 26, 45, 6, 10, 4, 5, 4, 3),
-  CAD: row(39, 54, 95, 165, 21, 35, 12, 17, 14, 10),
-  AUD: row(45, 59, 105, 179, 23, 39, 14, 19, 15, 11),
-  NZD: row(49, 65, 115, 199, 25, 42, 15, 20, 17, 12),
-  SGD: row(39, 52, 89, 155, 20, 33, 12, 16, 13, 9),
-  MYR: row(129, 175, 299, 529, 65, 109, 39, 53, 45, 31),
-  HKD: row(229, 299, 539, 929, 119, 199, 69, 95, 79, 55),
-  CHF: row(26, 35, 59, 99, 13, 22, 8, 10, 9, 6),
-  SEK: row(299, 399, 699, 1190, 149, 249, 89, 119, 99, 69),
-  NOK: row(299, 399, 699, 1190, 149, 249, 89, 119, 99, 69),
-  DKK: row(199, 259, 449, 749, 99, 169, 59, 79, 69, 45),
-  JPY: row(4400, 5900, 9900, 17800, 2200, 3700, 1300, 1800, 1500, 1000),
-  ZAR: row(499, 699, 1190, 2090, 269, 449, 159, 209, 179, 119),
+  INR: row(1999, 2999, 4999, 8490, 999, 1599, 499, 799, 699, 499, 5999, 4999),
+  USD: row(29, 39, 69, 119, 15, 25, 9, 12, 10, 7, 79, 69),
+  EUR: row(27, 35, 59, 99, 14, 23, 8, 11, 9, 6, 69, 59),
+  GBP: row(23, 29, 49, 99, 12, 19, 7, 9, 8, 5, 59, 49),
+  AED: row(99, 149, 249, 399, 55, 89, 29, 45, 39, 25, 299, 249),
+  SAR: row(109, 149, 259, 449, 55, 95, 35, 45, 39, 25, 309, 259),
+  QAR: row(105, 145, 249, 439, 55, 89, 33, 45, 37, 25, 299, 249),
+  KWD: row(9, 12, 21, 37, 5, 8, 3, 4, 3, 2, 25, 21),
+  OMR: row(11, 15, 26, 46, 6, 10, 4, 5, 4, 3, 31, 26),
+  BHD: row(11, 15, 26, 45, 6, 10, 4, 5, 4, 3, 31, 26),
+  CAD: row(39, 54, 95, 165, 21, 35, 12, 17, 14, 10, 115, 95),
+  AUD: row(45, 59, 105, 179, 23, 39, 14, 19, 15, 11, 125, 105),
+  NZD: row(49, 65, 115, 199, 25, 42, 15, 20, 17, 12, 139, 115),
+  SGD: row(39, 52, 89, 155, 20, 33, 12, 16, 13, 9, 109, 89),
+  MYR: row(129, 175, 299, 529, 65, 109, 39, 53, 45, 31, 359, 299),
+  HKD: row(229, 299, 539, 929, 119, 199, 69, 95, 79, 55, 649, 539),
+  CHF: row(26, 35, 59, 99, 13, 22, 8, 10, 9, 6, 69, 59),
+  SEK: row(299, 399, 699, 1190, 149, 249, 89, 119, 99, 69, 849, 699),
+  NOK: row(299, 399, 699, 1190, 149, 249, 89, 119, 99, 69, 849, 699),
+  DKK: row(199, 259, 449, 749, 99, 169, 59, 79, 69, 45, 539, 449),
+  JPY: row(4400, 5900, 9900, 17800, 2200, 3700, 1300, 1800, 1500, 1000, 11900, 9900),
+  ZAR: row(499, 699, 1190, 2090, 269, 449, 159, 209, 179, 119, 1390, 1190),
 };
 
 /** Rough rupees per unit, only to show foreign sales in rupees in Admin totals. Not used for any price. */
@@ -93,7 +94,8 @@ export const INR_PER: Record<Currency, number> = {
 };
 
 /** Admin → Settings "Prices in other currencies": one line per currency, like
-    "USD simple 29, story 39, studio 69, signature 119, links 15, domain 25, year 9, language 12, colours 10, seal 7".
+    "USD simple 29, story 39, studio 69, signature 119, links 15, domain 25, year 9, language 12, colours 10, seal 7,
+    custom 79, custom_simple 69".
     Anything missing keeps the default. */
 export function parsePriceLines(text: string | undefined): Partial<Record<Currency, Partial<PriceRow>>> {
   const out: Partial<Record<Currency, Partial<PriceRow>>> = {};
@@ -101,7 +103,7 @@ export function parsePriceLines(text: string | undefined): Partial<Record<Curren
     const m = line.trim().toUpperCase().match(/^([A-Z]{3})\b(.*)$/);
     if (!m || !isCurrency(m[1])) continue;
     const r: Partial<PriceRow> = {};
-    for (const [, k, v] of m[2].matchAll(/([A-Z]+)\s*[:=]?\s*([\d.,]+)/g)) {
+    for (const [, k, v] of m[2].matchAll(/([A-Z_]+)\s*[:=]?\s*([\d.,]+)/g)) {
       const key = k.toLowerCase() as PriceKey;
       const n = Number(v.replace(/,/g, ""));
       if ((PRICE_KEYS as readonly string[]).includes(key) && Number.isFinite(n) && n > 0) r[key] = n;
