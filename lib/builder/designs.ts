@@ -3,6 +3,7 @@
    The sample settings live next to this file as JSON; they were cleaned of real clients' details on import.
    Client-safe: no Node imports. */
 import followTheSwans from "@/lib/builder/designs/follow-the-swans.json";
+import threadToForever from "@/lib/builder/designs/thread-to-forever.json";
 import hillStation from "@/lib/builder/designs/hill-station.json";
 import fortGates from "@/lib/builder/designs/fort-gates.json";
 import fourLaavan from "@/lib/builder/designs/four-laavan.json";
@@ -62,6 +63,23 @@ const D = (d: Omit<Design, "var" | "file" | "sample">, json: { var: string; file
 const COMMON_HIDE = ["wedding.timezone", "colours"];
 
 export const DESIGNS: Design[] = [
+  D(
+    {
+      id: "thread-to-forever",
+      name: "A Thread to Forever",
+      blurb: "A burgundy envelope and gold wax seal open onto your photographs and four themed celebrations, with crystal blue Sangeet, sage rituals, yellow Haldi and a grand blush wedding.",
+      tags: ["Hindu", "North Indian", "Elegant"],
+      one: "couple.one",
+      two: "couple.two",
+      date: "wedding.start",
+      place: "wedding.venue",
+      endpoint: "rsvp.endpoint",
+      music: "music",
+      hide: ["events.art"],
+      tip: "Your names and initials update throughout. Replace the three sample photos, edit your wedding introduction and each celebration, and choose your music. Photo focus X/Y use 0–100; zoom uses 100–180. Added celebrations reuse the last event’s artwork; you can move or remove any event.",
+    },
+    threadToForever
+  ),
   D(
     {
       id: "follow-the-swans",
