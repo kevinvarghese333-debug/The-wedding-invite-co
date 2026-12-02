@@ -478,3 +478,152 @@ html.scroll-invite{scroll-padding-top:80px}
 .scroll-invite .portrait-window.zoomed{position:relative;width:calc(100% - 18px);aspect-ratio:2/3}.scroll-invite .portrait-window.zoomed img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover!important}.hero-portrait .photo-window.zoomed{aspect-ratio:auto}
 
 .scroll-invite #forever .portrait-window.zoomed{position:relative;width:calc(100% - 18px);aspect-ratio:2/3}.scroll-invite #forever .portrait-window.zoomed #couple-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover!important}
+
+/* A gated, full-screen invitation: one scene at a time, no document scrolling. */
+html.journey-enabled,html.journey-enabled body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;scroll-behavior:auto}
+.journey-enabled{--journey-header:calc(64px + env(safe-area-inset-top,0px))}
+.journey-enabled body{transition:background-color .45s ease}
+.journey-enabled #main{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;overflow:hidden}
+.journey-enabled .topbar{height:var(--journey-header);min-height:0;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 8px max(18px,env(safe-area-inset-left,0px));transform:none!important;background:#fbf3e7;backdrop-filter:none}
+.journey-enabled .topbar .brand{min-height:48px;display:flex;align-items:center;font-size:25px}
+.journey-enabled .topbar .nav{justify-self:end;gap:0}
+.journey-enabled .topbar .nav a{display:none}
+.journey-back{justify-self:start;min-height:48px;padding:10px 0;border:0;background:none;color:inherit;font:400 14px/1.3 var(--sans)}
+.journey-back:disabled{opacity:0;pointer-events:none}
+.journey-enabled .sound{min-height:48px;padding:8px 0;font-size:13px}
+.journey-screen{position:absolute!important;top:var(--journey-header);left:0;width:100%;height:calc(100vh - var(--journey-header));height:calc(100dvh - var(--journey-header));min-height:0!important;margin:0;overflow:hidden;isolation:isolate}
+.journey-enabled #events{background:transparent;padding:0}
+.journey-enabled .event,.journey-enabled .mandap,.journey-enabled .wedding{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0;padding:0;overflow:hidden}
+.journey-enabled .event:after{display:none}
+.screen-active{z-index:2}.scene-outgoing{z-index:3!important;pointer-events:none;animation:scene-leave .5s ease both}.scene-enter{animation:scene-arrive .55s ease both}
+@keyframes scene-leave{from{opacity:1}to{opacity:0}}@keyframes scene-arrive{from{opacity:0}to{opacity:1}}
+.journey-enabled .event .door-lobby{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0}
+.journey-enabled .event .art-stage,.journey-enabled .event .render-wrap{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;border-radius:0;transform:none!important}
+.journey-enabled .event .render-wrap:before{display:none}
+.journey-enabled .door-portal{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}
+.journey-enabled .door-portal:disabled{opacity:1;cursor:default}
+.journey-enabled .event .door-portal .render-reveal{border-radius:0}
+.journey-enabled .door-leaf img{object-fit:cover}
+.journey-enabled .door-portal .event-render{height:100%;width:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 50%;filter:none!important}
+.venue-depth{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:hidden}
+.phase-venue .venue-depth{animation:venue-arrive 2.6s ease-out both}
+@keyframes venue-arrive{from{transform:scale(1.035)}to{transform:scale(1)}}
+.journey-enabled .event .door-title{position:absolute;z-index:6;left:0;right:0;top:9%;max-width:700px;margin:0 auto;padding:0 24px;font-size:clamp(40px,6vw,72px);line-height:1.05;pointer-events:none;text-shadow:0 1px 14px #fbf3e755;transition:opacity .45s,transform .6s}
+.journey-enabled .cocktail .door-title{text-shadow:0 3px 18px #07111de0}
+.journey-enabled .door-lobby>.eyebrow{position:absolute;z-index:6;top:5%;width:100%;margin:0;pointer-events:none}
+.journey-enabled .door-prompt{position:absolute;z-index:6;bottom:calc(28px + env(safe-area-inset-bottom,0px));left:0;right:0;margin:0;padding:14px 24px;font-size:14px;letter-spacing:1px;text-shadow:0 1px 12px var(--scene-base);pointer-events:none;transition:opacity .4s}
+.journey-enabled .door-prompt:before{content:'';position:absolute;inset:0 20%;z-index:-1;border:1px solid #b68b5080;border-radius:999px;background:var(--scene-base);opacity:.9}
+.journey-enabled .door-medallion{width:68px;height:68px;top:56%}
+.journey-enabled .door-medallion>span{font-size:23px}
+.journey-enabled .door-medallion i{font-size:15px}
+.journey-enabled .door-open .door-title{opacity:0;transform:translateY(-10px)}
+.journey-enabled .door-open .door-lobby>.eyebrow,.journey-enabled .door-open .door-prompt{opacity:0}
+.event:before{content:'';position:absolute;inset:0;z-index:6;background:#17111570;opacity:0;pointer-events:none;transition:opacity .55s}
+.event.phase-details:before{opacity:1}
+.journey-enabled .event .door-details{position:absolute;inset:0;z-index:8;display:grid;place-items:center;width:100%;max-width:none;height:100%;margin:0;padding:18px 24px calc(20px + env(safe-area-inset-bottom,0px));animation:none}
+.details-card{width:min(100%,570px);max-height:100%;overflow-y:auto;overscroll-behavior:contain;padding:28px 30px 24px;border:1px solid #b68b5060;border-radius:12px;background:#fbf5ecef;color:#542738;text-align:center;box-shadow:0 12px 45px #24121b15;scrollbar-width:thin}
+.phase-details .details-card{animation:details-arrive .65s ease both}
+@keyframes details-arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.journey-enabled .event .details-title{display:block;position:static;margin:0 0 14px;font-size:clamp(35px,4vw,48px);line-height:1.05;letter-spacing:.4px;outline:none}
+.journey-enabled .event .details-card .script{font-size:26px;line-height:1.2;margin:0 auto 14px;text-wrap:balance}
+.journey-enabled .event .details-card .description{font-size:14px;line-height:1.5;margin:10px auto 14px;max-width:440px}
+.journey-enabled .event .details-card .when{padding:14px 0;margin:16px 0;gap:22px}
+.journey-enabled .event .details-card .day{font-size:44px}
+.journey-enabled .event .details-card .day small{font-size:18px}
+.journey-enabled .event .details-card .time,.journey-enabled .event .details-card .time span{font-size:14px;line-height:1.5}
+.journey-enabled .event .details-card .location{font-size:15px;line-height:1.5;margin:0}
+.journey-enabled .event .details-card .venue-label{font-size:11px;margin-bottom:4px}
+.journey-enabled .event .details-card .dress{font-size:14px;line-height:1.5;margin:14px 0 4px}
+.journey-enabled .event .details-card .dress-note{font-size:19px;margin:4px 0 12px}
+.journey-enabled .event .details-card .event-actions{margin-top:16px;gap:10px}
+.journey-enabled .event .details-card .text-link{min-width:0;flex:1 1 130px;min-height:46px;padding:10px 14px;font-size:13px;color:#542738;border-color:#8c6a68}
+.journey-enabled .event .details-card a.text-link{background:#6b2038;border-color:#6b2038;color:#fbf3e7}
+.journey-enabled .next-door{width:100%;margin:18px 0 0;min-height:46px;border-color:#6b2038;background:#6b2038;color:#fbf3e7;font-size:14px}
+.view-venue{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:0;border-bottom:1px solid #b68b5050;padding:8px 0;margin-top:7px;color:#6b2038;background:none;font-size:13px}
+.venue-controls{position:absolute;z-index:7;bottom:calc(26px + env(safe-area-inset-bottom,0px));left:24px;right:24px;display:flex;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s}
+.phase-venue .venue-controls{opacity:1;pointer-events:auto}
+.venue-controls button{min-height:48px;border:1px solid #b68b5070;border-radius:999px;padding:12px 26px;background:#fbf3e7ef;color:#542738;font-size:14px}
+.journey-enabled .reveal,.journey-enabled [data-fly],.journey-enabled [data-fly].render-reveal{opacity:1!important;transform:none!important;transition:none!important}
+.journey-enabled .hero{display:grid;place-items:center;padding:18px max(24px,env(safe-area-inset-right,0px));text-align:center;background:#fbf3e7;overflow-y:auto;overscroll-behavior:contain}
+.journey-enabled .hero-layout{width:100%;max-width:1000px;display:grid;grid-template-columns:1.15fr .85fr;gap:45px;align-items:center;margin:auto}
+.journey-enabled .hero-inner{max-width:580px}
+.journey-enabled .hero-arch{inset:12px;border-radius:48% 48% 0 0;opacity:.6;clip-path:none;animation:none}
+.journey-enabled .hero-botanical{opacity:.2;max-height:60%;top:auto;bottom:0}
+.journey-enabled .hero .invocation{font-size:10px;margin-bottom:10px;letter-spacing:.5px;line-height:1.4}
+.journey-enabled .hero .om{font-size:22px;margin-bottom:4px}
+.journey-enabled .hero .eyebrow{font-size:10px;margin-bottom:8px;line-height:1.4;letter-spacing:1.6px}
+.journey-enabled .hero h1{font-size:clamp(50px,6vw,76px);margin:12px 0;line-height:.85}
+.journey-enabled .hero .script{font-size:26px}
+.journey-enabled .hero .parents{font-size:13px;margin-top:12px;line-height:1.7}
+.journey-enabled .hero .hero-date{margin:16px 0 12px;gap:14px}
+.journey-enabled .hero .hero-date .big{font-size:36px;padding-inline:16px}
+.journey-enabled .hero .hero-date .big small{font-size:18px}
+.journey-enabled .hero .hero-date>span{font-size:11px}
+.journey-enabled .hero .venue-line{font-size:12px;line-height:1.5;margin:10px auto}
+.journey-enabled .hero .venue-label{font-size:10px;margin-bottom:3px}
+.journey-enabled .journey-start,.journey-family{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:15px;padding:11px 24px;border:1px solid #6b2038;border-radius:999px;color:#fbf3e7;background:#6b2038;font:400 14px/1.4 var(--sans);letter-spacing:.2px;text-decoration:none}
+.journey-enabled .hero-portrait{width:100%;max-width:300px;margin:0 auto;order:0}
+.journey-enabled #forever{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:22px 24px;overflow-y:auto;overscroll-behavior:contain}
+.journey-enabled #forever .forever-photo{width:min(100%,240px);flex-shrink:0}
+.journey-enabled #forever .photo-frame{width:min(100%,clamp(160px,28svh,240px))}
+.journey-enabled #forever .moments-title{font-size:30px;line-height:1.1;margin:0 0 18px}
+.journey-enabled #forever .forever-copy{max-width:580px}
+.journey-enabled #forever .forever-copy h2{font-size:clamp(26px,3.2vw,38px);line-height:1.25;margin:0 auto 12px}
+.journey-enabled #forever .signature{font-size:26px;line-height:1.3}
+.journey-enabled .journey-family{margin:0;flex-shrink:0}
+.journey-enabled .family{padding:0;background:#eee2d6;overflow:hidden}
+.family-scroll{height:100%;width:100%;overflow-y:auto;overscroll-behavior:contain;padding:24px 24px 0}
+.journey-enabled .family .blessing{padding:0 0 22px;background:none}
+.journey-enabled .family .blessing .elders{font-size:13px;line-height:1.6}
+.journey-enabled .family details{max-width:650px}
+.journey-enabled .family summary .family-invite{font-size:25px!important;line-height:1.3!important}
+.journey-enabled .family .family-members p{font-size:14px;line-height:1.7}
+.journey-enabled .family .family-members .names{font-size:21px}
+.journey-enabled .family footer{margin:28px -24px 0;padding:26px 24px calc(24px + env(safe-area-inset-bottom,0px))}
+.journey-enabled .family footer .footer-mark,.journey-enabled .family footer #footer-dates{display:none}
+.journey-enabled .family footer .music-credit{margin-top:10px}
+.journey-enabled .family .maker-credit{margin-top:14px}
+@media(max-width:800px),(max-height:500px) and (pointer:coarse){
+ .journey-enabled .hero-layout{display:flex;flex-direction:column;gap:9px;max-width:540px}
+ .journey-enabled .hero-portrait{order:-1;max-width:clamp(96px,16svh,132px)}
+ .journey-enabled .hero h1{font-size:clamp(35px,5.6svh,46px);margin:9px 0}
+ .journey-enabled .hero .script{font-size:23px}
+ .journey-enabled .hero .parents{font-size:12px;margin-top:8px;line-height:1.6}
+ .journey-enabled .hero .hero-date{margin:12px 0 8px;gap:12px}
+ .journey-enabled .hero .hero-date .big{font-size:32px}
+ .journey-enabled .hero .hero-date .big small{font-size:16px}
+ .journey-enabled .hero .venue-line{font-size:11px;margin:8px auto}
+ .journey-enabled .journey-start{margin-top:7px;min-height:44px}
+ .journey-enabled .event .door-title{top:9%;font-size:clamp(42px,10.5vw,58px)}
+ .journey-enabled .event .door-details{padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+ .details-card{padding:23px 20px 16px;border-radius:10px}
+ .journey-enabled .event .details-title{font-size:38px}
+}
+@media(max-height:650px){.journey-enabled .hero{place-items:start center}.journey-enabled #forever{justify-content:flex-start}.journey-enabled #forever .photo-frame{width:160px}.journey-enabled .event .door-details{padding-block:10px}.details-card{padding:18px 20px 12px}}
+@media(max-height:500px) and (min-width:550px){.journey-enabled .hero-layout{display:grid;grid-template-columns:1.1fr .7fr;gap:24px}.journey-enabled .hero-portrait{order:0;max-width:200px}.journey-enabled .hero h1{font-size:42px}.journey-enabled .event .door-title{top:6%;font-size:40px}}
+@media(prefers-reduced-motion:reduce){.scene-enter,.scene-outgoing,.phase-venue .venue-depth,.phase-details .details-card{animation:none!important}.journey-enabled body,.event:before{transition:none}.journey-enabled .door-open .door-title{transform:none}}
+
+/* Click-through scenes retain the latest copy, translucency and focal-point crop. */
+.journey-enabled .event .door-title,.journey-enabled .door-lobby>.eyebrow{display:none}
+.journey-enabled .details-card{background:#fbf5ece0}
+.journey-enabled .event .details-card .event-intro,.journey-enabled .event .details-card .description{font:400 1rem/1.6 var(--sans);max-width:440px;margin:0 auto 14px;letter-spacing:0;text-wrap:balance}
+.journey-enabled .hero-portrait{flex-shrink:0}
+.journey-enabled #forever .forever-photo{width:min(100%,260px)}
+.journey-enabled #forever .portrait-frame{display:block;position:relative;width:100%;max-width:260px;aspect-ratio:auto;height:auto;margin:0 auto!important;border-radius:145px 145px 3px 3px;transform:none!important;padding:0}
+.journey-enabled #forever .portrait-window{position:relative;inset:auto;display:block;width:calc(100% - 18px);height:auto;aspect-ratio:2/3;margin:9px;overflow:hidden;border-radius:inherit}
+.journey-enabled #forever #couple-photo{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:100%;object-fit:cover!important;object-position:50% 50%!important;transform:scale(1.45)!important;transform-origin:100% 0%}
+.journey-enabled .hero .hero-date>span{font-size:12px}
+.journey-enabled .family .maker-credit{pointer-events:auto}
+@media(max-width:800px){
+ .journey-enabled .hero{place-items:start center;padding-top:20px;padding-bottom:24px}
+ .journey-enabled .hero-layout{margin-block:auto;gap:14px}
+ .journey-enabled .hero-portrait{max-width:clamp(150px,24svh,190px)}
+ .journey-enabled .hero-arch{inset:10px 12px 12px}
+ .journey-enabled .hero h1{font-size:clamp(40px,6svh,50px)}
+ .journey-enabled .hero .parents{font-size:14px}
+ .journey-enabled .hero .venue-line{font-size:13px}
+}
+@media(max-height:650px){.journey-enabled #forever .portrait-frame{max-width:180px}.journey-enabled #forever .forever-photo{width:min(100%,180px)}}
+@media(max-height:500px) and (min-width:550px){.journey-enabled .hero-portrait{max-width:200px}}
+
+.journey-enabled #forever #couple-photo{position:static;width:100%;height:auto;aspect-ratio:auto 3/4;object-fit:contain!important;transform:none!important}.journey-enabled #forever .portrait-window{aspect-ratio:auto}.journey-enabled #forever .portrait-window.zoomed{position:relative;aspect-ratio:2/3}.journey-enabled #forever .portrait-window.zoomed #couple-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover!important}.journey-enabled .family-members p{white-space:pre-line}.journey-enabled .studio-rsvp{padding:24px;overflow-y:auto}.journey-enabled .hero-layout.no-photo{grid-template-columns:1fr}.journey-enabled .hero h1{overflow-wrap:anywhere}.journey-enabled #forever .signature{text-align:center}.journey-enabled .venue-depth{height:100%}.journey-enabled .event .event-render{max-height:none}.journey-enabled .event .door-details .details-card{margin:0 auto}.journey-enabled .journey-screen[hidden]{display:none!important}
