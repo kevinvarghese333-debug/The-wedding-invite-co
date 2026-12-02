@@ -2,6 +2,7 @@
    (in public/builder/designs/<id>) plus its settings file, which couples edit in the builder.
    The sample settings live next to this file as JSON; they were cleaned of real clients' details on import.
    Client-safe: no Node imports. */
+import followTheSwans from "@/lib/builder/designs/follow-the-swans.json";
 import hillStation from "@/lib/builder/designs/hill-station.json";
 import fortGates from "@/lib/builder/designs/fort-gates.json";
 import fourLaavan from "@/lib/builder/designs/four-laavan.json";
@@ -61,6 +62,25 @@ const D = (d: Omit<Design, "var" | "file" | "sample">, json: { var: string; file
 const COMMON_HIDE = ["wedding.timezone", "colours"];
 
 export const DESIGNS: Design[] = [
+  D(
+    {
+      id: "follow-the-swans",
+      name: "Follow the Swans",
+      blurb: "A watercolor lake, blue hydrangeas and two swans that follow your story. Tangerine lettering, family blessings, every celebration, your photos and music.",
+      tags: ["Floral", "Destination", "Romantic", "Story"],
+      one: "couple.one.first",
+      two: "couple.two.first",
+      date: "wedding.start",
+      place: "venue.place",
+      endpoint: "rsvp.endpoint",
+      demo: "rsvp.demo",
+      music: "music.file",
+      hide: ["wedding.timezone"],
+      tip: "Check the wedding date and each celebration's own date and venue. In story text, {one} and {two} automatically use your names. You can hide the story, gallery or family section if you prefer.",
+    },
+    followTheSwans
+  ),
+
   D(
     {
       id: "hill-station",
