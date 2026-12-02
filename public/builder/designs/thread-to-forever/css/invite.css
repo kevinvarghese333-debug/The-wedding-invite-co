@@ -627,3 +627,8 @@ html.journey-enabled,html.journey-enabled body{width:100%;height:100%;overflow:h
 @media(max-height:500px) and (min-width:550px){.journey-enabled .hero-portrait{max-width:200px}}
 
 .journey-enabled #forever #couple-photo{position:static;width:100%;height:auto;aspect-ratio:auto 3/4;object-fit:contain!important;transform:none!important}.journey-enabled #forever .portrait-window{aspect-ratio:auto}.journey-enabled #forever .portrait-window.zoomed{position:relative;aspect-ratio:2/3}.journey-enabled #forever .portrait-window.zoomed #couple-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover!important}.journey-enabled .family-members p{white-space:pre-line}.journey-enabled .studio-rsvp{padding:24px;overflow-y:auto}.journey-enabled .hero-layout.no-photo{grid-template-columns:1fr}.journey-enabled .hero h1{overflow-wrap:anywhere}.journey-enabled #forever .signature{text-align:center}.journey-enabled .venue-depth{height:100%}.journey-enabled .event .event-render{max-height:none}.journey-enabled .event .door-details .details-card{margin:0 auto}.journey-enabled .journey-screen[hidden]{display:none!important}
+
+/* The arch follows the whole introduction, including the venue and entry control. */
+.journey-enabled .hero-layout{position:relative;padding:24px 16px 22px;isolation:isolate}
+.journey-enabled .hero-layout>.hero-arch{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.journey-enabled .hero .venue-line{overflow-wrap:anywhere}

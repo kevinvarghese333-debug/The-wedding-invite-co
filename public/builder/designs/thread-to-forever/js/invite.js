@@ -61,6 +61,7 @@ async function enterDoor(index){
 }
 function backJourney(){const s=journeyState;if(s.screen==='events'){if(s.phase==='details')goJourney('events',s.index,'venue');else if(s.phase==='venue')goJourney('events',s.index,'door');else if(s.index>0)goJourney('events',s.index-1,'details');else goJourney('home');}else if(s.screen==='forever')goJourney('events',events.length-1,'details');else if(s.screen==='family')goJourney('forever');else if(s.screen==='rsvp')goJourney('family');}
 function setupJourney(){
+ const heroLayout=document.querySelector('.hero-layout');heroLayout.prepend(document.querySelector('.hero-arch'));
  document.documentElement.classList.remove('scroll-invite');document.documentElement.classList.add('journey-enabled');
  const family=document.querySelector('.family');family.id='family';const scroll=document.createElement('div');scroll.className='family-scroll';scroll.append(...family.childNodes);family.append(scroll);scroll.prepend(document.querySelector('.blessing'));scroll.append(document.querySelector('footer'));
  for(const el of [$('home'),$('events'),$('forever'),family,$('rsvp')])el.classList.add('journey-screen');$('festivities').hidden=true;$('together')?.setAttribute('hidden','');
