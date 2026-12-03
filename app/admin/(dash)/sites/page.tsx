@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { listSites, siteSummary, siteStats } from "@/lib/builder/sites";
+import { draftStage, listSites, siteSummary, siteStats, type Site } from "@/lib/builder/sites";
 import { findDesign } from "@/lib/builder/designs";
 import { SiteBadge } from "@/components/admin/site-badge";
 import { templateOrDefault } from "@/lib/builder/templates";
@@ -26,6 +26,7 @@ export default async function SitesPage({ searchParams }: { searchParams: SP }) 
     ["live", "Live"],
     ["contact", "Drafts with contact"],
     ["draft", "All drafts"],
+    ...(stats.team ? [["team", `Our tests (${stats.team})`]] : []),
   ];
   const href = (id: string) => {
     const p = new URLSearchParams();
@@ -49,7 +50,7 @@ export default async function SitesPage({ searchParams }: { searchParams: SP }) 
       {sp.deleted ? <Card className="px-5 py-4 text-sm">Invitation deleted.</Card> : null}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[
-          [<LayoutTemplate key="a" />, "Designs started", stats.total, `${stats.thisWeek} this week`],
+          [<LayoutTemplate key="a" />, "Designs started", stats.total, `${stats.thisWeek} in the last 7 days${stats.team ? ` · ${stats.team} of ours not counted` : ""}`],
           [<Send key="b" />, "Waiting to publish", stats.requested, "Take payment, then publish"],
           [<Sparkles key="c" />, "Live", stats.live, ""],
           [<IndianRupee key="d" />, "Builder revenue", rupees(stats.revenue), ""],
@@ -96,10 +97,11 @@ export default async function SitesPage({ searchParams }: { searchParams: SP }) 
                 <TableRow>
                   <TableHead className="pl-5">Couple</TableHead>
                   <TableHead>Design</TableHead>
+                  <TableHead>Progress</TableHead>
                   <TableHead>Wedding</TableHead>
                   <TableHead>Contact</TableHead>
                   <TableHead>Status</TableHead>
-                  <TableHead className="pr-5">Edited</TableHead>
+                  <TableHead className="pr-5">Started</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -113,13 +115,19 @@ export default async function SitesPage({ searchParams }: { searchParams: SP }) 
                         </Link>
                       </TableCell>
                       <TableCell>{(findDesign(s.template) ?? templateOrDefault(s.template)).name}</TableCell>
+                      <TableCell>
+                        <Progress s={s} />
+                      </TableCell>
                       <TableCell>{d.date ? fmtDate(d.date) : <span className="text-muted-foreground">Not set</span>}</TableCell>
                       <TableCell className="tabular-nums">{s.phone ? fmtPhone(s.phone) : <span className="text-muted-foreground">Not saved</span>}</TableCell>
                       <TableCell>
                         <SiteBadge s={s} />
                         {s.rsvps ? <span className="text-muted-foreground ml-2 text-xs">{s.rsvps} RSVPs</span> : null}
                       </TableCell>
-                      <TableCell className="text-muted-foreground pr-5">{ago(s.updated_at)}</TableCell>
+                      <TableCell className="text-muted-foreground pr-5 whitespace-nowrap">
+                        {fmtDate(s.created_at)}
+                        <span className="block text-xs">edited {ago(s.updated_at)}</span>
+                      </TableCell>
                     </TableRow>
                   );
                 })}
@@ -138,7 +146,9 @@ export default async function SitesPage({ searchParams }: { searchParams: SP }) 
                           {(findDesign(s.template) ?? templateOrDefault(s.template)).name}
                           {d.date ? ` · ${fmtDate(d.date)}` : ""}
                         </p>
-                        <p className="text-muted-foreground mt-0.5 text-[13px]">{ago(s.updated_at)}</p>
+                        <p className="text-muted-foreground mt-0.5 text-[13px]">
+                          Started {fmtDate(s.created_at)} · <Progress s={s} />
+                        </p>
                       </div>
                       <SiteBadge s={s} />
                     </Link>
@@ -151,4 +161,15 @@ export default async function SitesPage({ searchParams }: { searchParams: SP }) 
       </Card>
     </div>
   );
+}
+
+/* How far a couple has got, so a draft still showing the sample names isn't mistaken for a real couple. */
+function Progress({ s }: { s: Site }) {
+  if (s.team) return <span className="text-muted-foreground">Our test</span>;
+  if (s.paid_at) return <span>Paid</span>;
+  if (s.checkout_at || s.publish_requested_at) return <span>Opened publish</span>;
+  const stage = draftStage(s);
+  if (stage === "complete") return <span>{s.phone || s.email ? "Names, date, contact" : "Names and date in"}</span>;
+  if (stage === "editing") return <span className="text-muted-foreground">Editing</span>;
+  return <span className="text-muted-foreground">Sample untouched</span>;
 }

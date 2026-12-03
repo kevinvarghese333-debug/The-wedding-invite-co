@@ -28,7 +28,7 @@ export async function onContactSaved(s: Site) {
       package: "diy",
       functions: d.events.length ? String(d.events.length) : null,
       message: `Designing "${t.name}" in the builder: ${d.names}. Open it: ${adminLink(s)}`,
-      source: "builder",
+      source: s.src ? `builder · first ${s.src}` : "builder",
     });
     setLead(s.id, lead.id);
     await notifyNewLead(lead);

@@ -114,7 +114,9 @@ export function EnquiryForm({
     const data = Object.fromEntries(form.entries()) as Record<string, string>;
     const params = new URLSearchParams(window.location.search);
     const utm = ["utm_source", "utm_medium", "utm_campaign"].map((k) => params.get(k)).filter(Boolean).join(" / ");
-    data.source = [origin, variant === "preview" ? `cta-${getCtaVariant()}` : `form-${variant}`, utm, document.referrer ? `from ${document.referrer}` : ""].filter(Boolean).join(" · ");
+    // Where this couple first found us (set by the visitor beacon), so the scorecard can count referral orders.
+    const first = document.cookie.split("; ").find((c) => c.startsWith("twic_src="))?.slice(9) || "";
+    data.source = [origin, variant === "preview" ? `cta-${getCtaVariant()}` : `form-${variant}`, first ? `first ${decodeURIComponent(first)}` : "", utm, document.referrer ? `from ${document.referrer}` : ""].filter(Boolean).join(" · ");
     if (design) data.message = [`Design: ${design}`, data.message].filter(Boolean).join("\n\n");
     setStatus("sending");
     setErrors({});

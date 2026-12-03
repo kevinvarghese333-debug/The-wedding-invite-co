@@ -13,6 +13,7 @@ import { findDesign } from "@/lib/builder/designs";
 import { editLink, liveUrl, siteDue } from "@/lib/builder/server";
 import { money } from "@/lib/money";
 import { templateOrDefault } from "@/lib/builder/templates";
+import { setTeamAction } from "@/app/admin/scorecard-actions";
 import { deleteSiteAction, markPaidAction, publishChangesAction, revokeAction, setPlanAction, setSlugAction, setStatusAction } from "@/app/admin/site-actions";
 import { fmtDate, fmtDateTime, fmtPhone } from "@/lib/format";
 import { whatsappHref } from "@/lib/whatsapp";
@@ -44,6 +45,10 @@ export default async function SiteAdminPage({ params, searchParams }: Props) {
     ["Email", s.email ? <a key="e" className="underline underline-offset-4" href={`mailto:${s.email}`}>{s.email}</a> : "Not saved"],
     ["Started", fmtDateTime(s.created_at)],
     ["Last edited", fmtDateTime(s.updated_at)],
+    ["First came from", s.src || "Not known"],
+    ["Names and date in", s.completed_at ? fmtDateTime(s.completed_at) : "Not yet"],
+    ["Opened publish", s.checkout_at ? fmtDateTime(s.checkout_at) : "Not yet"],
+    ["On the scorecard", s.team ? "No, our test" : "Yes"],
     ["Asked to publish", s.publish_requested_at ? fmtDateTime(s.publish_requested_at) : "No"],
     ["Says they paid", s.claim_ref ? `UTR ${s.claim_ref} · ${fmtDateTime(s.claimed_at)}` : "No"],
     ["Paid", s.paid_at ? `${cash(s.amount)} · ${s.payment_method}${s.payment_ref ? ` · ${s.payment_ref}` : ""} · ${fmtDateTime(s.paid_at)}` : "Not yet"],
@@ -205,6 +210,19 @@ export default async function SiteAdminPage({ params, searchParams }: Props) {
                 <Button type="submit" variant="outline">Make a new link (old ones stop working)</Button>
               </form>
             </div>
+          </Card>
+          <Card className="gap-3 p-5">
+            <h2 className="text-lg font-semibold">{s.team ? "Our test" : "Real couple or our test?"}</h2>
+            <p className="text-muted-foreground text-sm">
+              {s.team
+                ? "Started on one of our devices, so it isn't counted on the scorecard."
+                : "Counted on the weekly scorecard. If one of us made it to try things out, mark it so the numbers stay true."}
+            </p>
+            <form action={setTeamAction}>
+              <input type="hidden" name="id" value={s.id} />
+              <input type="hidden" name="on" value={s.team ? "0" : "1"} />
+              <Button type="submit" variant="outline">{s.team ? "Count it as a real couple" : "Mark as our test"}</Button>
+            </form>
           </Card>
           <Card className="gap-3 p-5">
             <h2 className="text-destructive text-lg font-semibold">Delete</h2>

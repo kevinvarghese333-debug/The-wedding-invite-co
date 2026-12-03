@@ -27,7 +27,7 @@ export const ADDONS: Addon[] = [
   { id: "language", title: "A second language", blurb: "We add Malayalam, Hindi or any language they choose, with a switch for guests.", setting: "addon_b_language", price: 799, team: true },
   { id: "colours", title: "Colours to match their outfits", blurb: "They send their colours and we recolour the design to match.", setting: "addon_b_colours", price: 699, team: true },
   { id: "seal", title: "A wax seal with their initials", blurb: "The opening gets a wax seal made with their initials.", setting: "addon_b_seal", price: 499, team: true },
-  { id: "custom", title: "Customised entirely for you by our team", blurb: "We rework the whole design around you: layout, colours, photos, wording and the opening. We agree the details on WhatsApp first; bigger changes may cost more.", setting: "addon_b_custom", price: 5999, team: true, from: true },
+  { id: "custom", title: "Customised entirely for you by our team", blurb: "We rework the whole design around you: layout, colours, photos, wording and the opening. We agree the details on WhatsApp first; bigger changes may cost more. Includes 2 rounds of changes after your preview.", setting: "addon_b_custom", price: 5999, team: true, from: true },
   { id: "build", title: "We build it from your WhatsApp messages", blurb: "Too busy? Send us your details and photos on WhatsApp and we put it all together for you.", setting: "addon_b_build", price: 2999, offered: false },
 ];
 

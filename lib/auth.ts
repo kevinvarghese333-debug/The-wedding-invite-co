@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { siteUrl } from "@/lib/config";
+import { cookieDomain, TEAM_COOKIE } from "@/lib/analytics";
 
 export const SESSION_COOKIE = "wic_admin";
 const THIRTY_DAYS = 30 * 24 * 60 * 60 * 1000;
@@ -35,6 +36,12 @@ export async function startSession() {
     path: "/",
     maxAge: THIRTY_DAYS / 1000,
   });
+  await markTeamDevice();
+}
+
+/** This browser belongs to the team: its visits and test drafts stay out of the scorecard (main site and builder). */
+export async function markTeamDevice() {
+  (await cookies()).set(TEAM_COOKIE, "1", { sameSite: "lax", secure: siteUrl().startsWith("https://"), path: "/", maxAge: 5 * 365 * 86_400, domain: cookieDomain() });
 }
 
 export async function endSession() {

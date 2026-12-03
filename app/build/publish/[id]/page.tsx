@@ -2,8 +2,10 @@ import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { BuilderHeader } from "@/components/builder/header";
 import { PublishFlow } from "@/components/builder/publish-flow";
-import { getSite, siteSummary, suggestSlug } from "@/lib/builder/sites";
-import { canEdit, getBase, liveUrl, siteDue } from "@/lib/builder/server";
+import { getSite, markCheckout, siteSummary, suggestSlug } from "@/lib/builder/sites";
+import { canEdit, getBase, liveUrl, ownsSite, siteDue } from "@/lib/builder/server";
+import { isAdmin } from "@/lib/auth";
+import { TEAM_COOKIE } from "@/lib/analytics";
 import { isOffered, parseAddons } from "@/lib/builder/addons";
 import { getCurrency, getT } from "@/lib/builder/locale";
 import { OFFER_COOKIE } from "@/lib/builder/offer";
@@ -18,6 +20,8 @@ export default async function PublishPage({ params }: { params: Promise<{ id: st
   const base = await getBase();
   const site = getSite(id);
   if (!site || !(await canEdit(site))) redirect(`${base}/edit/${id}`);
+  // The couple (not us) opening this page counts as a checkout start on the scorecard.
+  if (!site.paid_at && !site.checkout_at && !site.team && (await ownsSite(site)) && !(await isAdmin()) && (await cookies()).get(TEAM_COOKIE)?.value !== "1") markCheckout(site.id);
   const d = siteSummary(site);
   const slug = site.slug || suggestSlug(d, site.id);
   const addons = parseAddons(site.addons).filter(isOffered);

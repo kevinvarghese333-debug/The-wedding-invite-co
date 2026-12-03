@@ -12,7 +12,7 @@ export const SETTING_FIELDS = [
   { key: "stats_guests", label: "Guests reached", type: "text", help: "A number, for example 6,500." },
   { key: "turnaround", label: "Turnaround", type: "text", help: "For example: Preview in 48 hours, live in 5 days." },
   { key: "payment_terms", label: "Payment terms", type: "text", help: "For example: 50% to start, 50% before the link goes live." },
-  { key: "revisions", label: "Changes and revisions", type: "text", help: "For example: Unlimited text changes until the wedding day, 2 rounds of design changes." },
+  { key: "revisions", label: "Changes and revisions", type: "text", help: "Shown under Good to know on the main site. Empty means: 2 rounds with The Studio, 3 with The Signature, time and venue updates free until the wedding day, extra rounds charged." },
   { key: "refund_policy", label: "Refund or no-obligation policy", type: "text", help: "For example: The preview is free. Pay only if you love it." },
   { key: "instagram_url", label: "Instagram link", type: "url", help: "For example https://instagram.com/theweddinginviteco" },
   { key: "founder_name", label: "Founder names", type: "text", help: "Shown as the sign-off, for example Kevin Varghese & Greeny Saju." },
@@ -33,6 +33,7 @@ export const SETTING_FIELDS = [
   { key: "addon_b_seal", label: "Builder add-on: a wax seal with their initials (set up by the team), in rupees", type: "text", help: "Empty means ₹499." },
   { key: "intl_prices", label: "Builder: prices in other currencies", type: "textarea", help: "Visitors outside India see prices in their own currency. One line per currency you want to change, for example: USD simple 29, story 39, links 15, domain 25, year 9, language 12, colours 10, seal 7, custom 79, custom_simple 69. Anything you leave out keeps our default. One price covers every function on the invitation. Card payments in other currencies need Razorpay international payments switched on." },
   { key: "first_offer", label: "Builder: 10% off for first-timers", type: "toggle", help: "Shows a bar offering 10% off. Couples get a code after giving their names, WhatsApp number and email, and you get them as a lead." },
+  { key: "addon_round", label: "Add-on price: an extra round of changes (The Studio and The Signature)", type: "text", help: "After the rounds included: 2 with The Studio, 3 with The Signature. Empty means ₹999." },
   { key: "addon_year", label: "Add-on price: one more year live (The Studio and The Signature)", type: "text", help: "These stay live until a week after the couple's last function. Empty means ₹399." },
   { key: "call_link", label: "Link for “Book a free call”", type: "url", help: "A Calendly or Google Calendar booking link. Empty opens WhatsApp with a message asking for a call." },
   { key: "upi_id", label: "UPI ID for builder payments", type: "text", help: "For example yourname@okbank. Couples see a QR code with the amount filled in, then tell us their transaction ID. Only used while Razorpay keys aren't set." },
@@ -51,6 +52,8 @@ const DEFAULTS: Settings = {
   addon_year: "₹399",
   addon_domain: "₹1,599",
   addon_links: "₹999",
+  addon_round: "₹999",
+  revisions: "The Studio includes 2 rounds of changes to the design and wording after your preview; The Signature includes 3. Time, venue and other detail updates are free until the wedding day. Extra rounds are charged.",
 };
 
 let ready = false;

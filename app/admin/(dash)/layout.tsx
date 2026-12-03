@@ -36,6 +36,9 @@ export default async function DashLayout({ children }: { children: React.ReactNo
                 Builder{requested ? <span className="bg-clay text-clay-foreground ml-1 rounded-full px-1.5 text-xs">{requested}</span> : null}
               </Link>
             </Button>
+            <Button variant="ghost" size="sm" asChild>
+              <Link href="/admin/scorecard">Scorecard</Link>
+            </Button>
             <Button variant="ghost" size="sm" asChild className="max-sm:hidden">
               <Link href="/admin/music">Music</Link>
             </Button>

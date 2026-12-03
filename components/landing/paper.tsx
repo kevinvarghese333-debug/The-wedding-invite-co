@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { EnquireButton } from "@/components/landing/enquiry";
 import { afterLoadOrScroll } from "@/components/landing/motion-gate";
 
@@ -213,7 +214,7 @@ function FairyLights({ className }: { className: string }) {
 
 /* ---------- hero: maroon stage, cutouts in the corners, envelope opens on scroll ---------- */
 
-export function PaperHero() {
+export function PaperHero({ builder }: { builder: string }) {
   const stage = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -308,8 +309,13 @@ export function PaperHero() {
         <DotHeadline />
         <p className="pc-lede">One link that invites, informs and counts your guests. Designed for the two of you, sent on WhatsApp.</p>
         <div className="pc-cta">
-          <EnquireButton origin="hero" size="lg" variant="clay" className="h-auto min-h-10 rounded-full py-2.5 whitespace-normal">
-            Contact us to build your dream invite <ArrowRight />
+          <Button asChild size="lg" variant="clay" className="h-auto min-h-10 rounded-full py-2.5 whitespace-normal">
+            <a href={`${builder}/?from=site-hero`}>
+              Get a free preview <ArrowRight />
+            </a>
+          </Button>
+          <EnquireButton origin="hero" variant="link" className="pc-ghost h-auto p-0 whitespace-normal">
+            Contact us to build your dream invite
           </EnquireButton>
         </div>
       </div>

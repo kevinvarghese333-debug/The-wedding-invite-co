@@ -76,7 +76,7 @@ const FAQ = [
   ["Can we keep it private?", "Yes. Add a password and only the guests you share it with can open the invitation."],
   ["We're printing cards too. Can they link to it?", "Yes. You get a QR code to print on your cards. Guests scan it and land on the invitation with maps and RSVP."],
   ["How do the RSVPs reach us?", "On a private page only you can open. See headcounts, read guests' notes and answers, filter by link and download everything to Excel for the caterer."],
-  ["What if something changes after we send it?", "Tell us and we update it. Guests keep the same link, so they always see the latest time and venue."],
+  ["What if something changes after we send it?", "A new time, venue or detail: tell us and we update it, free, until the wedding day. Guests keep the same link, so they always see the latest. Changes to the design or wording come from your rounds: 2 with The Studio, 3 with The Signature. Extra rounds are charged."],
   ["What do you need from us?", "Your names and your parents' names, each function with its time and venue, your photos or a video, and the song you love. For The Signature, a few lines on how you met."],
   ["Where are our guests' names and replies stored?", "On our own server in a private database, never in a public spreadsheet. Only the two of you (and we, to help you) can see the guest list and RSVPs. We never sell or share them, and we delete them on request after the wedding."],
   ["How early should we start?", "As soon as your dates and venues are fixed. Message us your first function date and we'll tell you honestly what we can do in that time."],
@@ -150,7 +150,8 @@ function packageList(st: ReturnType<typeof getSettings>, pr: ReturnType<typeof p
         "Password protection and a QR code for printed cards",
         "WhatsApp preview with your names",
         "A private preview before guests see it",
-        "Changes until the wedding day, on the same link",
+        "2 rounds of changes to the design and wording after your preview",
+        "Time, venue and detail updates until the wedding day, on the same link",
         live,
       ],
       extras: [
@@ -159,6 +160,7 @@ function packageList(st: ReturnType<typeof getSettings>, pr: ReturnType<typeof p
         ["Your own web address, subject to availability", domain],
         ["Save-the-date and thank-you pages", ask(st.addon_pages)],
         ["Malayalam or bilingual wording", ask(st.addon_language)],
+        ["An extra round of changes", ask(st.addon_round)],
       ],
       missing: ["Your story in chapters", "An opening designed for you", "Bride's side and groom's side versions"],
       reassurance: "Preview within 24 hours and the finished invitation within 48 hours of receiving your details.",
@@ -177,12 +179,15 @@ function packageList(st: ReturnType<typeof getSettings>, pr: ReturnType<typeof p
         "Custom moments, like a photo that develops as guests watch",
         "Bride's side and groom's side versions",
         "Save-the-date and thank-you pages",
+        "3 rounds of changes after your preview, in place of 2",
+        "The scope agreed in writing before we start",
       ],
       extras: [
         ["One more year live", ask(st.addon_year)],
         ["Personal links for up to 15 special guests", ask(st.addon_links)],
         ["Your own web address, subject to availability", domain],
         ["Malayalam or bilingual wording", ask(st.addon_language)],
+        ["An extra round of changes", ask(st.addon_round)],
       ],
       missing: [],
       reassurance: "We agree the scope and price with you first. Preview within 24 hours and the finished invitation within 48 hours of receiving your details.",
@@ -273,7 +278,7 @@ export default function Home() {
       </header>
 
       <main>
-        <PaperHero />
+        <PaperHero builder={builderUrl()} />
         <MotionGate />
         <LivePreview />
         <PaperSamples />
@@ -605,7 +610,7 @@ export default function Home() {
               <Card className="relative max-w-[380px] min-w-0 flex-[1_1_300px] gap-0 p-6">
                 <p className="text-muted-foreground text-sm">Every couple gets</p>
                 <ul className="mt-3 grid gap-0 text-sm">
-                  {["Planned with the founders, directly on WhatsApp", "Changes until the day, on the same link", "A private page with every RSVP and headcount"].map((p, i) => (
+                  {["Planned with the founders, directly on WhatsApp", "Detail updates until the day, on the same link", "A private page with every RSVP and headcount"].map((p, i) => (
                     <li key={p} className={`flex gap-2.5 py-2.5 ${i ? "border-t" : ""}`}>
                       <Check className="text-sage mt-0.5 size-4 flex-none" strokeWidth={2.4} aria-hidden />
                       {p}

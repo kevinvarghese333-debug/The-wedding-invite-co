@@ -31,6 +31,7 @@ export type Site = {
   published_at: string | null;
   lead_id: number | null;
   views: number;
+  ip: string | null; // the device that started it; only for rate limits and counting people
   claim_ref: string | null; // UPI transaction id the couple gave us
   claimed_at: string | null;
   addons: string | null; // JSON: add-ons chosen (before paying) or bought (after)
@@ -39,6 +40,10 @@ export type Site = {
   occasion: string | null; // no longer used: one price covers every function
   currency: string | null; // what they pay (or paid) in; null: rupees
   coupon: string | null; // first-timer code used at checkout
+  team: number | null; // 1: started by us (a test), kept out of the scorecard
+  src: string | null; // where the couple first came from: instagram, whatsapp, invite…
+  completed_at: string | null; // when their names and date first replaced the sample
+  checkout_at: string | null; // when they first opened the publish page
 };
 
 export type Rsvp = {
@@ -120,7 +125,8 @@ function db() {
     const cols = (d.prepare("PRAGMA table_info(sites)").all() as { name: string }[]).map((c) => c.name);
     if (!cols.includes("claim_ref")) d.exec("ALTER TABLE sites ADD COLUMN claim_ref TEXT");
     if (!cols.includes("claimed_at")) d.exec("ALTER TABLE sites ADD COLUMN claimed_at TEXT");
-    for (const c of ["addons", "links", "live_until", "occasion", "currency", "coupon"]) if (!cols.includes(c)) d.exec(`ALTER TABLE sites ADD COLUMN ${c} TEXT`);
+    for (const c of ["addons", "links", "live_until", "occasion", "currency", "coupon", "src", "completed_at", "checkout_at"]) if (!cols.includes(c)) d.exec(`ALTER TABLE sites ADD COLUMN ${c} TEXT`);
+    if (!cols.includes("team")) d.exec("ALTER TABLE sites ADD COLUMN team INTEGER");
     const ocols = (d.prepare("PRAGMA table_info(site_orders)").all() as { name: string }[]).map((c) => c.name);
     if (!ocols.includes("currency")) d.exec("ALTER TABLE site_orders ADD COLUMN currency TEXT");
     const rcols = (d.prepare("PRAGMA table_info(site_rsvps)").all() as { name: string }[]).map((c) => c.name);
@@ -136,10 +142,11 @@ export function newSiteId() {
   return crypto.randomBytes(8).toString("base64url").replace(/[-_]/g, "x").slice(0, 10).toLowerCase();
 }
 
-export function createSite(templateId: string, ip: string, palette?: string, addons: string[] = []) {
+export function createSite(templateId: string, ip: string, palette?: string, addons: string[] = [], from: { team?: boolean; src?: string } = {}) {
   const id = newSiteId();
   const withAddons = () => {
     if (addons.length) setAddons(id, addons);
+    if (from.team || from.src) db().prepare("UPDATE sites SET team = ?, src = ? WHERE id = ?").run(from.team ? 1 : null, from.src || null, id);
   };
   const design = findDesign(templateId);
   if (design) {
@@ -221,6 +228,29 @@ export function liveData(s: Site): InviteData | null {
 
 export function saveDraft(id: string, template: string, data: InviteData | Config) {
   db().prepare("UPDATE sites SET template = ?, data = ?, updated_at = ? WHERE id = ?").run(template, JSON.stringify(data), now(), id);
+  const s = getSite(id);
+  if (s && !s.completed_at && draftStage(s) === "complete") db().prepare("UPDATE sites SET completed_at = ? WHERE id = ?").run(now(), id);
+}
+
+/** How far a draft has got: still the sample, being edited, or with the couple's own names and date in. */
+export function draftStage(s: Site): "untouched" | "editing" | "complete" {
+  const mine = siteSummary(s);
+  const design = findDesign(s.template);
+  const sample = siteSummary({ ...s, data: JSON.stringify(design ? startingConfig(design) : templateOrDefault(s.template).sample) });
+  const named = !!(mine.one.trim() && mine.two.trim()) && mine.names !== sample.names;
+  const dated = !!mine.date && mine.date !== sample.date;
+  if (named && dated) return "complete";
+  return named || dated || s.updated_at !== s.created_at ? "editing" : "untouched";
+}
+
+/** The couple opened the publish page: they mean to buy. Only the first time counts. */
+export function markCheckout(id: string) {
+  db().prepare("UPDATE sites SET checkout_at = ? WHERE id = ? AND checkout_at IS NULL").run(now(), id);
+}
+
+/** Mark a draft as one of our own tests (kept out of the scorecard), or undo that. */
+export function setTeam(id: string, on: boolean) {
+  db().prepare("UPDATE sites SET team = ? WHERE id = ?").run(on ? 1 : null, id);
 }
 
 export function setContact(id: string, c: { name: string; email: string; phone: string }) {
@@ -348,12 +378,20 @@ export function listSites(opts: { filter?: string; q?: string } = {}): (Site & {
   else if (opts.filter === "requested") where.push("s.paid_at IS NULL AND s.publish_requested_at IS NOT NULL");
   else if (opts.filter === "contact") where.push("s.paid_at IS NULL AND (s.email IS NOT NULL OR s.phone IS NOT NULL)");
   else if (opts.filter === "draft") where.push("s.paid_at IS NULL");
+  else if (opts.filter === "team") where.push("s.team = 1");
+  // Our own test drafts stay out of the list (Team tests shows them); anything paid for always shows.
+  if (opts.filter !== "team") where.push("(COALESCE(s.team, 0) = 0 OR s.paid_at IS NOT NULL)");
   if (opts.q) {
     where.push("(s.data LIKE @q OR s.email LIKE @q OR s.phone LIKE @q OR s.slug LIKE @q OR s.contact_name LIKE @q)");
     params.q = `%${opts.q}%`;
   }
   const sql = `SELECT s.*, (SELECT COUNT(*) FROM site_rsvps r WHERE r.site_id = s.id) AS rsvps FROM sites s ${where.length ? "WHERE " + where.join(" AND ") : ""} ORDER BY s.updated_at DESC LIMIT 500`;
   return db().prepare(sql).all(params) as (Site & { rsvps: number })[];
+}
+
+/** Every invitation, for the weekly scorecard. */
+export function allSites(): Site[] {
+  return db().prepare("SELECT * FROM sites ORDER BY created_at").all() as Site[];
 }
 
 export function listByEmail(email: string): Site[] {
@@ -370,7 +408,8 @@ export function listByIds(ids: string[]): Site[] {
 export function siteStats() {
   const one = (sql: string) => (db().prepare(sql).get() as { n: number | null }).n ?? 0;
   return {
-    total: one("SELECT COUNT(*) n FROM sites"),
+    total: one("SELECT COUNT(*) n FROM sites WHERE COALESCE(team, 0) = 0"),
+    team: one("SELECT COUNT(*) n FROM sites WHERE team = 1"),
     live: one("SELECT COUNT(*) n FROM sites WHERE paid_at IS NOT NULL"),
     requested: one("SELECT COUNT(*) n FROM sites WHERE paid_at IS NULL AND publish_requested_at IS NOT NULL"),
     claimed: one("SELECT COUNT(*) n FROM sites WHERE paid_at IS NULL AND claim_ref IS NOT NULL"),
@@ -378,7 +417,7 @@ export function siteStats() {
       (n, r) => n + Math.round(r.amount * (INR_PER[(isCurrency(r.currency) ? r.currency : "INR") as Currency] ?? 1)),
       0
     ),
-    thisWeek: one(`SELECT COUNT(*) n FROM sites WHERE created_at >= '${new Date(Date.now() - 7 * 86_400_000).toISOString()}'`),
+    thisWeek: one(`SELECT COUNT(*) n FROM sites WHERE COALESCE(team, 0) = 0 AND created_at >= '${new Date(Date.now() - 7 * 86_400_000).toISOString()}'`),
   };
 }
 
