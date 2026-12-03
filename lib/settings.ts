@@ -12,7 +12,7 @@ export const SETTING_FIELDS = [
   { key: "stats_guests", label: "Guests reached", type: "text", help: "A number, for example 6,500." },
   { key: "turnaround", label: "Turnaround", type: "text", help: "For example: Preview in 48 hours, live in 5 days." },
   { key: "payment_terms", label: "Payment terms", type: "text", help: "For example: 50% to start, 50% before the link goes live." },
-  { key: "revisions", label: "Changes and revisions", type: "text", help: "Shown under Good to know on the main site. Empty means: 2 rounds with The Studio, 3 with The Signature, time and venue updates free until the wedding day, extra rounds charged." },
+  { key: "revisions", label: "Changes and revisions", type: "text", help: "Not shown on the site any more: the rounds sit in the small Details fold of The Studio and The Signature. Kept for your reference." },
   { key: "refund_policy", label: "Refund or no-obligation policy", type: "text", help: "For example: The preview is free. Pay only if you love it." },
   { key: "instagram_url", label: "Instagram link", type: "url", help: "For example https://instagram.com/theweddinginviteco" },
   { key: "founder_name", label: "Founder names", type: "text", help: "Shown as the sign-off, for example Kevin Varghese & Greeny Saju." },

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowRight, Check, ExternalLink, MessageCircle, Minus } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, ExternalLink, MessageCircle, Minus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AutoVideo } from "@/components/landing/auto-video";
 import { useEnquiry } from "@/components/landing/enquiry";
@@ -23,6 +23,8 @@ export type PackageInfo = {
   extras: [string, string][];
   missing: string[];
   reassurance: string;
+  /** Small print, folded away under "Details" (rounds of changes and the like) */
+  fine?: string[];
 };
 type DesignOption = { id: string; name: string };
 
@@ -221,6 +223,19 @@ export function Packages({
                   </div>
                   <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">{cta[p.id]}</div>
                   <p className="text-muted-foreground mt-3 text-sm">{p.reassurance}</p>
+                  {p.fine?.length ? (
+                    <details className="group mt-2">
+                      <summary className="text-muted-foreground hover:text-foreground inline-flex cursor-pointer list-none items-center gap-1 text-xs underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
+                        Details
+                        <ChevronDown className="size-3 transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden />
+                      </summary>
+                      <ul className="text-muted-foreground mt-2 grid gap-1 text-xs leading-relaxed">
+                        {p.fine.map((t) => (
+                          <li key={t}>{t}</li>
+                        ))}
+                      </ul>
+                    </details>
+                  ) : null}
                 </div>
               </div>
             </article>
