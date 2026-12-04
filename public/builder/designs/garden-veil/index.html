@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Garden Veil · The Wedding Invite Co.</title>
+<meta name="description" content="We'd be so happy to celebrate this day with you.">
+<meta name="theme-color" content="#F8F2E6">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/seal.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/petals.webp">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- deckled paper edge for the photo print and the RSVP card -->
+  <filter id="deckle" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<main class="page" id="page">
+
+  <!-- 1 · Opening: clear the petals off the photo -->
+  <section class="open" id="open" aria-label="Welcome">
+    <img class="open-corner tl" src="img/corner.webp" alt="" aria-hidden="true">
+    <img class="open-corner br" src="img/corner.webp" alt="" aria-hidden="true">
+    <div class="open-copy">
+      <p class="kicker" data-c="opening.kicker">Wedding invitation</p>
+      <h1 class="open-title" data-words data-c="opening.title">We'd be so happy to celebrate this day with you</h1>
+      <p class="open-lede" data-c="opening.line">Having you near on our day would mean the world to us. Brush the petals away to find us.</p>
+    </div>
+    <figure class="print" id="print">
+      <div class="print-paper"></div>
+      <img id="photo" src="" alt="" width="900" height="1125">
+    </figure>
+    <canvas class="petal-canvas" id="petalCanvas" aria-hidden="true"></canvas>
+    <div class="open-hint" id="openHint">
+      <span class="hand" aria-hidden="true"></span>
+      <span>Swipe the petals away</span>
+    </div>
+    <div class="open-after" id="openAfter">
+      <p class="open-names" data-names>Elsa <i>&amp;</i> Abel</p>
+      <button class="scroll-cue" id="toVeil">Open the invitation<span aria-hidden="true"></span></button>
+    </div>
+    <button class="skip" id="skipPetals">or skip ahead</button>
+  </section>
+
+  <!-- 2 · Curtains part to show the arch -->
+  <section class="veil" id="veil" aria-label="The couple">
+    <div class="veil-stage">
+      <img class="veil-scene" src="img/arch.webp" alt="A white floral arch by the lake at sunset" width="1728" height="3072">
+      <div class="veil-sun" aria-hidden="true"></div>
+      <canvas class="veil-drift" id="veilDrift" aria-hidden="true"></canvas>
+      <div class="veil-copy">
+        <p class="kicker light-kicker" data-veil-item data-c="veil.kicker">Together with their families</p>
+        <h2 class="names" id="names"><span class="nm" data-one>Elsa</span><span class="amp">&amp;</span><span class="nm" data-two>Abel</span></h2>
+        <p class="veil-date" data-veil-item data-date="long">Saturday · 24 April 2027</p>
+        <p class="veil-place" data-veil-item data-c="wedding.place">Kumarakom · Kerala</p>
+      </div>
+      <div class="curtain cl" aria-hidden="true"><i></i></div>
+      <div class="curtain cr" aria-hidden="true"><i></i></div>
+      <img class="rail" src="img/rail.webp" alt="" aria-hidden="true">
+      <button class="veil-hint" id="veilHint">Scroll to part the curtains<span aria-hidden="true"></span></button>
+    </div>
+  </section>
+
+  <!-- 3 · The invitation wording -->
+  <section class="words" id="words" aria-label="The invitation">
+    <img class="sprig grow" src="img/sprig.webp" alt="" aria-hidden="true" data-reveal>
+    <div class="words-body" data-reveal>
+      <p class="r small-caps" data-c="families.blessing">With the blessings of God and our families</p>
+      <p class="r person" data-c="families.one.name">Elsa Maria Jose</p>
+      <p class="r parents" data-c="families.one.parents">daughter of Mr. Jose Antony &amp; Mrs. Mercy Jose, Aluva</p>
+      <p class="r and">&amp;</p>
+      <p class="r person" data-c="families.two.name">Abel George Philip</p>
+      <p class="r parents" data-c="families.two.parents">son of Mr. George Philip &amp; Mrs. Sheeba George, Kottayam</p>
+      <p class="r ask" data-c="families.request">request the joy of your presence as they are united in Holy Matrimony</p>
+    </div>
+  </section>
+
+  <!-- 4 · Chandelier and countdown -->
+  <section class="count" id="count" aria-label="Countdown">
+    <div class="chand" id="chand">
+      <div class="chand-glow" aria-hidden="true"></div>
+      <img src="img/chandelier.webp" alt="A rose-twined brass chandelier with lit candles" width="1200" height="1241">
+      <span class="flame" style="--x:13.21;--y:26.27;--d:.0" aria-hidden="true"></span>
+      <span class="flame" style="--x:24.00;--y:35.29;--d:.35" aria-hidden="true"></span>
+      <span class="flame" style="--x:33.04;--y:23.05;--d:.7" aria-hidden="true"></span>
+      <span class="flame" style="--x:70.92;--y:23.05;--d:1.05" aria-hidden="true"></span>
+      <span class="flame" style="--x:80.46;--y:35.29;--d:1.4" aria-hidden="true"></span>
+      <span class="flame" style="--x:90.88;--y:26.27;--d:1.75" aria-hidden="true"></span>
+    </div>
+    <div class="count-copy" data-reveal>
+      <h2 class="script-title r">Countdown</h2>
+      <p class="r small-caps" data-date="until">until 24 · 04 · 2027</p>
+      <div class="clock r" id="clock" role="timer" aria-live="off">
+        <div><b data-unit="d">000</b><span>days</span></div>
+        <div><b data-unit="h">00</b><span>hours</span></div>
+        <div><b data-unit="m">00</b><span>minutes</span></div>
+        <div><b data-unit="s">00</b><span>seconds</span></div>
+      </div>
+      <button class="link-btn r" id="addCal">Add to calendar</button>
+    </div>
+    <img class="sprig small grow" src="img/sprig.webp" alt="" aria-hidden="true" data-reveal>
+  </section>
+
+  <!-- 5 · The day -->
+  <section class="day" id="day" aria-label="The day">
+    <h2 class="script-title" data-reveal><span class="r">The Day</span></h2>
+    <div class="timeline" id="timeline">
+      <div class="tl-line" aria-hidden="true"><i id="tlFill"></i></div>
+      <template id="evTpl"><article class="ev" data-reveal><div class="ev-dot" aria-hidden="true"></div><p class="ev-time"></p><h3></h3><p class="ev-place"></p><a class="link-btn" target="_blank" rel="noopener">Directions</a></article></template>
+      <p class="dress" id="dress" data-reveal><span class="r">Dress code · garden pastels</span></p>
+    </div>
+  </section>
+
+  <!-- 6 · Travel and stay -->
+  <section class="travel" id="travel" aria-label="Travel and stay">
+    <img class="sprig small grow" src="img/sprig.webp" alt="" aria-hidden="true" data-reveal>
+    <h2 class="script-title" data-reveal><span class="r">Travel &amp; Stay</span></h2>
+    <div class="map" id="map">
+      <img src="img/map.webp" alt="Painted map of the lake at Kumarakom" width="1440" height="1920">
+      <svg class="route" viewBox="0 0 100 133.3" preserveAspectRatio="none" aria-hidden="true">
+        <path id="routePath" d="M 62 13 C 66 18, 62 24, 61 30 C 60 37, 70 40, 80 44 C 86 47, 78 52, 70 54 C 65 55.5, 63 57, 61.5 58.5" pathLength="1"/>
+      </svg>
+      <button class="pin" style="--x:62;--y:9;--i:0" data-tip="tip0"><span>Stay</span></button>
+      <button class="pin" style="--x:88;--y:38;--i:1" data-tip="tip1"><span>Ceremony</span></button>
+      <button class="pin rose" style="--x:61;--y:58.5;--i:2" data-tip="tip2"><span>Reception</span></button>
+      <div class="boat-ripple" style="--x:19;--y:29" aria-hidden="true"></div>
+      <div class="boat-ripple" style="--x:33;--y:13.5" aria-hidden="true"></div>
+    </div>
+    <div class="travel-notes" id="notes"></div>
+  </section>
+
+  <!-- 7 · Good to know -->
+  <section class="faq" id="faq" aria-label="Good to know">
+    <h2 class="script-title light" data-reveal><span class="r">Good to Know</span></h2>
+    <div class="faq-list" id="faqList" data-reveal></div>
+  </section>
+
+  <!-- 8 · RSVP under fairy lights -->
+  <section class="rsvp" id="rsvp" aria-label="RSVP">
+    <svg class="lights" id="lights" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <canvas class="rsvp-burst" id="burst" aria-hidden="true"></canvas>
+    <div class="rsvp-copy" data-reveal>
+      <h2 class="rsvp-title r">RSVP</h2>
+      <p class="r small-caps" id="respondBy">Kindly respond by 1 April 2027</p>
+    </div>
+    <div class="choice" id="choice">
+      <button class="pill" data-answer="yes">Joyfully accepts</button>
+      <button class="pill" data-answer="no">Regretfully declines</button>
+    </div>
+    <div class="reply" id="reply" hidden>
+      <div class="card" id="card">
+        <div class="card-paper"></div>
+        <img class="card-seal" src="img/seal.webp" alt="" aria-hidden="true">
+        <p class="card-line" id="cardLine">Joyfully accepts</p>
+        <p class="card-sub" id="cardSub">with all our love</p>
+        <button class="card-change" id="change">Change my answer</button>
+      </div>
+      <form class="form" id="form">
+        <label>Full name<input name="name" autocomplete="name" required placeholder="Enter your full name"></label>
+        <div class="guests" id="guestsRow">
+          <span>Guests, including you</span>
+          <div class="stepper"><button type="button" data-step="-1" aria-label="One fewer">−</button><output id="guests">1</output><button type="button" data-step="1" aria-label="One more">+</button></div>
+        </div>
+        <label>A note for us <em>(optional)</em><textarea name="note" rows="2" placeholder="Wishes, song requests, dietary needs"></textarea></label>
+        <button class="send" type="submit">Send reply</button>
+        <p class="sent" id="sent" hidden>Thank you. We've got your reply.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="end" aria-label="Closing">
+    <p class="end-names" data-names>Elsa <i>&amp;</i> Abel</p>
+    <p class="small-caps" data-date="foot">24 · 04 · 2027 · Kumarakom</p>
+    <div class="credit">
+      <a href="https://www.instagram.com/the.weddinginviteco/" target="_blank" rel="noopener" aria-label="The Wedding Invite Co. on Instagram"><img src="img/twic-seal.webp" alt="" width="56" height="56"></a>
+      <span>Made with love by The Wedding Invite Co.</span>
+    </div>
+  </footer>
+</main>
+
+<button class="music" id="music" hidden aria-pressed="false" aria-label="Pause music"><span></span><span></span><span></span><span></span></button>
+<audio id="song" preload="none" loop></audio>
+
+<script src="js/config.js"></script>
+<script src="js/petal-rects.js"></script>
+<script src="js/petals.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -2,6 +2,7 @@
    (in public/builder/designs/<id>) plus its settings file, which couples edit in the builder.
    The sample settings live next to this file as JSON; they were cleaned of real clients' details on import.
    Client-safe: no Node imports. */
+import gardenVeil from "@/lib/builder/designs/garden-veil.json";
 import followTheSwans from "@/lib/builder/designs/follow-the-swans.json";
 import threadToForever from "@/lib/builder/designs/thread-to-forever.json";
 import hillStation from "@/lib/builder/designs/hill-station.json";
@@ -63,6 +64,23 @@ const D = (d: Omit<Design, "var" | "file" | "sample">, json: { var: string; file
 const COMMON_HIDE = ["wedding.timezone", "colours"];
 
 export const DESIGNS: Design[] = [
+  D(
+    {
+      id: "garden-veil",
+      name: "Garden Veil",
+      blurb: "Guests brush painted rose petals off your photograph, then sheer curtains part on a floral arch by the lake at sunset as your names write themselves in gold. A candlelit chandelier countdown, a painted map and an RSVP under fairy lights.",
+      tags: ["Christian", "Floral", "Romantic"],
+      one: "couple.one",
+      two: "couple.two",
+      date: "wedding.start",
+      place: "wedding.place",
+      endpoint: "rsvp.endpoint",
+      music: "music",
+      hide: [...COMMON_HIDE, "rsvp.whatsapp"],
+      tip: "Your names, date and place update throughout. Replace the sample photo with one of you two (it sits under the petals, a 4:5 portrait works best). Each event, travel note and question can be edited, added or removed. The three travel notes go with the three pins on the painted map; switch Travel off to hide that section.",
+    },
+    gardenVeil
+  ),
   D(
     {
       id: "thread-to-forever",
