@@ -1,6 +1,13 @@
 /* Line art drawn in code: crest, toran, kalash, mandala, Rawla skyline, event icons, wax seal.
    Everything is SVG so it stays sharp on any screen and can be drawn stroke by stroke. */
 window.ART = (() => {
+  // the couple's own initials and date, in Roman numerals, for the seal and the crest's ribbon
+  const C = window.CONFIG;
+  const initial = n => ([...String(n || '').trim()][0] || '').replace(/[&<>]/g, '');
+  const roman = n => [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]
+    .reduce((out, [v, r]) => { while (n >= v) { out += r; n -= v; } return out; }, '');
+  const romanDate = () => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(C.weddingStart || ''); return m ? [m[3], m[2], m[1]].map(x => roman(+x)).join(' · ') : ''; };
+
   const f = n => Math.round(n * 100) / 100;
   const rad = d => d * Math.PI / 180;
 
@@ -20,8 +27,8 @@ window.ART = (() => {
       <path d="${sealEdge()}" fill="url(#waxGrad)"/>
       <circle r="38" fill="none" stroke="#3f0d14" stroke-opacity=".55" stroke-width="2"/>
       <circle r="35" fill="none" stroke="#d9b468" stroke-opacity=".6" stroke-width=".8"/>
-      <text class="seal-mono" x="-7" y="14" text-anchor="middle">N</text>
-      <text class="seal-mono" x="9" y="17" text-anchor="middle">A</text>
+      <text class="seal-mono" x="-7" y="14" text-anchor="middle">${initial(C.couple.bride)}</text>
+      <text class="seal-mono" x="9" y="17" text-anchor="middle">${initial(C.couple.groom)}</text>
     </symbol>`;
   }
 
@@ -41,7 +48,7 @@ window.ART = (() => {
 
   /* The crest: a Western laurel wreath woven with mango leaves and marigold buds,
      a ring of bandhani dots, a chhatri crown and a ribbon with the date in Roman numerals. */
-  function crest({ ribbon = 'XXVIII · II · MMXXVII' } = {}) {
+  function crest({ ribbon = romanDate() } = {}) {
     const R = 170;
     let wreath = '';
     const branch = (from, to, dir) => {
@@ -183,7 +190,7 @@ window.ART = (() => {
     </svg>`;
   }
 
-  /* Rawla Lohgarh, imagined: walls, chhatris, jharokha windows, a tower and trees */
+  /* A Rajasthani fort: walls, chhatris, jharokha windows, a tower and trees */
   function skyline() {
     const paths = [];
     const add = (d, cls = '') => paths.push([d, cls]);

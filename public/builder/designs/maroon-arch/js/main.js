@@ -55,7 +55,7 @@
   // Countdown
   $('#mandala').innerHTML = A.mandala();
   const first = C.events[0];
-  $('#cdNote').textContent = `${C.dateLong} · ${first.time.split('–')[0].trim()} · ${C.venue.name}, Kota`;
+  $('#cdNote').textContent = `${C.dateLong} · ${first.time.split('–')[0].trim()} · ${C.place || C.venue.name}`;
 
   // Events
   const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
@@ -79,7 +79,7 @@
         <h3 class="ev-title">${esc(ev.title)}</h3>
         <p class="ev-time">${esc(ev.time)}</p>
         ${ev.note ? `<p class="ev-note">${esc(ev.note)}</p>` : ''}
-        <p class="ev-where">${esc(C.venue.name)}, Kota</p>
+        <p class="ev-where">${esc(C.place || C.venue.name)}</p>
         <div class="ev-actions">
           <a class="btn" href="${esc(C.venue.map)}" target="_blank" rel="noopener">${PIN}Directions</a>
           <div class="cal"><button class="btn" type="button" data-cal="${i}" aria-expanded="false">${CAL}Add to calendar</button></div>
@@ -355,8 +355,8 @@
     `&details=${encodeURIComponent(`The wedding of ${bride} & ${groom}`)}` +
     `&location=${encodeURIComponent(location_)}`;
   function ics(ev) {
-    const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Neha & Ashutosh//Invite//EN', 'BEGIN:VEVENT',
-      `UID:${ev.id}-${stamp(ev.start)}@neha-ashutosh`, `DTSTAMP:${stamp(new Date().toISOString())}`,
+    const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The Wedding Invite Co//EN', 'BEGIN:VEVENT',
+      `UID:${ev.id}-${stamp(ev.start)}@theweddinginviteco.xyz`, `DTSTAMP:${stamp(new Date().toISOString())}`,
       `DTSTART:${stamp(ev.start)}`, `DTEND:${stamp(ev.end)}`,
       `SUMMARY:${ev.title} · ${bride} & ${groom}`, `LOCATION:${location_.replace(/,/g, '\\,')}`,
       'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
@@ -411,7 +411,7 @@
   /* ---------- RSVP ---------- */
   const form = $('#rsvpForm'), thanks = $('#thanks'), err = $('#rErr'), submit = $('#rSubmit');
   const nameIn = $('#rName'), msgIn = $('#rMsg'), gOut = $('#gCount'), gField = $('#guestsField');
-  const KEY = 'neha-ashutosh-rsvp';
+  const KEY = `reply-${bride}-${groom}`;
   let guests = 1;
   const setGuests = n => { guests = clamp(n, 1, C.rsvp.maxGuests); gOut.textContent = guests; };
   $('#gMinus').onclick = () => setGuests(guests - 1);
