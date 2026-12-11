@@ -1,0 +1,146 @@
+{
+  "var": "CONFIG",
+  "file": "js/config.js",
+  "config": {
+    "couple": {
+      "bride": "Ira",
+      "groom": "Kabir"
+    },
+    "weddingStart": "2027-11-21T10:30:00+05:30",
+    "timezone": "Asia/Kolkata",
+    "music": "",
+    "welcome": "With Lord Ganesha’s blessings, an invitation flies to you",
+    "doorHint": "Tap to open your invitation",
+    "firstPage": {
+      "shri": "॥ श्री गणेशाय नमः ॥",
+      "mantra": "With the divine blessings of Lord Ganesha",
+      "bless": "and the love of our elders, we joyfully invite you to the wedding of"
+    },
+    "invitation": {
+      "brideParents": "Daughter of Mrs. Meena Rathore & Mr. Vikram Rathore",
+      "groomParents": "Son of Mrs. Anita Mehra & Mr. Rajiv Mehra"
+    },
+    "portrait": {
+      "photo": "assets/photos/together.webp",
+      "line": "Two hearts, one forever"
+    },
+    "venue": {
+      "name": "The Lotus Courtyard",
+      "town": "Udaipur",
+      "map": "https://www.google.com/maps/search/?api=1&query=Udaipur"
+    },
+    "events": [
+      {
+        "icon": "phera",
+        "title": "Varmala & Pheras",
+        "start": "2027-11-21T10:30:00+05:30",
+        "end": "2027-11-21T13:00:00+05:30",
+        "venue": "The mandap by the lake",
+        "note": "The exchange of garlands and the seven sacred rounds around the fire",
+        "photo": "",
+        "map": "",
+        "dress": {
+          "text": "Crystal white or sunlit gold Indian wear for all",
+          "colours": [
+            {
+              "name": "Crystal white",
+              "colour": "#f7f4ec"
+            },
+            {
+              "name": "Sunlit gold",
+              "colour": "#e2b65a"
+            }
+          ]
+        }
+      },
+      {
+        "icon": "reception",
+        "title": "Reception & Dinner",
+        "start": "2027-11-21T18:00:00+05:30",
+        "end": "2027-11-21T23:00:00+05:30",
+        "venue": "The chandelier hall",
+        "note": "An evening of music, dinner and dancing under the lights",
+        "photo": "",
+        "map": "",
+        "dress": {
+          "text": "Evening formals, Indian or Western",
+          "colours": [
+            {
+              "name": "Midnight",
+              "colour": "#27304a"
+            },
+            {
+              "name": "Blush",
+              "colour": "#e9b7b4"
+            }
+          ]
+        }
+      }
+    ],
+    "pheras": {
+      "eyebrow": "The seven pheras",
+      "vows": [
+        "For a home that is always full of plenty",
+        "For strength of body, mind and spirit",
+        "For prosperity, earned side by side",
+        "For love and respect for both our families",
+        "For the joy of children, and of the little things",
+        "For health, through every season of life",
+        "For friendship, in this life and every one after"
+      ],
+      "done": "Seven rounds, one lifetime together"
+    },
+    "reception": {
+      "eyebrow": "An evening of celebration",
+      "line": "Music, dinner and a first dance under the lights"
+    },
+    "photos": [
+      {
+        "src": "assets/photos/walk.webp",
+        "alt": "A walk through the arches"
+      },
+      {
+        "src": "assets/photos/close.webp",
+        "alt": "A quiet moment"
+      },
+      {
+        "src": "assets/photos/twirl.webp",
+        "alt": "A twirl above the city"
+      },
+      {
+        "src": "assets/photos/stepwell.webp",
+        "alt": "Lamps at the stepwell"
+      }
+    ],
+    "headings": {
+      "countdownKicker": "Counting the moments",
+      "countdown": "Until the Big Day",
+      "eventsKicker": "Join us for the",
+      "events": "Celebrations",
+      "galleryKicker": "A few of our",
+      "gallery": "Favourite Moments"
+    },
+    "rsvp": {
+      "kicker": "Kindly reply",
+      "title": "Will you join us?",
+      "by": "31 October 2027",
+      "endpoint": ""
+    },
+    "welcomeEnd": {
+      "heading": "Eagerly Awaiting You",
+      "title": "With warm regards from",
+      "sides": [
+        {
+          "label": "The bride’s side",
+          "names": "Tara & Nikhil"
+        },
+        {
+          "label": "The groom’s side",
+          "names": "Riya & Karan"
+        }
+      ]
+    },
+    "closing": "We can’t wait to celebrate with you",
+    "signoff": "With love, from both our families"
+  }
+}

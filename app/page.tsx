@@ -683,6 +683,7 @@ export default function Home() {
           </div>
           <nav aria-label="Footer" className="flex flex-wrap gap-1">
             {[
+              ["/work", "Our work"],
               ["#designs", "Designs"],
               ["#features", "Features"],
               ["#pricing", "Packages"],

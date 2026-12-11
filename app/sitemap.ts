@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   return [
     { url: `${base}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
+    { url: `${base}/work`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     ...AUDIENCES.map((a) => ({ url: `${base}/${a.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 })),
     { url: `${builderUrl()}/`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     ...[...DESIGNS, ...TEMPLATES].map((d) => ({ url: `${builderUrl()}/d/${d.id}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),

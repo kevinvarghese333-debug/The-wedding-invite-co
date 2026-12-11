@@ -192,6 +192,11 @@ and the list (names, descriptions, which settings hold the names and date) is `l
 clients' names, families, phone numbers and photos were replaced with sample ones on import, and any song was
 swapped for one of our own tracks. Gallery pictures are `public/builder/designs/_thumbs/<id>.jpg`.
 
+**Our work page** (`/work`) is the gallery we send to new couples. **Admin → Our work** adds, edits, hides and reorders
+the cards: the names, a line about it, the invitation's link, the builder design it matches, and a picture. With no link,
+the card plays the design's own sample. The first set comes from `SEED` in `lib/works.ts` and is only added once, so
+changes made in Admin are kept. Each card also has its own link, for example `/work#tara-kabir`.
+
 **Refreshing a studio design.** When a couple's site is finished after it was imported, import it again from its
 live version, with the same cleaning rules (sample names, placeholder photos, our own song). Bougainvillea Arch was
 re-imported from Jithin & Christina's finished site: the ribboned card opening with the couple's initials, an

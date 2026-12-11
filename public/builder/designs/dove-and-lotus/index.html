@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Wedding Invite Co.</title>
+<meta name="theme-color" content="#f8e4e4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&family=Jost:wght@200;300;400&family=Marcellus&family=Tiro+Devanagari+Hindi&family=Playfair+Display:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/art/ganesh-r6.webp">
+<link rel="preload" as="image" href="assets/intro/bg1-garden.webp">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+<!-- Opening (round 6): a white dove carries the invitation from the palace garden, through the temple gate,
+     to Ganesh ji, who receives it. Painted layers animated in js/main.js (no video). Tap to start. -->
+<div id="opening" role="dialog" aria-label="Wedding invitation">
+  <div class="op-bg" aria-hidden="true"></div>
+  <div class="iv-blur" id="ivBlur" aria-hidden="true"></div>
+
+  <div class="iv-stage" id="ivStage" aria-hidden="true">
+    <div class="iv-sc s1 on" id="ivS1">
+      <img class="iv-img" src="assets/intro/bg1-garden.webp" alt="">
+      <span class="iv-sun"></span><span class="iv-mist m1"></span><span class="iv-mist m2"></span>
+    </div>
+    <div class="iv-sc s2" id="ivS2">
+      <img class="iv-img" src="assets/intro/bg2-gate.webp" alt="">
+      <span class="iv-rays"></span>
+    </div>
+    <div class="iv-sc s3" id="ivS3">
+      <img class="iv-img" src="assets/intro/bg3-ganesh.webp" alt="">
+      <span class="iv-rays r3"></span><span class="iv-halo"></span><span class="iv-glow" id="ivGlow"></span>
+    </div>
+    <span class="iv-dove" id="ivDove"></span>
+    <canvas class="iv-petals" id="ivPetals"></canvas>
+    <span class="iv-shade"></span>
+    <span class="iv-flash" id="ivFlash"></span>
+  </div>
+
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="ld-ring">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" pathLength="100"/><circle class="ld-bar" id="ldBar" cx="50" cy="50" r="46" pathLength="100"/></svg>
+      <span class="ld-dove"></span>
+    </div>
+    <p>Preparing your invitation <b id="ldPct">0%</b></p>
+  </div>
+
+  <div class="op-scene" id="opScene">
+    <p class="op-dear" id="dDear" hidden></p>
+    <p class="op-welcome" id="dWelcome"></p>
+    <button class="d-hint" id="dHint" type="button"></button>
+  </div>
+  <button class="iv-skip" id="ivSkip" type="button" hidden>Skip</button>
+</div>
+
+<main>
+  <!-- 1 · The first page: Ganesh ji, then the names typed in, one phone screen high -->
+  <section class="first" id="first" aria-label="__WIC_ONE__ and __WIC_TWO__">
+    <div class="fp-border" aria-hidden="true"></div>
+    <div class="garlands" id="garlands" aria-hidden="true">
+      <img class="mg g1" src="assets/art/marigold-1.webp" alt="">
+      <img class="mg g2" src="assets/art/marigold-2.webp" alt="">
+      <img class="mg g3" src="assets/art/marigold-3.webp" alt="">
+      <img class="mg g4" src="assets/art/marigold-1.webp" alt="">
+    </div>
+    <div class="fp">
+      <img class="fp-ganesh fp-in" src="assets/art/ganesh-r6.webp" alt="Shri Ganesh">
+      <p class="fp-shri fp-in" id="fpShri" lang="hi"></p>
+      <p class="fp-mantra fp-in" id="fpMantra"></p>
+      <p class="fp-bless fp-in" id="fpBless"></p>
+      <h1 class="fp-names">
+        <span class="fp-name" id="fpBride"></span>
+        <span class="fp-parents fp-in" id="fpBrideParents"></span>
+        <span class="fp-amp fp-in">&amp;</span>
+        <span class="fp-name" id="fpGroom"></span>
+        <span class="fp-parents fp-in" id="fpGroomParents"></span>
+      </h1>
+      <div class="h-rule fp-in" aria-hidden="true"><span></span><i></i><span></span></div>
+    </div>
+    <a class="fp-arrow fp-in" href="#portrait" aria-label="Scroll down"><span>Scroll</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </section>
+
+  <!-- 3 · Portrait in a painted jharokha frame, swans below -->
+  <section class="portrait sec" id="portrait">
+    <figure class="framed portrait-frame" id="archPhoto">
+      <div class="f-photo"><img id="apImg" alt=""></div>
+      <img class="f-art" src="assets/art/frame.webp" alt="" aria-hidden="true">
+    </figure>
+    <div class="swans rv" aria-hidden="true"><img class="swans-img" src="assets/art/swans.webp" alt=""></div>
+    <p class="script-line split" id="pLine"></p>
+  </section>
+
+  <!-- 5 · Save the date: pull the tassel to unroll the scroll, then the countdown -->
+  <section class="countdown sec" id="countdown">
+    <div class="divider" aria-hidden="true"><span></span><div class="lotus lotus-sm" data-lotus></div><span></span></div>
+    <img class="cd-mandala" id="cdMandala" src="assets/art/mandala.webp" alt="" aria-hidden="true">
+    <div class="scroll" id="scroll">
+      <img class="rod rod-top" src="assets/art/rod.webp" alt="" aria-hidden="true">
+      <div class="sc-paper" id="scPaper">
+        <div class="sc-inner" id="scInner">
+          <img class="sc-rose tl" src="assets/art/roses.webp" alt="" aria-hidden="true">
+          <img class="sc-rose tr" src="assets/art/roses.webp" alt="" aria-hidden="true">
+          <img class="sc-rose bl" src="assets/art/rose.webp" alt="" aria-hidden="true">
+          <img class="sc-rose br" src="assets/art/rose.webp" alt="" aria-hidden="true">
+          <img class="sc-ganesh" src="assets/art/ganesh-r6.webp" alt="" aria-hidden="true">
+          <p class="sc-kicker">Kindly</p>
+          <p class="sc-names">Save the Date</p>
+          <div class="sd-cal" id="sdCard">
+            <div class="sd-head"><span class="sd-month" id="sdMonth"></span><span class="sd-year" id="sdYear"></span></div>
+            <div class="sd-dow" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+            <div class="sd-days" id="sdDays"></div>
+            <p class="sd-note" id="sdNote"></p>
+          </div>
+        </div>
+      </div>
+      <div class="sc-bottom" id="scBottom">
+        <span class="sc-roll" aria-hidden="true"></span>
+        <img class="rod rod-bottom" src="assets/art/rod.webp" alt="" aria-hidden="true">
+        <button class="tassel" id="tassel" type="button" aria-label="Unroll the scroll to see the date"><img src="assets/art/tassel.webp" alt=""></button>
+        <span class="finger" aria-hidden="true"><svg viewBox="0 0 40 48"><path d="M15 26V8a3 3 0 0 1 6 0v12l1-1a3 3 0 0 1 5 1 3 3 0 0 1 5 1 3 3 0 0 1 5 1v9c0 7-4 13-11 13h-2c-4 0-7-2-9-5l-6-9a3 3 0 0 1 5-3z" fill="#fffdf8" stroke="#9a7c45" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+      </div>
+      <p class="sc-hint" id="scHint">Pull the tassel down</p>
+      <canvas class="burst" id="burst" aria-hidden="true"></canvas>
+    </div>
+    <p class="eyebrow rv cd-title" data-t="headings.countdownKicker"></p>
+    <h2 class="sec-title rv" data-t="headings.countdown"></h2>
+    <div class="cd-grid rv" role="timer" aria-live="off">
+      <div class="cd-unit"><b id="cdD">0</b><span>Days</span></div>
+      <div class="cd-unit"><b id="cdH">00</b><span>Hours</span></div>
+      <div class="cd-unit"><b id="cdM">00</b><span>Minutes</span></div>
+      <div class="cd-unit"><b id="cdS">00</b><span>Seconds</span></div>
+    </div>
+    <p class="cd-note rv" id="cdNote"></p>
+    <div class="cal cd-cal rv"><button class="btn btn-solid" type="button" data-cal="0" aria-expanded="false" id="cdCalBtn"></button></div>
+  </section>
+
+  <!-- 6 · Events on sage panels -->
+  <section class="events sec" id="events">
+    <div class="divider" aria-hidden="true"><span></span><div class="lotus lotus-sm" data-lotus></div><span></span></div>
+    <p class="eyebrow rv" data-t="headings.eventsKicker"></p>
+    <h2 class="sec-title rv" data-t="headings.events"></h2>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <!-- 8 · Gallery -->
+  <section class="gallery sec" id="gallery">
+    <p class="eyebrow rv" data-t="headings.galleryKicker"></p>
+    <h2 class="sec-title rv" data-t="headings.gallery"></h2>
+    <div class="g-grid" id="galleryGrid"></div>
+  </section>
+
+  <!-- 9 · RSVP -->
+  <section class="rsvp sec" id="rsvp">
+    <div class="divider" aria-hidden="true"><span></span><div class="lotus lotus-sm" data-lotus></div><span></span></div>
+    <div class="rsvp-card" id="rsvpCard">
+      <div class="rsvp-body">
+        <p class="eyebrow rv" data-t="rsvp.kicker"></p>
+        <h2 class="sec-title rv" data-t="rsvp.title"></h2>
+        <p class="rsvp-by rv" id="rsvpBy" hidden></p>
+        <form id="rsvpForm" novalidate>
+          <label class="field rv"><span>Your name</span><input id="rName" name="name" autocomplete="name" placeholder="e.g. The Mehta Family" maxlength="80"></label>
+          <fieldset class="field rv">
+            <legend id="attLegend">Will you attend?</legend>
+            <div class="choices" role="radiogroup" aria-labelledby="attLegend">
+              <label class="choice"><input type="radio" name="attending" value="yes" checked><span>Joyfully accept</span></label>
+              <label class="choice"><input type="radio" name="attending" value="no"><span>Regretfully decline</span></label>
+            </div>
+          </fieldset>
+          <div class="field rv" id="guestsField">
+            <span id="gLabel">Number of guests</span>
+            <div class="stepper" role="group" aria-labelledby="gLabel">
+              <button type="button" id="gMinus" aria-label="One fewer guest">−</button>
+              <output id="gCount" aria-live="polite">1</output>
+              <button type="button" id="gPlus" aria-label="One more guest">+</button>
+            </div>
+          </div>
+          <label class="field rv"><span>Your wishes for the couple <em>(optional)</em></span><textarea id="rMsg" name="message" rows="3" maxlength="500"></textarea></label>
+          <p class="err" id="rErr" role="alert" hidden></p>
+          <button class="btn btn-solid rv" id="rSubmit" type="submit">Send my reply</button>
+        </form>
+        <div class="thanks" id="thanks" hidden>
+          <div class="stamp" aria-hidden="true"><div class="lotus lotus-stamp" data-lotus></div></div>
+          <h3 id="thanksTitle"></h3>
+          <p id="thanksMsg"></p>
+          <button class="btn" type="button" id="editReply">Change my reply</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · Welcome: the siblings who will receive the guests, under swaying marigolds -->
+  <section class="welcome-end sec" id="welcomeEnd">
+    <div class="garlands we-garlands" aria-hidden="true">
+      <img class="mg g1" src="assets/art/marigold-1.webp" alt="">
+      <img class="mg g4" src="assets/art/marigold-1.webp" alt="">
+    </div>
+    <div class="divider" aria-hidden="true"><span></span><div class="lotus lotus-sm" data-lotus></div><span></span></div>
+    <p class="sec-title rv" id="weHindi"></p>
+    <p class="eyebrow rv" id="weTitle"></p>
+    <div class="we-sides" id="weSides"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <img class="foot-ganesh rv" src="assets/art/ganesh-r6.webp" alt="" aria-hidden="true">
+  <p class="foot-wait rv" id="footWait"></p>
+  <div class="foot-art rv" aria-hidden="true"><img class="sprig" src="assets/art/sprig.webp" alt=""><div class="lotus lotus-foot" data-lotus></div><img class="sprig flip" src="assets/art/sprig.webp" alt=""></div>
+  <!-- the couple's initials as a logo -->
+  <div class="foot-mono rv" role="img" aria-label="__WIC_ONE__ and __WIC_TWO__ monogram">
+    <svg class="mono" viewBox="0 0 360 330" aria-hidden="true">
+      <defs>
+        <linearGradient id="monoGold" x1="0" y1="0" x2="1" y2=".35" spreadMethod="reflect">
+          <stop offset="0" stop-color="#8a6630"/><stop offset=".3" stop-color="#c9a25c"/><stop offset=".46" stop-color="#f1dca4"/>
+          <stop offset=".62" stop-color="#b88f4a"/><stop offset="1" stop-color="#8f6d33"/>
+          <animateTransform attributeName="gradientTransform" type="translate" values="-1 0; 1 0" dur="6s" repeatCount="indefinite"/>
+        </linearGradient>
+        <radialGradient id="monoGlow" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#fff6e8"/><stop offset="1" stop-color="#fff6e8" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="180" cy="170" rx="170" ry="150" fill="url(#monoGlow)"/>
+      <g class="m-flower" fill="none" stroke="url(#monoGold)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path class="m-draw d3" pathLength="1" d="M62 246 C54 206 48 168 56 124"/>
+        <path class="m-draw d3" pathLength="1" d="M57 204 C40 196 32 180 34 166 C48 172 56 186 57 204 Z"/>
+        <path class="m-draw d3" pathLength="1" d="M58 178 C72 168 82 152 80 138 C68 146 60 160 58 178 Z"/>
+        <path class="m-draw d3" pathLength="1" d="M56 124 C44 114 42 98 48 86 C52 96 56 102 56 106 C56 102 60 96 64 86 C70 98 68 114 56 124 Z"/>
+        <path class="m-draw d3" pathLength="1" d="M56 106 C52 98 52 90 56 82 C60 90 60 98 56 106 Z"/>
+      </g>
+      <g class="m-letters" fill="url(#monoGold)">
+        <text class="m-l" x="140" y="236" text-anchor="middle">__WIC_I1__</text>
+        <text class="m-l" x="232" y="236" text-anchor="middle">__WIC_I2__</text>
+      </g>
+      <path class="m-draw m-swash" pathLength="1" fill="none" stroke="url(#monoGold)" stroke-width="3.2" stroke-linecap="round"
+        d="M76 238 C118 250 150 226 180 200 C206 178 238 176 252 196 C264 214 278 236 314 240"/>
+      <text class="m-names" x="180" y="282" text-anchor="middle">__WIC_ONE__ &amp; __WIC_TWO__</text>
+      <g class="m-rule" fill="none" stroke="#b88f4a" stroke-width="1">
+        <path class="m-draw d4" pathLength="1" d="M108 308 H166"/><path class="m-draw d4" pathLength="1" d="M194 308 H252"/>
+      </g>
+      <path class="m-heart" fill="#ad3f57" d="M180 314 C174 310 172 307 172 304 C172 301 174 300 176 300 C178 300 179 301 180 303 C181 301 182 300 184 300 C186 300 188 301 188 304 C188 307 186 310 180 314 Z"/>
+    </svg>
+  </div>
+  <p class="foot-sign rv" id="footSign"></p>
+  <div class="twic rv">
+    <img src="assets/img/twic-seal.webp" alt="" width="42" height="42"><span>Made with love by The Wedding Invite Co.</span>
+  </div>
+</footer>
+
+<canvas id="petals" aria-hidden="true"></canvas>
+<button class="music" id="musicBtn" type="button" aria-label="Pause music" hidden><i></i><i></i><i></i></button>
+<audio id="music" loop preload="auto"></audio>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-label="Photo">
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close">×</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous photo">‹</button>
+  <img id="lbImg" alt="">
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next photo">›</button>
+  <p class="lb-count" id="lbCount"></p>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

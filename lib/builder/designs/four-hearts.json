@@ -1,0 +1,156 @@
+{
+  "var": "INVITE",
+  "file": "js/config.js",
+  "config": {
+    "couples": {
+      "first": "Paul & Riya",
+      "second": "Nevin & Sara"
+    },
+    "start": "2027-12-12T10:30:00+05:30",
+    "timezone": "Asia/Kolkata",
+    "place": "Kumarakom, Kerala",
+    "music": "",
+    "cover": {
+      "kicker": "The Puthenveedu family",
+      "title1": "Four Hearts,",
+      "title2": "One Altar",
+      "line": "A story of two weddings",
+      "button": "Open the invitation",
+      "hint": "Best with sound on"
+    },
+    "opening": {
+      "kicker": "With the blessings of God",
+      "title": "Two Weddings",
+      "line": "One day · One church · One mother’s prayer",
+      "scroll": "Follow the doves"
+    },
+    "parents": {
+      "label": "Chapter one · Amma",
+      "home": "Puthenveedu House",
+      "names": "Mr. Jacob Kurian & Mrs. Leela Jacob",
+      "line1": "It starts at Puthenveedu House, with Amma and her morning rosary.",
+      "line2": "Two children asleep inside,\nthe same two names every day.",
+      "line3": "One morning she opened the window, and let two doves go."
+    },
+    "son": {
+      "label": "Chapter two · For her son",
+      "line1": "The first dove flew\nto Kizhakkekara House…",
+      "line2": "…and found somebody on the balcony.",
+      "line3": "Riya, for her son, Paul.",
+      "home": {
+        "name": "Kizhakkekara House",
+        "family": "Mr. Thomas Varkey & Mrs. Annie Thomas"
+      },
+      "photos": [
+        {
+          "photo": "assets/photos/one-1.jpg"
+        },
+        {
+          "photo": "assets/photos/one-2.jpg"
+        },
+        {
+          "photo": "assets/photos/one-3.jpg"
+        }
+      ],
+      "people": [
+        {
+          "name": "Paul",
+          "surname": "Jacob",
+          "parents": "Son of Mr. Jacob Kurian & Mrs. Leela Jacob",
+          "house": "Puthenveedu House"
+        },
+        {
+          "name": "Riya",
+          "surname": "Thomas",
+          "parents": "Daughter of Mr. Thomas Varkey & Mrs. Annie Thomas",
+          "house": "Kizhakkekara House"
+        }
+      ]
+    },
+    "daughter": {
+      "label": "Chapter three · For her daughter",
+      "line1": "The second dove flew\nto Vadakkedath House…",
+      "line2": "…and it did not come home alone.",
+      "line3": "Nevin, for her daughter, Sara.",
+      "home": {
+        "name": "Vadakkedath House",
+        "family": "Mr. George Cherian & Mrs. Mercy George"
+      },
+      "photos": [
+        {
+          "photo": "assets/photos/two-1.webp"
+        },
+        {
+          "photo": "assets/photos/two-2.webp"
+        }
+      ],
+      "people": [
+        {
+          "name": "Nevin",
+          "surname": "George",
+          "parents": "Son of Mr. George Cherian & Mrs. Mercy George",
+          "house": "Vadakkedath House"
+        },
+        {
+          "name": "Sara",
+          "surname": "Jacob",
+          "parents": "Daughter of Mr. Jacob Kurian & Mrs. Leela Jacob",
+          "house": "Puthenveedu House"
+        }
+      ]
+    },
+    "when": {
+      "label": "Chapter four · Which Sunday",
+      "line1": "Two matches. Three families.\nOne kitchen calendar.",
+      "line2": "An exam here, a harvest there.\nThe pencil kept moving…",
+      "line3": "…until one Sunday had no line through it."
+    },
+    "altar": {
+      "label": "Chapter five · One altar",
+      "line1": "Two doves that left one home…",
+      "line2": "…come back as two couples.",
+      "end1": "Same day. Same time.\nSame church.",
+      "end2": "One mother’s blessing."
+    },
+    "celebration": {
+      "label": "You are warmly invited",
+      "title": "The Celebration",
+      "line": "Please join us as both our couples receive the Sacrament of Holy Matrimony, together.",
+      "countdown": "Until the bells ring"
+    },
+    "events": [
+      {
+        "name": "The Wedding",
+        "start": "2027-12-12T10:30:00+05:30",
+        "venue": "St. Anne’s Church",
+        "place": "Kumarakom",
+        "map": "https://www.google.com/maps/search/?api=1&query=St+Anne+Church+Kumarakom",
+        "note": ""
+      },
+      {
+        "name": "The Wedding Feast",
+        "start": "2027-12-12T13:00:00+05:30",
+        "venue": "The Parish Hall",
+        "place": "Kumarakom",
+        "map": "https://www.google.com/maps/search/?api=1&query=Parish+Hall+Kumarakom",
+        "note": "Lunch is served as soon as you arrive."
+      }
+    ],
+    "rsvp": {
+      "label": "Kindly reply",
+      "title": "Will you be there?",
+      "line": "One reply is enough for both our couples.",
+      "yes": "Yes, we’ll come",
+      "no": "Sorry, can’t come",
+      "button": "Send our reply",
+      "thanks": "Thank you. Both our couples can’t wait to see you.",
+      "missed": "Thank you for telling us. Please keep both our couples in your prayers.",
+      "endpoint": ""
+    },
+    "closing": {
+      "line": "Three homes, now one family.\nCome, bless both our couples.",
+      "label": "With best compliments from",
+      "from": "Family & Siblings"
+    }
+  }
+}

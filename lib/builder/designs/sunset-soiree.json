@@ -1,0 +1,168 @@
+{
+  "var": "INVITE",
+  "file": "js/config.js",
+  "config": {
+    "groom": "Rohan",
+    "bride": "Mira",
+    "start": "2027-02-14T17:00:00+05:30",
+    "timezone": "Asia/Kolkata",
+    "town": "Udaipur",
+    "hashtag": "#MiraSaidYes",
+    "music": "",
+    "cover": {
+      "kicker": "Before the “I Do”",
+      "button": "Tap to open",
+      "sound": "Sound on, for the full show"
+    },
+    "title": {
+      "presents": "presents",
+      "small": "The",
+      "big": "Sunset",
+      "script": "Soirée",
+      "line": "Two days. Three celebrations. One forever."
+    },
+    "photoBooth": {
+      "welcome": "Step right in",
+      "countdown": "Say cheese",
+      "groomIntro": "Introducing the groom",
+      "groomSays": "Groom!",
+      "brideIntro": "And the bride",
+      "brideSays": "Bride!",
+      "togetherIntro": "Better together",
+      "togetherSays": "Engaged!"
+    },
+    "groomPhotos": [
+      {
+        "photo": "img/photos/groom-1.webp"
+      },
+      {
+        "photo": "img/photos/groom-2.webp"
+      },
+      {
+        "photo": "img/photos/groom-3.webp"
+      }
+    ],
+    "bridePhotos": [
+      {
+        "photo": "img/photos/bride-2.webp"
+      },
+      {
+        "photo": "img/photos/bride-1.webp"
+      },
+      {
+        "photo": "img/photos/bride-3.webp"
+      }
+    ],
+    "couplePhotos": [
+      {
+        "photo": "img/photos/us-1.webp"
+      },
+      {
+        "photo": "img/photos/us-2.webp"
+      },
+      {
+        "photo": "img/photos/us-3.webp"
+      }
+    ],
+    "popOut": {
+      "groom": {
+        "photo": "img/photos/groom-1.webp",
+        "cutout": "img/photos/groom-cutout.webp"
+      },
+      "bride": {
+        "photo": "img/photos/bride-2.webp",
+        "cutout": "img/photos/bride-cutout.webp"
+      },
+      "together": {
+        "photo": "img/photos/us-2.webp",
+        "cutout": "img/photos/us-cutout.webp"
+      }
+    },
+    "quote": {
+      "line1": "It began with",
+      "line2": "one coffee",
+      "line3": "and two refills."
+    },
+    "announcement": {
+      "opening": "With joy in our hearts",
+      "invite": "we invite you to celebrate the engagement of"
+    },
+    "headings": {
+      "countdown": "Counting down to the sunset",
+      "celebrations": "The celebrations",
+      "celebrationsTitle": "From sunset",
+      "celebrationsScript": "to starlight"
+    },
+    "events": [
+      {
+        "icon": "henna",
+        "mood": "Golden hour",
+        "name": "Mehendi",
+        "start": "2027-02-13T16:00:00+05:30",
+        "end": "2027-02-13T21:00:00+05:30",
+        "venue": "The Garden Terrace",
+        "map": "https://www.google.com/maps/search/?api=1&query=Udaipur",
+        "photo": "img/paint-mehendi.webp"
+      },
+      {
+        "icon": "church",
+        "mood": "Dusk",
+        "name": "Engagement Mass",
+        "start": "2027-02-14T17:00:00+05:30",
+        "end": "2027-02-14T18:30:00+05:30",
+        "venue": "The Lakeside Chapel",
+        "map": "https://www.google.com/maps/search/?api=1&query=Udaipur",
+        "photo": "img/paint-church.webp"
+      },
+      {
+        "icon": "glasses",
+        "mood": "Starlight",
+        "name": "Dinner & Dancing",
+        "start": "2027-02-14T19:30:00+05:30",
+        "end": "2027-02-14T23:00:00+05:30",
+        "venue": "The Lantern Lawn",
+        "map": "https://www.google.com/maps/search/?api=1&query=Udaipur",
+        "photo": "img/paint-sangeet.webp"
+      }
+    ],
+    "dress": {
+      "heading": "Dress code",
+      "title1": "Festive",
+      "title2": "Fusion",
+      "line": "Bring the sunset colours and a little starlight sparkle.",
+      "colours": [
+        {
+          "colour": "#f3bd9f"
+        },
+        {
+          "colour": "#e8a6ad"
+        },
+        {
+          "colour": "#c4b1d4"
+        },
+        {
+          "colour": "#fbf1e6"
+        },
+        {
+          "colour": "#c9974f"
+        },
+        {
+          "colour": "#233158"
+        }
+      ]
+    },
+    "rsvp": {
+      "kicker": "Kindly reply",
+      "title": "Will you be there?",
+      "note": "Tell us by 25 January 2027, so we can save you a seat by the dance floor.",
+      "button": "Send our reply",
+      "thanks": "Wonderful. See you at sunset.",
+      "endpoint": ""
+    },
+    "closing": {
+      "line": "From sunset to starlight, we can’t wait to celebrate with you.",
+      "kicker": "Together with their families",
+      "news": "are getting engaged"
+    }
+  }
+}

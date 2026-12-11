@@ -21,6 +21,17 @@ import cherryBlossom from "@/lib/builder/designs/cherry-blossom.json";
 import teakDoors from "@/lib/builder/designs/teak-doors.json";
 import lotusPond from "@/lib/builder/designs/lotus-pond.json";
 import newYearMoon from "@/lib/builder/designs/new-year-moon.json";
+import throughTheArch from "@/lib/builder/designs/through-the-arch.json";
+import gildedArch from "@/lib/builder/designs/gilded-arch.json";
+import lakePalace from "@/lib/builder/designs/lake-palace.json";
+import glassRaised from "@/lib/builder/designs/glass-raised.json";
+import manaCourtyard from "@/lib/builder/designs/mana-courtyard.json";
+import doveAndLotus from "@/lib/builder/designs/dove-and-lotus.json";
+import sunsetSoiree from "@/lib/builder/designs/sunset-soiree.json";
+import songAndCity from "@/lib/builder/designs/song-and-city.json";
+import twoThreads from "@/lib/builder/designs/two-threads.json";
+import fourHearts from "@/lib/builder/designs/four-hearts.json";
+import churchBells from "@/lib/builder/designs/church-bells.json";
 
 export type Json = string | number | boolean | null | Json[] | { [k: string]: Json };
 export type Config = { [k: string]: Json };
@@ -351,6 +362,192 @@ export const DESIGNS: Design[] = [
       tip: "Every line of this design is editable below, section by section.",
     },
     newYearMoon
+  ),
+  D(
+    {
+      id: "through-the-arch",
+      name: "Through the Arch",
+      blurb: "A bottle-green card with a scalloped arch cut out of it. Tap and you pass through to the backwaters, then fairy lights for the betrothal, a glowing plate of sweets for Madhuramvepp and the church by morning. Your scroll drives a little car from church to reception.",
+      tags: ["Christian", "Kerala", "Elegant"],
+      one: "couple.one.first",
+      two: "couple.two.first",
+      date: "weddingStart",
+      place: "placeLine",
+      endpoint: "rsvp.endpoint",
+      music: "music",
+      hide: ["timezone"],
+      tip: "Each celebration has a look: night (fairy lights), dusk (the plate of sweets) or morning (the church). To hide the photos, the map or a dress hint, clear its title or first line.",
+    },
+    throughTheArch
+  ),
+  D(
+    {
+      id: "gilded-arch",
+      name: "Gilded Arch",
+      blurb: "A beige-gold card where cherubs carry a ribbon over your names, written in script between curling vines. Walk through the arch to the families, the church and a dress code whose kurta and kasavu saree draw themselves in.",
+      tags: ["Christian", "Kerala", "Gold"],
+      one: "couple.one.first",
+      two: "couple.two.first",
+      date: "weddingStart",
+      place: "placeLine",
+      endpoint: "rsvp.endpoint",
+      music: "music",
+      hide: ["timezone"],
+      tip: "Each celebration has a look: night (fairy lights), dusk (a plate of sweets) or morning (the church). Clear the dress code's title to hide that section.",
+    },
+    gildedArch
+  ),
+  D(
+    {
+      id: "lake-palace",
+      name: "Boat to the Palace",
+      blurb: "Scrolling sails a garlanded wedding boat across the lake to a white palace while the sun sets, the lamps come on and fireworks begin. Six event cards, a route map and a photo gallery.",
+      tags: ["Hindu", "North Indian", "Illustrated", "Destination"],
+      one: "couple.one.first",
+      two: "couple.two.first",
+      date: "wedding.start",
+      place: "town",
+      music: "music",
+      hide: COMMON_HIDE,
+      tip: "The couple in the boat and in Meet the couple is painted art, so it stays the same for everyone. Put your own photos in the gallery.",
+    },
+    lakePalace
+  ),
+  D(
+    {
+      id: "glass-raised",
+      name: "A Glass Raised",
+      blurb: "A tap pops the champagne, gold stars rain down, and the story opens in sky blue: polaroids of the two of you, a rose-covered door that swings open onto the card, and your church in watercolour.",
+      tags: ["Christian", "Church", "Kerala", "Illustrated"],
+      one: "groom",
+      two: "bride",
+      date: "weddingAt",
+      place: "hero.place",
+      endpoint: "rsvp.endpoint",
+      music: "music",
+      hide: ["timezone"],
+      tip: "The walking-down-the-aisle picture on the first page can be swapped for a photo of the two of you, and so can the church. Your portraits appear twice: in the story and in Meet the couple.",
+    },
+    glassRaised
+  ),
+  D(
+    {
+      id: "mana-courtyard",
+      name: "Into the Courtyard",
+      blurb: "The carved gate of a Kerala mana opens at dusk and you walk into its sunlit courtyard. A nilavilakku is lit wick by wick, photographs hang from a jasmine garland, and lanterns come on for the reception.",
+      tags: ["Hindu", "Kerala", "Temple wedding", "Cinematic"],
+      one: "bride",
+      two: "groom",
+      date: "wedding.start",
+      place: "wedding.venue",
+      endpoint: "rsvp.endpoint",
+      music: "music",
+      hide: ["timezone"],
+      tip: "Put your Malayalam words, or any other language, under Labels. To light a small lamp beside a parent you are remembering, turn on Remembered next to their name.",
+    },
+    manaCourtyard
+  ),
+  D(
+    {
+      id: "dove-and-lotus",
+      name: "The Dove and the Lotus",
+      blurb: "A white dove carries your invitation over a palace garden to Ganesh ji. Guests pull a tassel to unroll the date, watch the two of you walk seven pheras around the fire, then dance under chandeliers.",
+      tags: ["Hindu", "Palace", "Rajasthan", "Illustrated"],
+      one: "couple.bride",
+      two: "couple.groom",
+      date: "weddingStart",
+      place: "venue.name",
+      endpoint: "rsvp.endpoint",
+      music: "music",
+      hide: ["timezone"],
+      tip: "The first celebration plays the seven pheras and the second plays the dance. Any celebration you add shows a painting, or the photo you upload for it. Your vows are under Pheras.",
+    },
+    doveAndLotus
+  ),
+  D(
+    {
+      id: "sunset-soiree",
+      name: "Sunset Soirée",
+      blurb: "An engagement that runs like a photo booth. The curtain opens, three, two, one, and your photos develop in strips with paper moustaches and crowns, then the sky turns from sunset to starlight over the celebrations.",
+      tags: ["Engagement", "Modern", "Photos", "Any faith"],
+      one: "groom",
+      two: "bride",
+      date: "start",
+      place: "town",
+      endpoint: "rsvp.endpoint",
+      music: "music",
+      hide: ["timezone"],
+      tip: "Give each booth two or three photos, with the faces near the middle. Under Pop out, the cut-out is the same photo with its background removed. Leave it empty and the photo springs forward on its own.",
+    },
+    sunsetSoiree
+  ),
+  D(
+    {
+      id: "song-and-city",
+      name: "A Song and a City",
+      blurb: "A love story told like an album. The sun sets over a painted Bengaluru, the metro crosses, the two of you ride through on a motorbike, and five chapters follow: a record, a first message, a pinboard that came true, and a race start that counts you in.",
+      tags: ["Love story", "Two traditions", "Bengaluru", "Photos"],
+      one: "bride",
+      two: "groom",
+      date: "start",
+      place: "opening.city",
+      endpoint: "rsvp.endpoint",
+      music: "music",
+      hide: ["timezone"],
+      tip: "Tell it in your own words: each chapter is a title and a line or two. Clear a chapter's photos or message and it steps out of the page. The race start can be switched off.",
+    },
+    songAndCity
+  ),
+  D(
+    {
+      id: "two-threads",
+      name: "Two Threads",
+      blurb: "For two weddings on one day. Two threads leave the family home, sew their way down the page around each couple, and meet again at the church door.",
+      tags: ["Double wedding", "Christian", "Kerala", "Embroidery"],
+      one: "couples.first",
+      two: "couples.second",
+      date: "start",
+      place: "place",
+      endpoint: "rsvp.endpoint",
+      music: "music",
+      hide: ["timezone"],
+      tip: "Made for brothers and sisters who marry on the same day. Write each couple as two names with an & between them; the rest of the page follows.",
+    },
+    twoThreads
+  ),
+  D(
+    {
+      id: "four-hearts",
+      name: "Four Hearts, One Altar",
+      blurb: "Another telling for two weddings on one day. Two doves leave home at dawn, each finds someone, and by full morning two pairs tie their ribbons over the church as the bells ring.",
+      tags: ["Double wedding", "Christian", "Kerala", "Illustrated"],
+      one: "couples.first",
+      two: "couples.second",
+      date: "start",
+      place: "place",
+      endpoint: "rsvp.endpoint",
+      music: "music",
+      hide: ["timezone"],
+      tip: "Made for brothers and sisters who marry on the same day. Each chapter is three short lines, so keep them to a breath each.",
+    },
+    fourHearts
+  ),
+  D(
+    {
+      id: "church-bells",
+      name: "Church Bells",
+      blurb: "It opens on a painted church framed in bougainvillea. Scroll and you walk in through the doors, find the groom waiting at the altar, and hear the choir begin.",
+      tags: ["Christian", "Kerala", "Storytelling", "Illustrated"],
+      one: "bride",
+      two: "groom",
+      date: "start",
+      place: "events[0].venue",
+      endpoint: "rsvp.endpoint",
+      music: "music",
+      hide: ["timezone"],
+      tip: "The six captions follow the walk into the church, so keep their order. The church and the choir are paintings and stay as they are.",
+    },
+    churchBells
   ),
 ];
 

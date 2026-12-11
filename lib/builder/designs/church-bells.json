@@ -1,0 +1,148 @@
+{
+  "var": "INVITE",
+  "file": "js/config.js",
+  "config": {
+    "bride": "Maria",
+    "groom": "Tobin",
+    "start": "2027-11-28T11:00:00+05:30",
+    "timezone": "Asia/Kolkata",
+    "music": "",
+    "story": {
+      "label": "A story written in His time",
+      "scroll": "Scroll to begin their story",
+      "outside": {
+        "small": "St. Thomas Church · Pala",
+        "line": "One Sunday in November, the bells will ring",
+        "accent": "for them."
+      },
+      "doors": {
+        "small": "",
+        "line": "Two families will walk in through the same doors.",
+        "accent": ""
+      },
+      "altar": {
+        "small": "The groom",
+        "line": "He will get there early, and pretend he is not nervous.",
+        "accent": ""
+      },
+      "choir": {
+        "small": "The choir",
+        "line": "The choir will start before",
+        "accent": "she does."
+      },
+      "prayer": {
+        "small": "",
+        "line": "Then everyone will go quiet.",
+        "accent": ""
+      },
+      "ending": {
+        "small": "",
+        "line": "And she will walk down the aisle",
+        "accent": "to him."
+      }
+    },
+    "promise": {
+      "label": "With the blessings of both families",
+      "title": "Two hearts,",
+      "accent": "one promise",
+      "photo": "assets/photos/proposal.jpg",
+      "caption": "The day he asked",
+      "text": "It took him three tries to get the words out. She said yes on the second."
+    },
+    "hero": {
+      "label": "Together with their families",
+      "photo": "assets/photos/hero.jpg"
+    },
+    "invitation": {
+      "verse": "“This is the Lord’s doing;\nit is marvellous in our eyes.”",
+      "verseFrom": "Psalm 118:23",
+      "opening": "By the grace of Almighty God\nand with the blessings of our beloved families",
+      "hosts": "Mr. Jose Kurian & Mrs. Lissy Jose",
+      "hostsHome": "Thekkekara House, Pala",
+      "request": "cordially invite you and your family\nto the wedding of their daughter",
+      "with": "with",
+      "parents": "son of Mr. Sunny Mathew & Mrs. Reena Sunny",
+      "parentsHome": "Plathottam House, Thodupuzha",
+      "before": "on",
+      "after": "at St. Thomas Church, Pala,\nand for lunch with us afterwards."
+    },
+    "countdown": {
+      "label": "Counting down",
+      "title": "Until we say",
+      "accent": "yes",
+      "today": "Today is the day. Thank you for celebrating with us.",
+      "thanks": "We are married. Thank you for your love and your prayers."
+    },
+    "celebrations": {
+      "label": "Save a place in your heart",
+      "title": "A day to",
+      "accent": "remember"
+    },
+    "events": [
+      {
+        "name": "The Wedding",
+        "start": "2027-11-28T11:00:00+05:30",
+        "venue": "St. Thomas Church",
+        "place": "Pala",
+        "map": "https://www.google.com/maps/search/?api=1&query=St+Thomas+Church+Pala",
+        "photo": "assets/img/chapel.webp",
+        "note": "Please be seated by a quarter to eleven."
+      },
+      {
+        "name": "Lunch & Reception",
+        "start": "2027-11-28T13:00:00+05:30",
+        "venue": "Riverside Hall",
+        "place": "Pala",
+        "map": "https://www.google.com/maps/search/?api=1&query=Riverside+Hall+Pala",
+        "photo": "assets/img/table.webp",
+        "note": "A sadya, a cake and far too many photographs."
+      }
+    ],
+    "gallery": {
+      "label": "Moments",
+      "title": "Better,",
+      "accent": "together",
+      "verse": "“He has made everything beautiful in its time.”",
+      "verseFrom": "ECCL. 3:11",
+      "photos": [
+        {
+          "photo": "assets/photos/church.jpg",
+          "caption": "After Sunday Mass"
+        },
+        {
+          "photo": "assets/photos/canoe.jpg",
+          "caption": "On the river"
+        },
+        {
+          "photo": "assets/photos/rings.jpg",
+          "caption": "The rings"
+        },
+        {
+          "photo": "assets/photos/houseboat.jpg",
+          "caption": "Alappuzha"
+        },
+        {
+          "photo": "assets/photos/candles.jpg",
+          "caption": "Christmas Eve"
+        }
+      ]
+    },
+    "rsvp": {
+      "label": "Kindly reply",
+      "title": "Will you",
+      "accent": "be there?",
+      "line": "A quick reply helps us seat everyone together.",
+      "yes": "Yes, we’ll come",
+      "no": "Sorry, can’t come",
+      "button": "Send our reply",
+      "thanks": "Thank you. We can’t wait to see you there.",
+      "missed": "Thank you for telling us. Please keep us in your prayers.",
+      "endpoint": ""
+    },
+    "closing": {
+      "line": "Come for the promise. Stay for the memories.",
+      "label": "Sharing the happiness",
+      "names": "Anu, Jithu & Little Esther"
+    }
+  }
+}

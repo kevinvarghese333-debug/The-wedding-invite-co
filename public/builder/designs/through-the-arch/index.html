@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Wedding Invite Co.</title>
+<meta name="theme-color" content="#163a2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reduced');
+  document.documentElement.classList.add('locked');
+</script>
+</head>
+<body>
+
+<!-- ============ the green card with the arch cut out, and the brass pot of jasmine from the envelope ============ -->
+<div id="gate" aria-hidden="false">
+  <svg id="card" aria-hidden="true">
+    <defs>
+      <filter id="paper" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="7" result="n"/>
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 .06  0 0 0 0 .18  0 0 0 0 .14  0 0 0 -1.4 .82" result="grain"/>
+        <feComposite in="grain" in2="SourceGraphic" operator="in" result="g2"/>
+        <feBlend in="SourceGraphic" in2="g2" mode="multiply"/>
+      </filter>
+      <filter id="inset" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter>
+      <clipPath id="holeClip"><path id="holeClipPath"/></clipPath>
+    </defs>
+    <path id="cardFill" fill-rule="evenodd" filter="url(#paper)"/>
+    <g clip-path="url(#holeClip)"><path id="holeShadow" fill="none" stroke="#06130e" stroke-opacity=".55" stroke-width="26" filter="url(#inset)"/></g>
+    <path id="holeEdge" fill="none"/>
+    <path id="holeGold" fill="none"/>
+    <path id="holeShine" fill="none" pathLength="1"/>
+    <rect id="cardLine" fill="none"/>
+    <rect id="cardDots" fill="none"/>
+  </svg>
+  <img id="gatePot" src="assets/card-pot.webp" alt="" aria-hidden="true">
+  <p id="gateTo" class="gate__to" hidden></p>
+  <button id="gateBtn" class="gate__btn" type="button"><span class="gate__spark" aria-hidden="true">✦</span><span>Open the invitation</span></button>
+</div>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo" hidden>
+  <button class="lightbox__close" type="button" aria-label="Close">×</button>
+  <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous photo">‹</button>
+  <img class="lightbox__img" alt="">
+  <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next photo">›</button>
+</div>
+
+<button id="music" class="music" type="button" aria-pressed="false" aria-label="Play music" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="note" d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+  <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
+
+<main id="top">
+
+  <!-- ============ hero: the ivory page inside the arch ============ -->
+  <section id="hero" class="hero">
+    <div class="hero__paper" aria-hidden="true"></div>
+    <img class="hero__spray hero__spray--l" src="assets/foliage.webp" alt="" aria-hidden="true">
+    <img class="hero__spray hero__spray--r" src="assets/foliage.webp" alt="" aria-hidden="true">
+    <img class="hero__scene" src="assets/scene.webp" alt="" aria-hidden="true">
+    <div class="hero__inner">
+      <p id="heroTo" class="hero__to" hidden></p>
+      <div class="hero__mono tmono" aria-hidden="true"></div>
+      <p class="hero__kicker" data-t="kicker"></p>
+      <h1 id="names" class="names">
+        <span class="names__line" data-split="one"></span>
+        <span class="names__amp" data-t="joiner"></span>
+        <span class="names__line" data-split="two"></span>
+      </h1>
+      <p class="hero__invite" data-t="invite"></p>
+      <div class="hero__rule" aria-hidden="true"><i></i><b>✦</b><i></i></div>
+      <p class="hero__date" data-t="dateLine"></p>
+      <p class="hero__place" data-t="placeLine"></p>
+    </div>
+    <a class="cue" href="#dates" aria-label="Scroll to the dates"><span>Scroll</span><i></i></a>
+  </section>
+
+  <!-- ============ families: laid out like the couple's printed card ============ -->
+  <section id="families" class="families">
+    <div class="cardframe">
+      <img class="cardframe__banana" src="assets/card-banana.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="cardframe__grove" src="assets/card-grove.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="bird bird--1" src="assets/card-bird1.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="bird bird--2" src="assets/card-bird2.webp" alt="" aria-hidden="true" loading="lazy">
+      <div class="families__inner">
+        <p class="verse" data-rise><span data-t="verse.line"></span><small data-t="verse.ref"></small></p>
+        <div class="bless" data-rise><small data-t="blessings.label"></small><p id="blessNames"></p></div>
+        <div class="fam" data-rise><span class="fam__who" data-t="oneFull"></span><small data-t="families.one.label"></small><p data-t="families.one.names"></p><span class="fam__house" data-t="families.one.house"></span></div>
+        <b class="fam__amp" data-rise aria-hidden="true">&amp;</b>
+        <div class="fam" data-rise><span class="fam__who" data-t="twoFull"></span><small data-t="families.two.label"></small><p data-t="families.two.names"></p><span class="fam__house" data-t="families.two.house"></span></div>
+        <p id="noteLine" class="families__note" data-rise hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ the couple's photos ============ -->
+  <section id="moments" class="moments">
+    <p class="kicker" data-rise data-t="names"></p>
+    <h2 class="title" data-t="headings.photos"></h2>
+    <button class="feature" type="button" data-photo="0" aria-label="Open photo"></button>
+    <div id="photoGrid" class="pgrid"></div>
+    <p class="moments__credit" data-t="photoCredit"></p>
+  </section>
+
+  <!-- ============ save the dates + countdown ============ -->
+  <section id="dates" class="dates">
+    <p class="kicker" data-rise data-t="headings.dates"></p>
+    <h2 class="title" data-rise data-t="monthLine"></h2>
+    <div class="cal" data-rise>
+      <div class="cal__head"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+      <div id="calGrid" class="cal__grid"></div>
+    </div>
+    <ul id="calKey" class="cal__key"></ul>
+    <div class="count" data-rise>
+      <p id="countTitle" class="count__title"></p>
+      <div id="clock" class="clock"></div>
+    </div>
+  </section>
+
+  <!-- ============ the three events ============ -->
+  <div id="events"></div>
+
+  <!-- ============ the route map ============ -->
+  <section id="route" class="route">
+    <p class="kicker" data-rise data-t="map.kicker"></p>
+    <h2 class="title" data-rise data-t="map.title"></h2>
+    <p class="route__note" data-rise data-t="map.note"></p>
+    <div class="mapcard" data-rise>
+      <svg id="map" class="map" role="img" aria-label="Illustrated map of the drive from the church to the reception"></svg>
+    </div>
+    <p id="mapStat" class="route__stat"></p>
+    <div class="route__btns">
+      <a id="mapA" class="btn" target="_blank" rel="noopener"></a>
+      <a id="mapB" class="btn" target="_blank" rel="noopener"></a>
+      <a id="mapDir" class="btn btn--solid" target="_blank" rel="noopener">Get directions</a>
+    </div>
+  </section>
+
+  <!-- ============ every venue, with a Maps button ============ -->
+  <section id="venues" class="venues">
+    <p class="kicker" data-rise data-t="headings.venuesSmall"></p>
+    <h2 class="title" data-t="headings.venues"></h2>
+    <ul id="venueList" class="venues__list"></ul>
+  </section>
+
+  <!-- ============ RSVP ============ -->
+  <section id="rsvp" class="rsvp">
+    <div class="arch arch--rsvp" data-arch="ivory">
+      <div class="arch__body">
+        <img class="rsvp__rings" src="assets/rings.webp" alt="" aria-hidden="true">
+        <h2 class="title" data-t="rsvp.title"></h2>
+        <p class="rsvp__note" data-t="rsvp.note"></p>
+        <form id="rsvpForm" class="form" novalidate>
+          <label class="field"><span>Your name</span><input id="fName" name="name" autocomplete="name" required placeholder="Full name"></label>
+          <fieldset class="field">
+            <legend>Will you join us?</legend>
+            <div class="attend" role="radiogroup">
+              <label class="attend__opt"><input type="radio" name="attending" value="Yes" checked><span>Joyfully accept</span></label>
+              <label class="attend__opt"><input type="radio" name="attending" value="No"><span>Sorry, can’t attend</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field" data-yes>
+            <legend>Joining us for</legend>
+            <div id="fEvents" class="checks"></div>
+          </fieldset>
+          <label class="field field--row" data-yes><span>How many of you?</span>
+            <span class="stepper"><button type="button" data-step="-1" aria-label="One fewer">−</button><output id="fCount">1</output><button type="button" data-step="1" aria-label="One more">+</button></span>
+          </label>
+          <label class="field"><span>A note for the couple <em>(optional)</em></span><textarea id="fNote" rows="2" placeholder="Blessings, wishes, dietary needs…"></textarea></label>
+          <button class="btn btn--solid btn--wide" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.1A8 8 0 1 1 20 12Z"/></svg><span data-t="rsvp.button"></span></button>
+          <p id="fErr" class="form__err" role="alert" hidden></p>
+        </form>
+        <div id="rsvpDone" class="rsvp__done" hidden aria-live="polite">
+          <p class="rsvp__thanks" id="rsvpThanks"></p>
+          <button id="rsvpAgain" class="rsvp__again" type="button">Change my reply</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot__bloom" aria-hidden="true"><img class="lotus" src="assets/lotus-top.webp" alt=""></div>
+    <div class="foot__mono tmono tmono--gold" aria-hidden="true"></div>
+    <p class="foot__sign"><span data-t="signoff"></span> <span data-t="names"></span></p>
+    <p class="foot__dates" data-t="dateLine"></p>
+    <a class="foot__top" href="#top">Back to the top</a>
+    <p class="foot__made">Made with love by The Wedding Invite Co.</p>
+  </footer>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/mapdata.js"></script>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

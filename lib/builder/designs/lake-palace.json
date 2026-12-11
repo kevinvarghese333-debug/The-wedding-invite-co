@@ -1,0 +1,194 @@
+{
+  "var": "INVITE",
+  "file": "js/config.js",
+  "config": {
+    "couple": {
+      "one": {
+        "first": "Vihaan",
+        "family": "Mehta"
+      },
+      "two": {
+        "first": "Ananya",
+        "family": "Rathore"
+      },
+      "joiner": "&"
+    },
+    "kicker": "Together with their families",
+    "town": "Udaipur",
+    "wedding": {
+      "start": "2027-03-06T19:30:00+05:30",
+      "timezone": "Asia/Kolkata"
+    },
+    "blessing": {
+      "invocation": "॥ श्री गणेशाय नमः ॥",
+      "mantra": "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
+      "line": "With the blessings of",
+      "elders": "Smt. Kamla Devi & Late Shri Harish Chandra Mehta",
+      "hosts": "Mrs. Rekha & Mr. Sunil Mehta",
+      "request": "request the pleasure of your company at the wedding of their son"
+    },
+    "partner": {
+      "label": "with",
+      "note": "daughter of",
+      "parents": "Mrs. Priya & Mr. Devendra Singh Rathore",
+      "next": "The celebrations"
+    },
+    "events": [
+      {
+        "name": "Mehendi",
+        "icon": "mehendi",
+        "start": "2027-03-04T12:00:00+05:30",
+        "venue": "Kesar Bagh",
+        "place": "Udaipur",
+        "dress": "Shades of green",
+        "map": "https://www.google.com/maps/search/?api=1&query=Lake+Pichola+Udaipur"
+      },
+      {
+        "name": "Haldi",
+        "icon": "haldi",
+        "start": "2027-03-05T10:00:00+05:30",
+        "venue": "Kesar Bagh",
+        "place": "Udaipur",
+        "dress": "Sunshine yellow",
+        "map": "https://www.google.com/maps/search/?api=1&query=Lake+Pichola+Udaipur"
+      },
+      {
+        "name": "Engagement",
+        "icon": "rings",
+        "start": "2027-03-05T17:30:00+05:30",
+        "venue": "Chandni Ghat",
+        "place": "Udaipur",
+        "dress": "Pastels",
+        "map": "https://www.google.com/maps/search/?api=1&query=Lake+Pichola+Udaipur"
+      },
+      {
+        "name": "Cocktail",
+        "icon": "cocktail",
+        "start": "2027-03-05T21:00:00+05:30",
+        "venue": "Chandni Ghat",
+        "place": "Udaipur",
+        "dress": "Black tie",
+        "map": "https://www.google.com/maps/search/?api=1&query=Lake+Pichola+Udaipur"
+      },
+      {
+        "name": "Shaadi",
+        "icon": "kalash",
+        "start": "2027-03-06T19:30:00+05:30",
+        "venue": "Neel Kamal Mahal",
+        "place": "Udaipur",
+        "dress": "Traditional finery",
+        "map": "https://www.google.com/maps/search/?api=1&query=Lake+Pichola+Udaipur"
+      },
+      {
+        "name": "Reception",
+        "icon": "chandelier",
+        "start": "2027-03-07T20:00:00+05:30",
+        "venue": "Neel Kamal Mahal",
+        "place": "Udaipur",
+        "dress": "Evening formals",
+        "map": "https://www.google.com/maps/search/?api=1&query=Lake+Pichola+Udaipur"
+      }
+    ],
+    "venue": {
+      "title": "The venue",
+      "name": "Neel Kamal Mahal",
+      "place": "Lake Pichola, Udaipur, Rajasthan",
+      "from": "City jetty",
+      "note": "A boat leaves the city jetty every 15 minutes from 5 pm",
+      "button": "Open in Google Maps",
+      "map": "https://www.google.com/maps/search/?api=1&query=Lake+Pichola+Udaipur"
+    },
+    "meet": {
+      "kicker": "Meet the",
+      "title": "Bride & Groom",
+      "note": "We met on a rainy monsoon evening at a friend’s house in Udaipur, argued about the best kachori in the old city, and have been finishing each other’s plates ever since. This March we come back to the lake where it all began, and we would love for you to be there with us."
+    },
+    "gallery": {
+      "kicker": "Moments",
+      "title": "Our little love story",
+      "photos": [
+        {
+          "src": "assets/photos/p1.webp",
+          "alt": "The two of us laughing on the ghat steps at golden hour"
+        },
+        {
+          "src": "assets/photos/p2.webp",
+          "alt": "A boat ride on the lake at sunset"
+        },
+        {
+          "src": "assets/photos/p3.webp",
+          "alt": "Walking hand in hand through the old city lanes"
+        },
+        {
+          "src": "assets/photos/p4.webp",
+          "alt": "Chai on a rooftop overlooking the lake"
+        },
+        {
+          "src": "assets/photos/p5.webp",
+          "alt": "Looking out over the lake from a palace window"
+        },
+        {
+          "src": "assets/photos/p6.webp",
+          "alt": "Dancing in the palace garden"
+        }
+      ]
+    },
+    "rsvp": {
+      "title": "Kindly RSVP",
+      "note": "We would love to know if you can make it. Please reply by 1 February 2027.",
+      "button": "Reply on WhatsApp",
+      "ring": "KINDLY REPLY · KINDLY REPLY · ",
+      "whatsapp": "",
+      "message": "Hello! {guest} replying to the wedding invitation for {one} & {two}."
+    },
+    "know": {
+      "title": "Good to know",
+      "items": [
+        {
+          "icon": "tag",
+          "title": "Hashtag",
+          "text": "#VihaanKiAnanya"
+        },
+        {
+          "icon": "sun",
+          "title": "Weather",
+          "text": "Warm days near 30°C, cool evenings by the lake near 16°C. Carry a light shawl."
+        },
+        {
+          "icon": "person",
+          "title": "Staff stay",
+          "text": "Rooms for accompanying staff are booked at Lakeview Residency, 5 minutes away."
+        },
+        {
+          "icon": "car",
+          "title": "Parking",
+          "text": "Valet parking at the city jetty. Boats run to the palace all evening."
+        }
+      ]
+    },
+    "follow": {
+      "title": "Follow the action",
+      "note": "Photos, stories and live moments from every celebration",
+      "ring": "FOLLOW ALONG · FOLLOW ALONG · ",
+      "instagram": "https://www.instagram.com/"
+    },
+    "countdown": {
+      "title": "Until we say “I do”",
+      "done": "Today is the day"
+    },
+    "signoff": "With love, the Mehta & Rathore families",
+    "music": "",
+    "colours": {
+      "emerald": "#103c2f",
+      "emerald2": "#1a5240",
+      "gold": "#c9a14a",
+      "goldL": "#ecd28f",
+      "cream": "#fbf4e6",
+      "blush": "#f3d3d0",
+      "plum": "#5b2738",
+      "butter": "#f8eab4",
+      "night": "#1b1d44",
+      "ink": "#2b211b"
+    }
+  }
+}

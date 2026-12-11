@@ -1,0 +1,148 @@
+{
+  "var": "INVITE",
+  "file": "assets/js/config.js",
+  "config": {
+    "groom": "Ryan",
+    "bride": "Sarah",
+    "weddingAt": "2027-02-13T11:00:00+05:30",
+    "timezone": "Asia/Kolkata",
+    "music": "",
+    "opening": {
+      "kicker": "Together with their families",
+      "hint": "Tap to open"
+    },
+    "hero": {
+      "kicker": "The wedding of",
+      "place": "St. Mary’s Church, Kottayam",
+      "picture": "assets/img/art2/aisle.webp"
+    },
+    "story": {
+      "lines": [
+        "It began with a shared umbrella,",
+        "a slow walk home from church,",
+        "and a smile that stayed."
+      ],
+      "from": "Kottayam",
+      "to": "Dubai",
+      "miles": "Years of love across the miles,",
+      "end": "and good things took their time."
+    },
+    "couple": {
+      "kicker": "Meet the couple",
+      "title": "The Bride & The Groom",
+      "bride": {
+        "full": "Sarah Mary Philip",
+        "job": "Architect",
+        "photo": "assets/img/gallery/bride.jpg"
+      },
+      "groom": {
+        "full": "Ryan Kurian",
+        "job": "Engineer · Dubai",
+        "photo": "assets/img/gallery/groom.jpg"
+      }
+    },
+    "verse": {
+      "text": "“I have found the one whom my soul loves.”",
+      "from": "Song of Solomon 3 : 4",
+      "photo": "assets/img/gallery/garden.jpg"
+    },
+    "invitation": {
+      "lead": "With joy and thanksgiving to God Almighty, we request the pleasure of your company at the marriage of",
+      "groomLine": "son of",
+      "groomParents": "Mr. Kurian Jacob & Mrs. Susan Kurian",
+      "groomHome": "Rose Villa, Kottayam",
+      "with": "with",
+      "brideLine": "daughter of",
+      "brideParents": "Mr. Philip George & Mrs. Leela Philip",
+      "brideHome": "Lakeview House, Kumarakom"
+    },
+    "church": {
+      "title": "Holy Matrimony",
+      "name": "St. Mary’s Church",
+      "place": "Kottayam, Kerala",
+      "picture": "assets/img/art2/church.webp",
+      "map": "https://www.google.com/maps/search/?api=1&query=Kottayam"
+    },
+    "events": [
+      {
+        "name": "Holy Matrimony",
+        "icon": "chairs-pair",
+        "start": "2027-02-13T11:00:00+05:30",
+        "end": "2027-02-13T12:30:00+05:30",
+        "venue": "St. Mary’s Church",
+        "place": "Kottayam",
+        "note": "",
+        "map": "https://www.google.com/maps/search/?api=1&query=Kottayam"
+      },
+      {
+        "name": "Reception",
+        "icon": "glasses",
+        "start": "2027-02-13T13:00:00+05:30",
+        "end": "2027-02-13T16:00:00+05:30",
+        "venue": "The Lakeside Hall",
+        "place": "Kumarakom",
+        "note": "Lunch",
+        "map": "https://www.google.com/maps/search/?api=1&query=Kottayam"
+      }
+    ],
+    "headings": {
+      "eventsKicker": "Join us in celebration",
+      "events": "The Celebrations",
+      "countdownKicker": "Good things take time",
+      "countdown": "Counting the Days",
+      "countdownNote": "Every day brings us closer to the one we’ve waited years for."
+    },
+    "gallery": {
+      "kicker": "Framed with love",
+      "title": "Moments",
+      "photos": [
+        {
+          "src": "assets/img/gallery/veil.webp",
+          "alt": "Under the veil at sunset"
+        },
+        {
+          "src": "assets/img/gallery/rock.webp",
+          "alt": "Watching the sea together"
+        },
+        {
+          "src": "assets/img/gallery/run.webp",
+          "alt": "Running to the water"
+        },
+        {
+          "src": "assets/img/gallery/hands.webp",
+          "alt": "Our hands"
+        },
+        {
+          "src": "assets/img/gallery/walk.webp",
+          "alt": "A walk at dusk"
+        },
+        {
+          "src": "assets/img/gallery/spin.webp",
+          "alt": "A spin on the beach"
+        }
+      ]
+    },
+    "rsvp": {
+      "kicker": "Kindly reply",
+      "title": "Will you be there?",
+      "note": "Please tell us by 20 January 2027 so we can save you a seat.",
+      "button": "Send our reply",
+      "thanks": "Thank you. We can’t wait to see you.",
+      "endpoint": ""
+    },
+    "contacts": {
+      "title": "For any help, call",
+      "people": [
+        {
+          "name": "The groom’s family",
+          "phone": "+91 90000 00001"
+        },
+        {
+          "name": "The bride’s family",
+          "phone": "+91 90000 00002"
+        }
+      ]
+    },
+    "closing": "With love and prayers,"
+  }
+}

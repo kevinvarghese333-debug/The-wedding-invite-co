@@ -39,6 +39,9 @@ export default async function DashLayout({ children }: { children: React.ReactNo
             <Button variant="ghost" size="sm" asChild>
               <Link href="/admin/scorecard">Scorecard</Link>
             </Button>
+            <Button variant="ghost" size="sm" asChild>
+              <Link href="/admin/work">Our work</Link>
+            </Button>
             <Button variant="ghost" size="sm" asChild className="max-sm:hidden">
               <Link href="/admin/music">Music</Link>
             </Button>

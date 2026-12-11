@@ -1,0 +1,137 @@
+{
+  "var": "INVITE",
+  "file": "js/config.js",
+  "config": {
+    "weddingStart": "2027-04-17T11:00:00+05:30",
+    "kicker": "Together with their families",
+    "invite": "invite you to celebrate their marriage",
+    "placeLine": "Thodupuzha",
+    "note": "",
+    "signoff": "With love,",
+    "music": "/builder/music/first-light.mp3",
+    "timezone": "Asia/Kolkata",
+    "couple": {
+      "one": {
+        "first": "Alwin",
+        "last": "George"
+      },
+      "two": {
+        "first": "Merin",
+        "last": "Jacob"
+      },
+      "joiner": "&"
+    },
+    "verse": {
+      "line": "Two are better than one",
+      "ref": "Ecclesiastes 4:9"
+    },
+    "blessings": {
+      "label": "By the grace of God",
+      "names": [
+        "Mrs. Rosamma & Mr. V. M. George"
+      ]
+    },
+    "families": {
+      "one": {
+        "label": "Son of",
+        "names": "Mr. George Varkey & Mrs. Sheela George",
+        "house": "Vadakkel House",
+        "siblings": "Brothers: Albin & Aldrin"
+      },
+      "two": {
+        "label": "Daughter of",
+        "names": "Mr. Jacob Mathew & Mrs. Reena Jacob",
+        "house": "Thekkekara House",
+        "siblings": ""
+      }
+    },
+    "events": [
+      {
+        "title": "The Wedding",
+        "start": "2027-04-17T11:00:00+05:30",
+        "hours": 5,
+        "blurb": "Our Holy Matrimony, before God and all of you",
+        "look": "morning",
+        "parts": [
+          {
+            "what": "Holy Matrimony",
+            "venue": "St. Thomas Church",
+            "place": "Thodupuzha",
+            "time": "2027-04-17T11:00:00+05:30",
+            "follow": false,
+            "map": "https://www.google.com/maps/search/?api=1&query=St+Thomas+Church+Thodupuzha"
+          },
+          {
+            "what": "Reception",
+            "venue": "Riverside Convention Centre",
+            "place": "Thodupuzha",
+            "time": "",
+            "follow": true,
+            "map": "https://www.google.com/maps/search/?api=1&query=Convention+Centre+Thodupuzha"
+          }
+        ],
+        "dress": {
+          "line": "",
+          "colours": [
+            "#f9d978",
+            "#c1903a"
+          ],
+          "avoid": ""
+        }
+      }
+    ],
+    "dress": {
+      "kicker": "Dress code",
+      "title": "What to wear",
+      "note": "Join us in shades of yellow, white and gold",
+      "colours": [
+        {
+          "name": "Yellow",
+          "colour": "#efb92f"
+        },
+        {
+          "name": "White",
+          "colour": "#fbf5e6"
+        },
+        {
+          "name": "Gold",
+          "colour": "#c1903a"
+        }
+      ],
+      "wear": [
+        {
+          "who": "Gentlemen",
+          "what": "Kurta & Mundu",
+          "note": "Preferred"
+        },
+        {
+          "who": "Ladies",
+          "what": "Traditional Wear",
+          "note": "Any traditional attire would be lovely"
+        }
+      ]
+    },
+    "photos": [
+      "assets/photos/veil.webp",
+      "assets/photos/rock.webp",
+      "assets/photos/walk.webp",
+      "assets/photos/hands.webp",
+      "assets/photos/run.webp",
+      "assets/photos/spin.webp"
+    ],
+    "photoCredit": "",
+    "headings": {
+      "photos": "Moments",
+      "dates": "Save the dates",
+      "venuesSmall": "Find your way",
+      "venues": "The venues"
+    },
+    "rsvp": {
+      "title": "Kindly reply",
+      "note": "Let us know if you can join us on the day.",
+      "button": "Send my reply",
+      "whatsapp": "",
+      "endpoint": ""
+    }
+  }
+}

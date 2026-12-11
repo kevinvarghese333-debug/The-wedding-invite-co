@@ -1,0 +1,178 @@
+{
+  "var": "MANA",
+  "file": "js/config.js",
+  "config": {
+    "bride": "Devika",
+    "groom": "Anand",
+    "timezone": "Asia/Kolkata",
+    "music": "",
+    "gate": {
+      "greeting": "You are invited",
+      "button": "Step inside",
+      "quiet": "or step in quietly"
+    },
+    "wedding": {
+      "title": "The Wedding",
+      "start": "2027-05-09T10:15:00+05:30",
+      "end": "2027-05-09T13:30:00+05:30",
+      "highlight": "Muhurtham at 10:40 am",
+      "arrive": "Please arrive by 9:45 am",
+      "note": "The muhurtham begins promptly. Please plan to arrive early.",
+      "feast": "A traditional sadhya follows the ceremony.",
+      "venue": "Thamara Mana",
+      "place": "Ottapalam",
+      "map": "https://www.google.com/maps/search/?api=1&query=Ottapalam"
+    },
+    "reception": {
+      "title": "The Reception",
+      "intro": "After the sacred vows, join us for an evening of celebration, laughter, and blessings.",
+      "start": "2027-05-09T18:00:00+05:30",
+      "end": "2027-05-09T22:30:00+05:30",
+      "venue": "The River House",
+      "place": "Cheruthuruthy, Thrissur",
+      "map": "https://www.google.com/maps/search/?api=1&query=Cheruthuruthy",
+      "dress": "Dress code: festive Kerala"
+    },
+    "labels": {
+      "welcome": "സ്വാഗതം",
+      "muhurtham": "ശുഭമുഹൂർത്തം"
+    },
+    "courtyard": {
+      "line": "Step into the courtyard.",
+      "lineTwo": "A new life begins here."
+    },
+    "blessing": {
+      "shloka": "",
+      "invocation": "With the blessings of the divine and our elders",
+      "line": "One lamp lights another, and two homes become one.",
+      "families": "The families of Puthenveedu and Thekkedath"
+    },
+    "story": {
+      "kicker": "The story, briefly",
+      "line": "What began under a banyan tree now begins a new life.",
+      "frames": [
+        {
+          "year": "2021",
+          "text": "A wait by the temple pond",
+          "photo": "img/story/first.jpg"
+        },
+        {
+          "year": "Soon after",
+          "text": "A message at midnight",
+          "photo": "img/story/message.jpg"
+        },
+        {
+          "year": "At last",
+          "text": "The joke that stuck",
+          "photo": "img/story/laugh.jpg"
+        },
+        {
+          "year": "One day",
+          "text": "The proposal",
+          "photo": "img/story/proposal.jpg"
+        },
+        {
+          "year": "9 May",
+          "text": "The wedding",
+          "photo": "img/story/wedding.jpg"
+        }
+      ],
+      "closing": "Join us as we take our vows before family, tradition, and the divine."
+    },
+    "families": {
+      "kicker": "The families",
+      "title": "Two families, two homes,",
+      "titleTwo": "one celebration.",
+      "bride": {
+        "label": "The Bride",
+        "name": "Devika Nair",
+        "relation": "Daughter of",
+        "parents": [
+          {
+            "name": "Mrs. Latha Nair",
+            "remembered": false
+          },
+          {
+            "name": "Mr. Suresh Nair",
+            "remembered": false
+          }
+        ],
+        "house": "Puthenveedu",
+        "siblings": "Sister Anjali & her husband Vivek"
+      },
+      "groom": {
+        "label": "The Groom",
+        "name": "Anand Menon",
+        "relation": "Son of",
+        "parents": [
+          {
+            "name": "Mr. Gopal Menon",
+            "remembered": false
+          },
+          {
+            "name": "Mrs. Radha Menon",
+            "remembered": false
+          }
+        ],
+        "house": "Thekkedath",
+        "siblings": "Brother Arjun"
+      },
+      "closing": "With love and blessings, we invite you to share in our joy."
+    },
+    "travel": {
+      "kicker": "Travel & stay",
+      "title": "Finding your way",
+      "sea": "Arabian Sea",
+      "stops": [
+        {
+          "name": "Cochin Airport",
+          "note": ""
+        },
+        {
+          "name": "Thrissur",
+          "note": ""
+        },
+        {
+          "name": "Shoranur",
+          "note": ""
+        },
+        {
+          "name": "Thamara Mana",
+          "note": "The wedding · morning"
+        },
+        {
+          "name": "The River House",
+          "note": "The reception · evening"
+        }
+      ],
+      "byAir": "Cochin International Airport (COK)",
+      "byAirNote": "The nearest airport. Taxis and prepaid cabs wait outside arrivals.",
+      "byTrain": "Shoranur Junction (SRR)",
+      "byTrainNote": "Fifteen minutes from the mana by road.",
+      "between": "The mana and The River House are in different towns. Please allow time to drive between the two.",
+      "route": "https://www.google.com/maps/dir/?api=1&origin=Ottapalam&destination=Cheruthuruthy",
+      "hotels": [
+        {
+          "name": "A riverside resort, Cheruthuruthy",
+          "map": "https://www.google.com/maps/search/?api=1&query=hotels+in+Cheruthuruthy"
+        },
+        {
+          "name": "A hotel in Thrissur town",
+          "map": "https://www.google.com/maps/search/?api=1&query=hotels+in+Thrissur"
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Arjun",
+          "phone": "+91 90000 00001"
+        }
+      ]
+    },
+    "rsvp": {
+      "kicker": "RSVP & blessings",
+      "title": "We would be honoured to have you with us.",
+      "thanks": "We can’t wait to welcome you into the courtyard.",
+      "endpoint": ""
+    }
+  }
+}

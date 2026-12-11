@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Wedding Invite Co.</title>
+<meta name="theme-color" content="#2B1610">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%232B1610%22/%3E%3Cpath d=%22M16 5c-3 4-4 7-4 9a4 4 0 0 0 8 0c0-2-1-5-4-9z%22 fill=%22%23f6c453%22/%3E%3Cpath d=%22M6 19h20c-1 5-5 8-10 8s-9-3-10-8z%22 fill=%22%23C9962E%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&text=0123456789&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Noto+Serif+Malayalam:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/gate.webp">
+<link rel="preload" as="image" href="img/courtyard.webp">
+<link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body class="locked">
+
+<!-- 0 · The gate -->
+<div id="gate" aria-label="Invitation cover">
+  <div class="g-stage" id="gStage">
+    <img class="g-paint" src="img/gate.webp" alt="" width="864" height="1536">
+    <div class="g-door" id="gDoor">
+      <div class="g-leaf lf-l"><img src="img/door-l.webp" alt=""></div>
+      <div class="g-leaf lf-r"><img src="img/door-r.webp" alt=""></div>
+    </div>
+    <i class="g-glow" style="--x:25.7%;--y:55.7%"></i><i class="g-glow" style="--x:30.3%;--y:55.7%;--d:.7s"></i>
+    <i class="g-glow" style="--x:69.2%;--y:55.7%;--d:.3s"></i><i class="g-glow" style="--x:73.8%;--y:55.7%;--d:1s"></i>
+  </div>
+  <div class="g-wash"></div>
+  <div class="g-text">
+    <p class="g-dear" id="gDear" data-t="gate.greeting"></p>
+    <h1 class="g-names"><span class="nm" data-split>__WIC_ONE__</span><em>&amp;</em><span class="nm" data-split>__WIC_TWO__</span></h1>
+    <p class="g-when"><b data-t="@longDay"></b><br><span data-t="@venueLine"></span></p>
+  </div>
+  <div class="g-act">
+    <button class="g-btn" id="gOpen"><i class="diya"></i><span data-t="gate.button"></span></button>
+    <button class="g-quiet" id="gQuiet" data-t="gate.quiet"></button>
+  </div>
+  <div class="g-petals" id="gPetals" aria-hidden="true"></div>
+</div>
+
+<main>
+
+<!-- 1 · The courtyard -->
+<section id="courtyard" class="pin-wrap" style="--len:280svh" aria-label="Welcome">
+  <div class="pin">
+    <div class="cy-art"><div class="cy-stage" id="cyImg">
+      <img src="img/courtyard.webp" alt="The open courtyard of a Kerala mana">
+      <img class="cy-shaft" id="cyShaft" src="img/shaft.webp" alt="" aria-hidden="true">
+    </div></div>
+    <canvas class="cy-rain" id="cyRain" aria-hidden="true"></canvas>
+    <div class="cy-scrim"></div>
+    <div class="cy-text">
+      <p class="ml-line r" data-at="0" data-ml="welcome"></p>
+      <p class="cy-line r" data-at="0" data-t="courtyard.line" data-split></p>
+      <h2 class="cy-names r" data-at=".14"><span data-split>__WIC_ONE__</span> <em>&amp;</em> <span data-split>__WIC_TWO__</span></h2>
+      <p class="cy-date r" data-at=".28"><b data-t="@dd"></b><i></i><span data-t="@month"></span><i></i><b data-t="@year"></b></p>
+      <p class="cy-line r" data-at=".44" data-t="courtyard.lineTwo" data-split></p>
+    </div>
+    <p class="cy-hint" id="cyHint">Scroll gently</p>
+  </div>
+</section>
+
+<!-- 2 · The blessing -->
+<section id="blessing" class="pin-wrap" style="--len:300svh" aria-label="The blessing">
+  <div class="pin">
+    <i class="bl-dark" id="blDark"></i>
+    <i class="bl-disc" id="blDisc"></i>
+    <i class="bl-shadow" id="blShadow"></i>
+    <i class="bl-warm" id="blWarm"></i>
+    <div class="bl-lamp" id="blLamp">
+      <img src="img/lamp.webp" alt="A brass nilavilakku" width="514" height="1466">
+      <i class="fl" style="--x:50.2%;--y:25.6%;width:11.5%"></i>
+      <i class="fl" style="--x:23%;--y:22.7%"></i>
+      <i class="fl" style="--x:77%;--y:22.7%"></i>
+      <i class="fl" style="--x:1.9%;--y:25.2%"></i>
+      <i class="fl" style="--x:97.9%;--y:25.2%"></i>
+    </div>
+    <div class="bl-text">
+      <p class="bl-shloka r" id="blShloka" data-at=".5" hidden></p>
+      <p class="bl-inv r" id="blInv" data-at=".56"></p>
+      <h2 class="bl-names r" data-at=".64"><span data-split>__WIC_ONE__</span> <em>&amp;</em> <span data-split>__WIC_TWO__</span></h2>
+      <p class="bl-faith r" id="blFaith" data-at=".76"></p>
+      <p class="bl-fams r" data-at=".86" data-t="blessing.families"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · The muhurtham -->
+<section id="muhurtham" aria-label="The wedding">
+  <svg class="kasavu-frame" id="mhFrame" preserveAspectRatio="none" aria-hidden="true"><rect class="k1"/><rect class="k2"/></svg>
+  <div class="mh-sun" id="mhSun"></div>
+  <img class="mh-mandap" id="mhMandap" src="img/mandapam.webp" alt="" aria-hidden="true" decoding="async" width="1100" height="811">
+  <div class="mh-in">
+    <p class="ml-line" data-ml="muhurtham"></p>
+    <p class="kick r" data-t="wedding.title"></p>
+    <p class="mh-day r" data-t="@day"></p>
+    <p class="mh-big r"><span id="mhDD" data-t="@dd"></span></p>
+    <p class="mh-month r" data-t="@monthYear"></p>
+    <i class="rule r"></i>
+    <p class="mh-time r" id="mhTime"></p>
+    <p class="mh-hl r" id="mhHl" hidden></p>
+    <p class="mh-venue r" id="mhVenue"></p>
+    <p class="mh-arrive r" id="mhArrive"></p>
+    <p class="mh-note r" id="mhNote"></p>
+    <p class="mh-sadhya r" id="mhSadhya" hidden></p>
+    <div class="acts r">
+      <a class="btn gold" id="mhMap" target="_blank" rel="noopener">Get directions</a>
+      <button class="btn line" data-cal="wedding">Add to calendar</button>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · The story -->
+<section id="story" class="pin-wrap" aria-label="Our story">
+  <div class="pin">
+    <div class="st-head">
+      <p class="kick r" data-at="0" data-t="story.kicker"></p>
+      <p class="st-copy r" data-at=".03" data-t="story.line"></p>
+    </div>
+    <div class="st-track" id="stTrack">
+      <div class="st-garland" id="stGarland" aria-hidden="true"></div>
+      <div class="st-frames" id="stFrames"></div>
+    </div>
+    <p class="st-foot r" data-at=".6" data-t="story.closing"></p>
+  </div>
+</section>
+
+<!-- 5 · The reception -->
+<section id="reception" class="pin-wrap" style="--len:260svh" aria-label="The reception">
+  <div class="pin">
+    <div class="rc-art" id="rcArt">
+      <img src="img/verandah.webp" alt="A lantern-lit verandah set for the evening" id="rcImg">
+      <i class="rc-night" id="rcNight"></i>
+      <i class="rc-fade" id="rcFade"></i>
+      <i class="lan" style="--x:31.5%;--y:8.6%;--s:150px"></i>
+      <i class="lan" style="--x:53.8%;--y:17.9%;--s:120px"></i>
+      <i class="lan" style="--x:66.2%;--y:28.4%;--s:80px"></i>
+      <i class="lan" style="--x:72.8%;--y:32.9%;--s:60px"></i>
+      <i class="lan" style="--x:76.2%;--y:35.2%;--s:48px"></i>
+    </div>
+    <div class="rc-card r" data-at=".24">
+      <p class="kick r" data-at=".3" data-t="reception.title"></p>
+      <p class="rc-lead r" data-at=".36" data-t="reception.intro"></p>
+      <p class="rc-when r" data-at=".46"><b data-t="@recDay"></b><span id="rcTime"></span></p>
+      <p class="rc-venue r" data-at=".52" id="rcVenue"></p>
+      <p class="rc-dress r" data-at=".56" id="rcDress" hidden></p>
+      <div class="acts r" data-at=".6">
+        <a class="btn gold" id="rcMap" target="_blank" rel="noopener">Get directions</a>
+        <button class="btn line light" data-cal="reception">Add to calendar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · The families -->
+<section id="families" aria-label="The families">
+  <div class="fm-cols" aria-hidden="true"><div class="fm-stick">
+    <img class="fm-pillar fp-l" src="img/pillar.webp" alt="">
+    <img class="fm-pillar fp-r" src="img/pillar.webp" alt="">
+  </div></div>
+  <div class="fm-in">
+    <p class="kick r" data-t="families.kicker"></p>
+    <h2 class="fm-h r"><span data-t="families.title"></span><br><em data-t="families.titleTwo"></em></h2>
+    <div class="fm-wings" id="fmWings">
+      <svg class="fm-thread" id="fmThread" aria-hidden="true"><path class="a"/><path class="b"/></svg>
+      <div class="fm-side" id="fmBride"></div>
+      <div class="fm-mid" id="fmMid"><div class="fm-lamp">
+        <img src="img/lamp.webp" alt="" width="514" height="1466">
+        <i class="fl" style="--x:50.2%;--y:25.6%;width:11.5%"></i><i class="fl" style="--x:23%;--y:22.7%"></i><i class="fl" style="--x:77%;--y:22.7%"></i><i class="fl" style="--x:1.9%;--y:25.2%"></i><i class="fl" style="--x:97.9%;--y:25.2%"></i>
+      </div></div>
+      <div class="fm-side" id="fmGroom"></div>
+    </div>
+    <p class="fm-foot r" data-t="families.closing"></p>
+  </div>
+</section>
+
+<!-- 7 · Travel and stay -->
+<section id="travel" aria-label="Travel and stay">
+  <div class="tv-in">
+    <p class="kick r" data-t="travel.kicker"></p>
+    <h2 class="sec-h r" data-t="travel.title"></h2>
+    <div class="tv-map r" id="tvMap" aria-label="The journey from the airport to both venues, not to scale">
+      <div class="tv-paint"><img src="img/map.webp" alt="" decoding="async" width="720" height="1040" id="tvPaint"></div>
+      <svg viewBox="0 0 360 520" id="tvSvg">
+        <text class="sea-t" x="26" y="300" transform="rotate(-90 26 300)">__WIC{travel.sea}__</text>
+        <path class="route-bg" d="M262 470C250 410 300 380 285 330S240 260 250 210 300 140 250 110 150 140 120 180"/>
+        <path class="route" id="tvRoute" d="M262 470C250 410 300 380 285 330S240 260 250 210 300 140 250 110 150 140 120 180"/>
+      </svg>
+      <div class="pin-pt left" style="--x:72.8%;--y:90.4%" data-at=".02" data-stop="0"><i class="ic plane"></i><b></b><small></small></div>
+      <div class="pin-pt" style="--x:79.2%;--y:63.5%" data-at=".32" data-stop="1"><i class="ic rail"></i><b></b><small></small></div>
+      <div class="pin-pt" style="--x:69.4%;--y:40.4%" data-at=".55" data-stop="2"><i class="ic rail"></i><b></b><small></small></div>
+      <div class="pin-pt big above" style="--x:69.4%;--y:21.2%" data-at=".78" data-stop="3"><i class="ic mana"></i><b></b><small></small></div>
+      <div class="pin-pt big below" style="--x:33.3%;--y:34.6%" data-at=".98" data-stop="4"><i class="ic lamp"></i><b></b><small></small></div>
+      <p class="tv-scale">Not to scale</p>
+    </div>
+    <div class="tv-cards" id="tvCards"></div>
+  </div>
+</section>
+
+<!-- 8 · RSVP and blessings -->
+<section id="rsvp" aria-label="RSVP and blessings">
+  <div class="rs-in">
+    <div class="lotus" id="lotus" aria-hidden="true"><i class="lo-glow"></i><img class="lo-a" src="img/lotus.webp" alt="" decoding="async"><img class="lo-b" src="img/lotus.webp" alt="" decoding="async"><img class="lo-c" src="img/lotus.webp" alt="" decoding="async"></div>
+    <p class="kick r" data-t="rsvp.kicker"></p>
+    <h2 class="sec-h r" data-t="rsvp.title"></h2>
+    <div class="count r" id="count" aria-label="Countdown to the wedding">
+      <div><b id="cD">--</b><span>days</span></div><div><b id="cH">--</b><span>hours</span></div>
+      <div><b id="cM">--</b><span>minutes</span></div><div><b id="cS">--</b><span>seconds</span></div>
+    </div>
+
+    <form class="form r" id="rsvpForm" novalidate>
+      <h3>RSVP</h3>
+      <label class="f"><span>Your name</span><input name="name" autocomplete="name" required></label>
+      <div class="f seg" role="radiogroup" aria-label="Will you attend?">
+        <label><input type="radio" name="attending" value="Yes" checked><span>Joyfully attending</span></label>
+        <label><input type="radio" name="attending" value="No"><span>Regretfully absent</span></label>
+      </div>
+      <div class="f checks" id="evChecks">
+        <span>Which celebration</span>
+        <label><input type="checkbox" name="ev" value="__WIC{wedding.title}__" checked><i><b>__WIC{wedding.title}__</b><small>__WIC{wedding.venue}__</small></i></label>
+        <label><input type="checkbox" name="ev" value="__WIC{reception.title}__" checked><i><b>__WIC{reception.title}__</b><small>__WIC{reception.venue}__</small></i></label>
+      </div>
+      <div class="f step" id="guestsField"><span>Number of guests, including you</span>
+        <div><button type="button" data-step="-1" aria-label="One fewer">−</button><output id="guests">1</output><button type="button" data-step="1" aria-label="One more">+</button></div>
+      </div>
+      <label class="f"><span>Phone or WhatsApp</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+      <label class="f"><span>A note for us <small>(optional)</small></span><textarea name="message" rows="2"></textarea></label>
+      <p class="err" id="rsvpErr" role="alert"></p>
+      <button class="btn gold wide" type="submit">Send RSVP</button>
+      <div class="thanks" id="rsvpThanks" hidden><i class="diya big"></i><h4 id="rsvpThanksH"></h4><p id="rsvpThanksB"></p></div>
+    </form>
+
+    <form class="form r" id="wishForm" novalidate>
+      <h3>Leave your blessings</h3>
+      <label class="f"><span>Your name</span><input name="name" autocomplete="name" required></label>
+      <label class="f"><span>Your blessing</span><textarea name="message" rows="3" required></textarea></label>
+      <p class="err" id="wishErr" role="alert"></p>
+      <button class="btn line wide" type="submit">Send blessing</button>
+    </form>
+    <div class="wall" id="wall"></div>
+    <p class="wall-note" id="wallNote">Be the first to leave a blessing.</p>
+    <p class="contact r" id="contactLine" hidden></p>
+  </div>
+</section>
+
+<footer class="foot">
+  <i class="kasavu-strip"></i>
+  <p class="foot-names">__WIC_ONE__ <em>&amp;</em> __WIC_TWO__</p>
+  <p data-t="@footLine"></p>
+  <p class="maker">Made with love by The Wedding Invite Co.</p>
+</footer>
+</main>
+
+<button class="music" id="music" hidden aria-label="Play music" aria-pressed="false"><i></i><i></i><i></i><i></i></button>
+
+<div class="cal-menu" id="calMenu" hidden role="dialog" aria-label="Add to calendar">
+  <p id="calTitle"></p>
+  <a id="calG" target="_blank" rel="noopener">Google Calendar</a>
+  <a id="calI">Apple / Outlook (.ics)</a>
+  <button id="calX">Close</button>
+</div>
+
+<script src="js/config.js?v=5"></script>
+<script src="js/main.js?v=4"></script>
+</body>
+</html>

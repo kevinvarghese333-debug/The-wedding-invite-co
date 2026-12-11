@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Wedding Invite Co.</title>
+<meta name="theme-color" content="#2A1440">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- Cover: tap the seal to open (and start the song). js/main.js removes it once opened. -->
+<div class="cover" id="cover" role="dialog" aria-modal="true" aria-labelledby="coverNames">
+  <div class="cv-inner">
+    <p class="cv-kicker" id="coverKicker" data-t="cover.kicker"></p>
+    <h2 class="cv-names" id="coverNames" aria-label="__WIC_ONE__ and __WIC_TWO__"><span id="cvA">__WIC_ONE__</span><i>&amp;</i><span id="cvB">__WIC_TWO__</span></h2>
+    <p class="cv-date" data-t="@days"></p>
+    <button class="seal" id="coverOpen" aria-label="Open the invitation"><i class="sh sh-l"><b>__WIC_I1__<i>&amp;</i>__WIC_I2__</b></i><i class="sh sh-r"><b>__WIC_I1__<i>&amp;</i>__WIC_I2__</b></i></button>
+    <p class="cv-tap" data-t="cover.button"></p>
+    <button class="cv-quiet" id="coverQuiet" data-t="cover.quiet"></button>
+  </div>
+</div>
+<noscript><style>.cover { display: none; }</style></noscript>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Top bar -->
+<header class="bar" id="bar">
+  <button class="mono" data-go="top" aria-label="Back to top"><span>__WIC_I1__</span><i>&amp;</i><span>__WIC_I2__</span></button>
+  <nav class="bar-links" aria-label="Sections">
+    <button data-go="story">Our Story</button>
+    <button data-go="events">Events</button>
+    <button data-go="gallery">Gallery</button>
+    <button data-go="rsvp">RSVP</button>
+    <button data-go="wishes">Wishes</button>
+  </nav>
+  <button class="sound" id="sound" hidden aria-pressed="false" aria-label="Play our song">
+    <span></span><span></span><span></span><span></span>
+  </button>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu">
+    <button data-go="story"><em>I</em>Our Story</button>
+    <button data-go="vision"><em>II</em>The Vision</button>
+    <button data-go="events"><em>III</em>Celebrations</button>
+    <button data-go="families"><em>IV</em>Families</button>
+    <button data-go="gallery"><em>V</em>Gallery</button>
+    <button data-go="rsvp"><em>VI</em>RSVP</button>
+    <button data-go="wishes"><em>VII</em>Wishes</button>
+  </nav>
+  <p class="menu-foot" data-t="@days"></p>
+</div>
+
+<button class="float-rsvp" id="floatRsvp" data-go="rsvp">RSVP</button>
+
+<main>
+
+<!-- 1 · Opening: the names, then Bangalore after dark (pinned, scroll-driven) -->
+<section class="hero" id="top">
+  <div class="hero-pin" id="heroPin">
+    <picture class="sky-plate" id="skyPlate" aria-hidden="true">
+      <source media="(min-aspect-ratio: 1/1)" srcset="img/blr/sky-wide.webp">
+      <img src="img/blr/sky-tall.webp" alt="" fetchpriority="high">
+    </picture>
+    <div class="dusk-sky" id="duskSky" aria-hidden="true"></div>
+    <div class="city-glow" aria-hidden="true"></div>
+    <div class="sky-grp" id="skyGrp">
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <p class="greet" id="greet" hidden></p>
+        <h1 class="names" aria-label="__WIC_ONE__ and __WIC_TWO__">
+          <span class="nm" data-letters id="nameA">__WIC_ONE__</span>
+          <span class="amp">&amp;</span>
+          <span class="nm" data-letters id="nameB">__WIC_TWO__</span>
+        </h1>
+        <p class="hero-date" data-h="days"></p>
+        <div class="hero-meta">
+          <p class="hero-lines" id="heroLines">
+            <span data-t="opening.line1"></span>
+            <span data-t="opening.line2"></span>
+            <span data-t="opening.line3"></span>
+          </p>
+          <p class="city-tag" id="cityTag"><span data-t="opening.city"></span> <i></i> <span data-t="opening.underCity"></span></p>
+        </div>
+      </div>
+    </div>
+    <div class="city" id="city" aria-hidden="true"></div>
+    <canvas id="threadCanvas" aria-hidden="true"></canvas>
+    <div class="cue-wrap" id="cueWrap"><button class="cue" data-go="story"><span data-t="opening.scroll"></span><i></i></button></div>
+  </div>
+</section>
+
+<!-- 2 · The First Note -->
+<section class="chapter note" id="story">
+  <div class="wrap split">
+    <div class="sleeve-wrap" data-reveal>
+      <div class="vinyl" id="vinyl" aria-hidden="true"><div class="vinyl-label"><b>__WIC_I1__&nbsp;·&nbsp;__WIC_I2__</b><span>Side A · <em data-t="firstNote.year" style="font-style:normal"></em></span></div></div>
+      <figure class="sleeve art"><img data-src="firstNote.picture" alt="__WIC_ONE__ and __WIC_TWO__" loading="lazy">
+        <figcaption class="sl-title"><b>__WIC_ONE__ <i>&amp;</i> __WIC_TWO__</b><span data-t="firstNote.recordTitle"></span></figcaption>
+        <i class="sl-note n1">&#9834;</i><i class="sl-note n2">&#9835;</i><i class="sl-note n3">&#9834;</i>
+      </figure>
+    </div>
+    <div class="copy">
+      <p class="label" data-reveal data-t="firstNote.label"></p>
+      <p class="year" data-reveal data-t="firstNote.year"></p>
+      <h2 class="h" data-reveal data-t="firstNote.title"></h2>
+      <p class="lyric" data-reveal data-t="firstNote.line1"></p>
+      <p class="lyric" data-reveal data-t="firstNote.line2"></p>
+      <p class="body" data-reveal data-t="firstNote.text"></p>
+    </div>
+  </div>
+  <div class="wave" aria-hidden="true" data-reveal><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</section>
+
+<!-- 3 · The Message -->
+<section class="chapter message" id="message">
+  <div class="dawn" id="dawn" aria-hidden="true"></div>
+  <div class="wrap center">
+    <p class="label" data-reveal data-t="message.label"></p>
+    <div class="phone" id="phone" data-reveal>
+      <div class="phone-top"><span class="ava" id="ava"></span><div><b data-t="message.from"></b><small>Active now</small></div></div>
+      <div class="phone-body">
+        <p class="stamp" data-t="message.when"></p>
+        <div class="typing her" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="bubble her" id="firstMsg"></p>
+        <p class="seen">Seen</p>
+        <div class="typing his" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+      <div class="phone-input"><span>Message…</span></div>
+    </div>
+    <p class="say" data-reveal><span data-t="message.after1"></span> <em data-t="message.after2"></em></p>
+  </div>
+</section>
+
+<!-- 4 · Closer -->
+<section class="chapter closer" id="closer">
+  <div class="wrap center">
+    <p class="label" data-reveal data-t="closer.label"></p>
+    <svg class="meet" id="meet" viewBox="0 0 320 70" aria-hidden="true">
+      <path class="meet-path" d="M20 50 Q160 -10 300 50" />
+      <circle class="star-a" r="3.2" cx="20" cy="50"/><circle class="star-b" r="3.2" cx="300" cy="50"/>
+      <circle class="meet-glow" r="14" cx="160" cy="20"/>
+    </svg>
+    <h2 class="h" data-reveal data-t="closer.title"></h2>
+    <p class="body" data-reveal data-t="closer.text"></p>
+    <div class="polas" id="polas"></div>
+  </div>
+</section>
+
+<!-- 4b · Then, one city (pinned, moves sideways) -->
+<section class="onecity" id="onecity">
+  <div class="oc-pin">
+    <div class="oc-head">
+      <p class="label" data-reveal data-t="oneCity.label"></p>
+      <h2 class="h" data-reveal><span data-t="oneCity.title1"></span> <em data-t="oneCity.title2"></em></h2>
+      <p class="body" data-reveal data-t="oneCity.line"></p>
+    </div>
+    <div class="oc-stage">
+      <div class="oc-track" id="ocTrack">
+        <div class="oc-line" aria-hidden="true"></div>
+        <figure class="oc-spot oc-home" id="ocHome">
+          <svg viewBox="0 0 420 340" aria-hidden="true">
+            <g class="bp-grid"></g>
+            <g class="bp-lines">
+              <path pathLength="1" d="M20 300 H400"/>
+              <path pathLength="1" d="M80 300 V170 H340 V300"/>
+              <path pathLength="1" d="M62 182 L210 70 L358 182"/>
+              <path pathLength="1" d="M282 118 V78 H312 V140"/>
+              <path pathLength="1" d="M186 300 V222 H234 V300"/>
+              <path pathLength="1" d="M226 262 h0.1"/>
+              <path pathLength="1" d="M106 200 H160 V246 H106 Z M133 200 V246 M106 223 H160"/>
+              <path pathLength="1" d="M260 200 H314 V246 H260 Z M287 200 V246 M260 223 H314"/>
+              <path pathLength="1" d="M190 118 a20 20 0 1 0 40 0 a20 20 0 1 0 -40 0 M210 98 V138 M190 118 H230"/>
+              <path pathLength="1" class="bp-dim" d="M80 322 H340 M80 314 V330 M340 314 V330"/>
+              <path pathLength="1" class="bp-dim" d="M378 300 V70 M370 300 H386 M370 70 H386"/>
+            </g>
+            <g class="bp-glow">
+              <rect x="108" y="202" width="50" height="42"/><rect x="262" y="202" width="50" height="42"/>
+              <rect x="188" y="224" width="44" height="76"/><circle cx="210" cy="118" r="18"/>
+            </g>
+          </svg>
+          <figcaption data-t="oneCity.home"></figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="oc-end" id="ocEnd"><span data-t="oneCity.end1"></span> <em data-t="oneCity.end2"></em></p>
+  </div>
+</section>
+
+<!-- 5 · The Vision -->
+<section class="vision" id="vision">
+  <div class="torn top" aria-hidden="true"></div>
+  <div class="wrap center">
+    <p class="label ink" data-reveal data-t="pinboard.label"></p>
+    <h2 class="h ink foil" data-reveal data-t="pinboard.title"></h2>
+    <p class="body ink" data-reveal data-t="pinboard.text"></p>
+
+    <div class="board-stage" id="boardStage" data-reveal>
+      <div class="board" id="board">
+        <img class="board-img" src="img/board.jpg" alt="" width="1200" height="974" loading="lazy">
+        <span class="pin" aria-hidden="true"></span>
+        <button class="flip" id="flip" aria-label="Turn the clipping over to see what came true">
+          <span class="face front"><img data-src="pinboard.clipping" alt="The clipping on the board"></span>
+          <span class="face back"><img data-src="pinboard.cameTrue" alt="__WIC_ONE__ and __WIC_TWO__, years later"></span>
+        </button>
+      </div>
+      <p class="hint" id="flipHint">Tap the clipping</p>
+    </div>
+
+    <p class="reveal-line ink" id="visionLine"><span data-t="pinboard.after1"></span> <em data-t="pinboard.after2"></em></p>
+    <div class="manifest" id="manifest" role="img" aria-label="__WIC{pinboard.word}__">
+      <i class="mf-glow" aria-hidden="true"></i>
+      <svg class="script" id="manifested" viewBox="0 0 560 170" aria-hidden="true">
+        <defs>
+          <linearGradient id="mfInk" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="560" y2="0" spreadMethod="reflect">
+            <stop offset="0" stop-color="#B8306A"/><stop offset=".4" stop-color="#D6457A"/><stop offset=".5" stop-color="#FFB547"/><stop offset=".6" stop-color="#E0603F"/><stop offset="1" stop-color="#B8306A"/>
+            <animateTransform attributeName="gradientTransform" type="translate" from="-560 0" to="560 0" dur="7s" repeatCount="indefinite"/>
+          </linearGradient>
+        </defs>
+        <text x="280" y="112" text-anchor="middle" id="mfWord">__WIC{pinboard.word}__</text>
+        <path class="mf-swash" pathLength="1" d="M128 146c64-15 160-22 238-13 38 4 64 9 86 1"/>
+      </svg>
+      <i class="mf-spark" style="--x:6%;--y:30%;--s:18px;--d:0.0s"></i><i class="mf-spark" style="--x:16%;--y:78%;--s:11px;--d:0.9s"></i><i class="mf-spark" style="--x:30%;--y:8%;--s:13px;--d:1.7s"></i><i class="mf-spark" style="--x:52%;--y:2%;--s:10px;--d:0.4s"></i><i class="mf-spark" style="--x:71%;--y:12%;--s:16px;--d:1.2s"></i><i class="mf-spark" style="--x:88%;--y:34%;--s:12px;--d:2.0s"></i><i class="mf-spark" style="--x:94%;--y:70%;--s:17px;--d:0.7s"></i><i class="mf-spark" style="--x:64%;--y:88%;--s:10px;--d:1.5s"></i>
+    </div>
+
+    <figure class="postcard" id="postcard">
+      <div class="pc-photo"><img data-src="postcard.picture" alt="" loading="lazy"></div>
+      <figcaption data-t="postcard.caption"></figcaption>
+      <svg class="postmark" viewBox="0 0 100 100" aria-hidden="true">
+        <defs><path id="pmRing" d="M50 50 m-34 0 a34 34 0 1 1 68 0 a34 34 0 1 1 -68 0"/></defs>
+        <circle cx="50" cy="50" r="45"/><circle cx="50" cy="50" r="25"/>
+        <text class="pm-ring"><textPath href="#pmRing" startOffset="0" id="pmText"></textPath></text>
+        <path class="pm-heart" d="M50 60 C38 51 40 41 46 41 C48.5 41 50 43 50 45 C50 43 51.5 41 54 41 C60 41 62 51 50 60 Z"/>
+      </svg>
+      <span class="pm-waves" aria-hidden="true"></span>
+    </figure>
+  </div>
+  <div class="torn bottom" aria-hidden="true"></div>
+</section>
+
+<!-- 6 · The Dates -->
+<section class="chapter dates" id="dates">
+  <div class="wrap center">
+    <p class="label" data-reveal data-t="dates.label"></p>
+    <div class="date-pair" id="datePair">
+      <div class="date-card" data-reveal>
+        <p class="num" data-t="@d1"></p><p class="mon" data-t="@m1"></p>
+        <p class="what" data-t="dates.firstText"></p>
+      </div>
+      <div class="date-line" aria-hidden="true"><i id="dateFill"></i><span class="pulse"></span></div>
+      <div class="date-card" data-reveal>
+        <p class="num" data-t="@d2"></p><p class="mon" data-t="@m2"></p>
+        <p class="what" data-t="dates.secondText"></p>
+      </div>
+    </div>
+    <p class="say" data-reveal><em data-t="dates.line"></em></p>
+    <p class="wed-year" data-reveal data-h="roll"></p>
+  </div>
+</section>
+
+<!-- 7 · Celebrations -->
+<section class="chapter events" id="events">
+  <div class="wrap">
+    <div class="center">
+      <p class="label" data-reveal data-t="celebrations.label"></p>
+      <h2 class="h" data-reveal><span data-t="celebrations.title1"></span> <em data-t="celebrations.title2"></em></h2>
+      <p class="body" data-reveal id="eventsIntro" data-t="celebrations.text"></p>
+    </div>
+    <div class="timeline" id="timeline">
+      <div class="tl-line" aria-hidden="true"><i id="tlFill"></i></div>
+      <div id="eventList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · Families -->
+<section class="chapter families" id="families">
+  <div class="wrap center">
+    <p class="label" data-reveal data-t="families.label"></p>
+    <h2 class="h" data-reveal><span data-t="families.title1"></span> <em data-t="families.title2"></em></h2>
+    <div class="fam-grid" id="famGrid"></div>
+    <p class="body" data-reveal data-t="families.text"></p>
+  </div>
+</section>
+
+<!-- 9 · Gallery -->
+<section class="chapter gallery" id="gallery">
+  <div class="wrap">
+    <div class="center">
+      <p class="label" data-reveal data-t="gallery.label"></p>
+      <h2 class="h" data-reveal data-t="gallery.title"></h2>
+    </div>
+    <div class="masonry" id="masonry"></div>
+  </div>
+</section>
+
+<!-- 10 · Join us: countdown, RSVP, wishes -->
+<section class="chapter join" id="rsvp">
+  <div class="wrap center">
+    <figure class="arch" data-reveal><img data-src="rsvp.photo" alt="__WIC_ONE__ and __WIC_TWO__" loading="lazy"></figure>
+    <p class="label" data-reveal data-t="rsvp.label"></p>
+    <h2 class="h" data-reveal data-t="rsvp.title"></h2>
+
+  </div>
+
+  <!-- the grid: five red lights come on as you scroll, go out, the bottom row turns green and the car launches -->
+  <div class="race" id="race" role="img" aria-label="Five red start lights come on one by one, go out, and a red race car launches off the grid">
+    <div class="race-pin">
+      <div class="track" aria-hidden="true">
+        <i class="kerb l"></i><i class="kerb r"></i>
+        <i class="chequer"></i>
+        <i class="slot"></i>
+        <i class="skid l"></i><i class="skid r"></i>
+        <div class="smoke l"><i style="--a:-1;--dl:0.00s"></i><i style="--a:1;--dl:0.05s"></i><i style="--a:-2;--dl:0.12s"></i><i style="--a:2;--dl:0.16s"></i><i style="--a:0;--dl:0.22s"></i><i style="--a:-3;--dl:0.30s"></i></div>
+        <div class="smoke r"><i style="--a:-1;--dl:0.00s"></i><i style="--a:1;--dl:0.05s"></i><i style="--a:-2;--dl:0.12s"></i><i style="--a:2;--dl:0.16s"></i><i style="--a:0;--dl:0.22s"></i><i style="--a:-3;--dl:0.30s"></i></div>
+      </div>
+      <div class="car" id="raceCar" aria-hidden="true"><i class="trail"></i><img src="img/car.svg" alt="" width="336" height="889" decoding="async"><b class="no nose" data-t="@d0"></b><b class="no" data-t="@d0"></b><i class="rain"></i></div>
+      <div class="gantry" id="gantry" aria-hidden="true">
+        <i class="cable"></i>
+        <div class="g-panel"><b>__WIC_I1__<i>&amp;</i>__WIC_I2__</b><small data-t="@dots"></small></div>
+        <div class="g-pods"><span class="pod"><i class="lamp red"></i><i class="lamp green"></i></span><span class="pod"><i class="lamp red"></i><i class="lamp green"></i></span><span class="pod"><i class="lamp red"></i><i class="lamp green"></i></span><span class="pod"><i class="lamp red"></i><i class="lamp green"></i></span><span class="pod"><i class="lamp red"></i><i class="lamp green"></i></span></div>
+      </div>
+      <p class="lights-out" id="lightsOut"><span data-t="raceStart.line"></span> <em data-t="@short"></em></p>
+    </div>
+  </div>
+
+  <div class="wrap center">
+    <div class="countdown" id="countdown" aria-live="off">
+      <div><b id="cdD">--</b><span>Days</span></div>
+      <div><b id="cdH">--</b><span>Hours</span></div>
+      <div><b id="cdM">--</b><span>Minutes</span></div>
+      <div><b id="cdS">--</b><span>Seconds</span></div>
+    </div>
+    <p class="body" data-reveal data-t="rsvp.text"></p>
+
+    <form class="card form" id="rsvpForm" novalidate data-reveal>
+      <p class="form-title">RSVP</p>
+      <label class="field"><span>Your name</span><input name="name" autocomplete="name" required maxlength="80"></label>
+      <fieldset class="choice" id="attendChoice">
+        <legend>Will you join us?</legend>
+        <label><input type="radio" name="attending" value="Yes" checked><span>Joyfully, yes</span></label>
+        <label><input type="radio" name="attending" value="No"><span>Sadly, no</span></label>
+      </fieldset>
+      <fieldset class="checks" id="eventChecks"><legend>Which celebrations?</legend></fieldset>
+      <div class="field stepper" id="guestsField"><span>Guests, including you</span>
+        <div><button type="button" data-step="-1" aria-label="One fewer">−</button><output name="guests" id="guests">1</output><button type="button" data-step="1" aria-label="One more">+</button></div>
+      </div>
+      <label class="field"><span>Phone <small>(optional)</small></span><input name="phone" type="tel" autocomplete="tel" maxlength="20"></label>
+      <label class="field"><span>A note for us <small>(optional)</small></span><textarea name="message" rows="3" maxlength="500"></textarea></label>
+      <p class="form-err" id="rsvpErr" role="alert"></p>
+      <button class="btn gold" type="submit" data-t="rsvp.button"></button>
+      <div class="thanks" id="rsvpThanks" hidden>
+        <span class="burst" aria-hidden="true"></span>
+        <p class="thanks-h" id="rsvpThanksH">Thank you.</p>
+        <p class="thanks-b" id="rsvpThanksB"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="chapter wishes" id="wishes">
+  <div class="wrap center">
+    <p class="label" data-reveal data-t="wishes.label"></p>
+    <h2 class="h" data-reveal><span data-t="wishes.title1"></span> <em data-t="wishes.title2"></em></h2>
+    <img class="wish-sticker" src="img/wish-1111.webp" alt="11:11, make a wish" width="664" height="319" loading="lazy" data-reveal>
+    <form class="card form" id="wishForm" novalidate data-reveal>
+      <label class="field"><span>Your name</span><input name="name" autocomplete="name" required maxlength="80"></label>
+      <label class="field"><span>Your wish</span><textarea name="message" rows="4" required maxlength="400"></textarea></label>
+      <p class="form-err" id="wishErr" role="alert"></p>
+      <button class="btn gold" type="submit">Send wish</button>
+    </form>
+    <p class="wall-note" id="wallNote"></p>
+    <div class="wall" id="wall"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p class="foot-names">__WIC_ONE__ <i>&amp;</i> __WIC_TWO__</p>
+  <p class="foot-date" data-t="@days"></p>
+  <a class="btn ghost" id="waLink" hidden target="_blank" rel="noopener">Questions? WhatsApp us</a>
+  <p class="twic-credit">Made with love by The Wedding Invite Co.</p>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" aria-label="Close">Close</button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/main.js"></script>
+<script src="js/city.js"></script>
+</body>
+</html>

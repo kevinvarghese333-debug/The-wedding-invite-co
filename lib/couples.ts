@@ -158,15 +158,15 @@ export function photoDir() {
 export const PHOTO_RE = /^[a-f0-9]{24}\.(webp|jpg)$/;
 export const MAX_PHOTO_BYTES = 12 * 1024 * 1024;
 
-/** Saves an uploaded image as a 1200px webp. Returns the file name, or throws a readable error. */
-export async function savePhoto(file: File): Promise<string> {
+/** Saves an uploaded image as a webp, at most `max` pixels on its longest side. Returns the file name, or throws a readable error. */
+export async function savePhoto(file: File, max = 1200): Promise<string> {
   if (!file.type.startsWith("image/")) throw new Error("Please choose a photo (JPG, PNG, WEBP or HEIC).");
   if (file.size > MAX_PHOTO_BYTES) throw new Error("That photo is over 12 MB. Please choose a smaller one.");
   const sharp = (await import("sharp")).default;
   const buf = Buffer.from(await file.arrayBuffer());
   let out: Buffer;
   try {
-    out = await sharp(buf).rotate().resize(1200, 1200, { fit: "inside", withoutEnlargement: true }).webp({ quality: 82 }).toBuffer();
+    out = await sharp(buf).rotate().resize(max, max, { fit: "inside", withoutEnlargement: true }).webp({ quality: 82 }).toBuffer();
   } catch {
     throw new Error("We couldn't read that photo. Please try a JPG or PNG.");
   }

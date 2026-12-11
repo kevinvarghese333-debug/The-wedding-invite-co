@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Wedding Invite Co.</title>
+<meta name="theme-color" content="#E6F2FA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Jost:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/art2/bottle.webp">
+<link rel="preload" as="image" href="assets/img/art2/cork.webp">
+<link rel="preload" as="image" href="assets/img/art2/splash.webp">
+<link rel="stylesheet" href="assets/css/invite.css">
+<script>
+  /* A page that loads already scrolled down breaks the scroll triggers, so always start at the top. */
+  history.scrollRestoration = 'manual';
+  document.documentElement.classList.add('js');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('calm');
+</script>
+</head>
+<body class="locked">
+
+<!-- ============ GATE: a bottle of champagne; tap and it pops ============ -->
+<section id="gate" aria-label="Opening">
+  <div class="gate-sky"></div>
+  <div class="gate-rays" aria-hidden="true"></div>
+  <div class="g-twinkle" aria-hidden="true"></div>
+  <div class="g-pop" aria-hidden="true">
+    <img class="g-splash" src="assets/img/art2/splash.webp" alt="" width="502" height="554">
+    <span class="g-flash"></span>
+    <img class="g-cork" src="assets/img/art2/cork.webp" alt="" width="100" height="146">
+    <img class="g-bottle" src="assets/img/art2/bottle.webp" alt="" width="150" height="336">
+  </div>
+  <button class="gate-cross" id="gateBtn" aria-label="Tap to open the invitation">
+    <span class="halo" aria-hidden="true"></span>
+    <span class="gate-hint"><span class="tap" data-t="opening.hint"></span><span class="sound">best with sound on</span></span>
+  </button>
+  <div class="gate-names" aria-hidden="true">
+    <span class="g-small" data-t="opening.kicker"></span>
+    <span class="g-names names" data-split></span>
+  </div>
+</section>
+
+<div id="shower" aria-hidden="true"></div>
+
+<button id="music" aria-label="Pause music" aria-pressed="true" hidden>
+  <span class="bars"><i></i><i></i><i></i><i></i></span>
+</button>
+<audio id="song" preload="auto" loop></audio>
+<audio id="pop" src="assets/audio/pop.mp3" preload="auto"></audio>
+
+<main id="site">
+
+  <!-- ============ HERO: walking down the aisle ============ -->
+  <section id="hero">
+    <div class="h-sky"></div>
+    <div class="h-sun"></div>
+    <div class="cloud c1"></div><div class="cloud c2"></div>
+    <figure class="h-portrait">
+      <img data-src="hero.picture" alt="__WIC_ONE__ and __WIC_TWO__" width="843" height="1264" fetchpriority="high">
+    </figure>
+    <div class="h-names">
+      <p class="eyebrow" data-t="hero.kicker"></p>
+      <h1 class="names" id="names" aria-label="__WIC_ONE__ and __WIC_TWO__" data-split></h1>
+    </div>
+    <div class="h-foot">
+      <p class="h-date" data-t="@heroDate"></p>
+      <p class="h-place" data-t="hero.place"></p>
+    </div>
+    <button class="scroll-cue" type="button" aria-label="Scroll down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  </section>
+
+  <!-- ============ HOW IT BEGAN (a hint, not the whole story) ============ -->
+  <section id="begin">
+    <div class="b-pin">
+      <div class="b-art" aria-hidden="true">
+        <img class="b-letter" src="assets/img/art2/letter-flowers.webp" alt="" width="641" height="673">
+        <img class="b-hands" src="assets/img/art2/hands.webp" alt="" width="735" height="800">
+      </div>
+      <p class="b-line l1" data-t="story.lines.0"></p>
+      <p class="b-line l2" data-t="story.lines.1"></p>
+      <p class="b-line l3" data-t="story.lines.2"></p>
+      <div class="b-miles">
+        <div class="b-who w-l"><img data-src="couple.bride.photo" alt="" width="360" height="360"><b data-t="bride"></b></div>
+        <div class="b-arc" aria-hidden="true">
+          <svg viewBox="0 0 320 90"><clipPath id="arcClip"><rect class="arc-rv" x="0" y="0" width="0" height="90"/></clipPath><path class="arc" clip-path="url(#arcClip)" d="M24 70C90 6 230 6 296 70"/><circle class="dot-l" cx="24" cy="70" r="4"/><circle class="dot-r" cx="296" cy="70" r="4"/>
+            <g class="plane"><path d="M-9 -1.6 L3 -1.6 L9 -3.2 Q12 -3 11 0 Q12 3 9 3.2 L3 1.6 L-9 1.6 Z M-2 -1.6 L-6 -9 L-3 -9 L4 -1.6 Z M-2 1.6 L-6 9 L-3 9 L4 1.6 Z M-9 -1.4 L-11 -5 L-9 -5 L-6 -1.4 Z M-9 1.4 L-11 5 L-9 5 L-6 1.4 Z"/></g>
+          </svg>
+          <span class="a-l" data-t="story.from"></span><span class="a-r" data-t="story.to"></span>
+        </div>
+        <div class="b-who w-r"><img data-src="couple.groom.photo" alt="" width="360" height="360"><b data-t="groom"></b></div>
+      </div>
+      <p class="b-line l5" data-t="story.miles"></p>
+      <p class="b-line l6 em" data-t="story.end"></p>
+    </div>
+  </section>
+
+  <!-- ============ THE BRIDE & THE GROOM ============ -->
+  <section id="couple">
+    <header class="sec-head">
+      <p class="eyebrow" data-t="couple.kicker"></p>
+      <h2 data-t="couple.title"></h2>
+    </header>
+    <div class="cp-pair">
+      <figure class="cp-one cp-l">
+        <div class="oval"><img class="ph" data-src="couple.bride.photo" alt="__WIC_TWO__" width="620" height="586" loading="lazy"><img class="fr" src="assets/img/art2/frame-floral.webp" alt="" width="595" height="634" loading="lazy"></div>
+        <figcaption><span class="eyebrow">The Bride</span><b class="cp-name" data-t="couple.bride.full"></b><span class="cp-job" data-t="couple.bride.job"></span></figcaption>
+      </figure>
+      <span class="cp-amp" aria-hidden="true">&amp;</span>
+      <figure class="cp-one cp-r">
+        <div class="oval"><img class="ph" data-src="couple.groom.photo" alt="__WIC_ONE__" width="500" height="473" loading="lazy"><img class="fr" src="assets/img/art2/frame-floral.webp" alt="" width="595" height="634" loading="lazy"></div>
+        <figcaption><span class="eyebrow">The Groom</span><b class="cp-name" data-t="couple.groom.full"></b><span class="cp-job" data-t="couple.groom.job"></span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ THEIR VERSE, with the budding staff ============ -->
+  <section id="staff">
+    <div class="st-art">
+      <img data-src="verse.photo" alt="__WIC_ONE__ and __WIC_TWO__ together" width="1100" height="1340" loading="lazy">
+    </div>
+    <div class="st-text">
+      <p class="verse" data-t="verse.text"></p>
+      <p class="eyebrow" data-t="verse.from"></p>
+    </div>
+  </section>
+
+  <!-- ============ THE DOOR swings open into the invitation ============ -->
+  <section id="door">
+    <div class="d-pin">
+      <div class="d-scene">
+        <div class="d-light"></div>
+        <img class="d-leaf d-l" src="assets/img/art2/door2-left.webp" alt="" width="160" height="640">
+        <img class="d-leaf d-r" src="assets/img/art2/door2-right.webp" alt="" width="158" height="639">
+        <img class="d-frame" src="assets/img/art2/door2-frame.webp" alt="A carved wooden double door under a stone arch covered in pink roses" width="645" height="911">
+      </div>
+      <button class="d-hint d-open" type="button"><span>Tap to open</span></button>
+      <div class="d-wash"></div>
+    </div>
+  </section>
+
+  <!-- ============ INVITATION ============ -->
+  <section id="invitation">
+    <div class="inv-wrap">
+      <img class="bow" src="assets/img/art2/bow.webp" alt="" width="684" height="688">
+      <div class="card">
+        <p class="lead" data-t="invitation.lead"></p>
+        <p class="name" data-t="groom"></p>
+        <p class="full" data-t="couple.groom.full"></p>
+        <p class="parents"><em data-t="invitation.groomLine"></em> <span data-t="invitation.groomParents"></span></p>
+        <p class="home" data-t="invitation.groomHome"></p>
+        <p class="with" data-t="invitation.with"></p>
+        <p class="name" data-t="bride"></p>
+        <p class="full" data-t="couple.bride.full"></p>
+        <p class="parents"><em data-t="invitation.brideLine"></em> <span data-t="invitation.brideParents"></span></p>
+        <p class="home" data-t="invitation.brideHome"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHEN & WHERE: full page with their church and a map QR ============ -->
+  <section id="where">
+    <div class="w-church"><img data-src="church.picture" alt="A painting of the church" width="1188" height="1600" loading="lazy"></div>
+    <div class="w-card">
+      <p class="eyebrow" data-t="church.title"></p>
+      <p class="w-date"><span data-t="@weekday"></span><br><b data-t="@dateLong"></b></p>
+      <p class="w-time" data-t="@time"></p>
+      <p class="w-church-name" data-t="church.name"></p>
+      <p class="w-place" data-t="church.place"></p>
+      <a class="btn" id="mapBtn" target="_blank" rel="noopener" hidden>Open in Maps</a>
+    </div>
+  </section>
+
+  <!-- ============ EVENTS ============ -->
+  <section id="events">
+    <header class="sec-head">
+      <p class="eyebrow" data-t="headings.eventsKicker"></p>
+      <h2 data-t="headings.events"></h2>
+    </header>
+    <div class="ev-list" id="evList"></div>
+  </section>
+
+  <!-- ============ COUNTDOWN, with a note ============ -->
+  <section id="countdown">
+    <div class="cd-wrap">
+      <div class="cd-art">
+        <img class="cd-clock" src="assets/img/art2/clock.webp" alt="A blue grandfather clock wrapped in pink roses" width="389" height="704">
+      </div>
+      <div class="cd-body">
+        <header class="sec-head">
+          <p class="eyebrow" data-t="headings.countdownKicker"></p>
+          <h2 data-t="headings.countdown"></h2>
+        </header>
+        <div class="clock" role="timer" aria-live="off">
+          <div><b id="cdD">00</b><span>Days</span></div>
+          <div><b id="cdH">00</b><span>Hours</span></div>
+          <div><b id="cdM">00</b><span>Minutes</span></div>
+          <div><b id="cdS">00</b><span>Seconds</span></div>
+        </div>
+        <p class="zones" data-t="headings.countdownNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY in blue oval frames ============ -->
+  <section id="gallery">
+    <img class="corner c-tl" src="assets/img/art2/tulip-corner.webp" alt="" width="446" height="588">
+    <img class="corner c-br" src="assets/img/art2/tulip-corner.webp" alt="" width="446" height="588">
+    <header class="sec-head">
+      <p class="eyebrow" data-t="gallery.kicker"></p>
+      <h2 data-t="gallery.title"></h2>
+    </header>
+    <div class="ovals" id="ovals"></div>
+  </section>
+
+  <!-- ============ REPLY ============ -->
+  <section id="rsvp">
+    <header class="sec-head">
+      <p class="eyebrow" data-t="rsvp.kicker"></p>
+      <h2 data-t="rsvp.title"></h2>
+      <p class="sub" data-t="rsvp.note"></p>
+    </header>
+    <div id="replyBox"></div>
+  </section>
+
+  <!-- ============ CLOSING ============ -->
+  <section id="closing">
+    <div class="contacts" id="contacts"></div>
+    <p class="maker">Made with love by The Wedding Invite Co.</p>
+    <div class="c-end">
+      <p class="love"><span data-t="closing"></span><br>the families of __WIC_ONE__ &amp; __WIC_TWO__</p>
+      <div class="c-paint" role="img" aria-label="A soft watercolour of a crowd gathered at an old city gate, with light pouring through the arch">
+        <img class="c-back" src="assets/img/art2/end-gate.webp" alt="" width="1472" height="1754" loading="lazy">
+        <span class="c-glow" aria-hidden="true"></span>
+        <img class="c-front" src="assets/img/art2/end-gate.webp" alt="" width="1472" height="1754" loading="lazy">
+      </div>
+    </div>
+  </section>
+</main>
+
+<button id="nextBtn" aria-label="Next section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div id="lightbox" hidden><button class="lb-close" aria-label="Close photo">×</button><button class="lb-nav lb-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><img alt=""><button class="lb-nav lb-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/reply.js"></script>
+<script src="assets/js/gate.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

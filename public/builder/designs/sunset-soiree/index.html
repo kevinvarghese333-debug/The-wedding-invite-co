@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Wedding Invite Co.</title>
+<meta name="theme-color" content="#fbf1e6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%23e8a6ad%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+<!-- Fixed sky: sunset → dusk → starlight, driven by scroll -->
+<div class="sky" aria-hidden="true">
+  <div class="sky-layer sky-sunset"></div>
+  <div class="sky-layer sky-dusk"></div>
+  <div class="sky-layer sky-night"></div>
+  <canvas class="stars" id="stars"></canvas>
+  <div class="sun" id="sun"></div>
+  <div class="moon" id="moon"></div>
+  <div class="skyline"></div>
+</div>
+<canvas class="dust" id="dust" aria-hidden="true"></canvas>
+
+<!-- Cover -->
+<section class="cover" id="cover" aria-label="Invitation cover">
+  <div class="cover-rays" aria-hidden="true"></div>
+  <div class="cover-glow" aria-hidden="true"></div>
+  <div class="cover-inner">
+    <p class="cover-dear" id="dear" hidden></p>
+    <p class="cover-kicker" data-t="cover.kicker"></p>
+    <h1 class="cover-names"><span class="split">__WIC_ONE__</span><i>&amp;</i><span class="split">__WIC_TWO__</span></h1>
+    <p class="cover-date" data-t="@days"></p>
+    <button class="cover-btn" id="openBtn" type="button">
+      <span class="cover-btn-ring" aria-hidden="true"></span>
+      <span data-t="cover.button"></span>
+    </button>
+    <p class="cover-sound" data-t="cover.sound"></p>
+  </div>
+</section>
+<div class="flash" id="flash" aria-hidden="true"></div>
+
+<button class="music" id="music" type="button" aria-label="Pause music" hidden>
+  <i></i><i></i><i></i><i></i>
+</button>
+<audio id="song" preload="none" loop></audio>
+
+<main id="main">
+
+  <!-- 1 · Title -->
+  <section class="hero" id="hero" aria-label="Welcome">
+    <div class="hero-veil" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="hero-pre" data-t="cover.kicker"></p>
+      <p class="hero-names">__WIC_ONE__ &amp; __WIC_TWO__</p>
+      <p class="hero-kicker" data-t="title.presents"></p>
+      <h2 class="hero-title">
+        <span class="hw hw1"><small data-t="title.small"></small> <span data-t="title.big"></span></span>
+        <span class="hw hw3" data-t="title.script"></span>
+      </h2>
+      <p class="hero-sub" data-t="title.line"></p>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span>Scroll</span><i></i></div>
+    <div class="scene-flash" aria-hidden="true"></div>
+  </section>
+
+  <!-- 1b · The photo-booth machine: curtain opens, 3-2-1 flash, strip prints -->
+  <section class="machine-scene" id="machine" aria-label="Step into the photo booth">
+    <div class="machine-bg" aria-hidden="true"><div class="spot"></div></div>
+    <p class="machine-kicker" data-t="photoBooth.welcome"></p>
+    <div class="machine" aria-hidden="true">
+      <div class="m-inside">
+        <div class="m-glow"></div>
+        <b class="m-count"><span>3</span><span>2</span><span>1</span></b>
+        <div class="m-flash"></div>
+        <img class="m-curtain m-cl" src="img/curtain.webp" alt="">
+        <img class="m-curtain m-cr" src="img/curtain.webp" alt="">
+      </div>
+      <img class="m-body" src="img/booth.webp" alt="">
+      <div class="m-bulbs"></div>
+      <div class="m-slot"><div class="m-strip"></div></div>
+    </div>
+    <p class="machine-line" data-t="photoBooth.countdown"></p>
+    <div class="scene-flash in" aria-hidden="true"></div>
+    <div class="scene-flash" aria-hidden="true"></div>
+  </section>
+
+  <!-- 2 · Photo-booth grids -->
+  <section class="booth booth-groom" data-booth="groom" aria-label="The groom">
+    <div class="booth-bg" aria-hidden="true"><div class="rays"></div></div>
+    <div class="booth-stage">
+      <div class="strips"></div>
+      <div class="booth-label">
+        <p class="booth-kicker" data-t="photoBooth.groomIntro"></p>
+        <h3 class="booth-name split">__WIC_ONE__</h3>
+      </div>
+    </div>
+    <div class="scene-flash in" aria-hidden="true"></div>
+    <div class="scene-flash" aria-hidden="true"></div>
+  </section>
+
+  <section class="booth booth-bride" data-booth="bride" aria-label="The bride">
+    <div class="booth-bg" aria-hidden="true"><div class="rays"></div></div>
+    <div class="booth-stage">
+      <div class="strips"></div>
+      <div class="booth-label">
+        <p class="booth-kicker" data-t="photoBooth.brideIntro"></p>
+        <h3 class="booth-name split">__WIC_TWO__</h3>
+      </div>
+    </div>
+    <div class="scene-flash in" aria-hidden="true"></div>
+    <div class="scene-flash" aria-hidden="true"></div>
+  </section>
+
+  <section class="booth booth-together" data-booth="together" aria-label="Together">
+    <div class="booth-bg" aria-hidden="true"><div class="rays"></div></div>
+    <div class="booth-stage">
+      <div class="strips"></div>
+      <div class="booth-label">
+        <p class="booth-kicker" data-t="photoBooth.togetherIntro"></p>
+        <h3 class="booth-name booth-name-duo"><span class="split">__WIC_ONE__</span> <i>&amp;</i> <span class="split">__WIC_TWO__</span></h3>
+      </div>
+    </div>
+    <div class="scene-flash in" aria-hidden="true"></div>
+    <div class="scene-flash" aria-hidden="true"></div>
+  </section>
+
+  <!-- 3 · Quote -->
+  <section class="quote" id="quote" aria-label="Our line">
+    <div class="quote-bg" aria-hidden="true"></div>
+    <blockquote class="quote-text" id="quoteText"></blockquote>
+    <div class="scene-flash in" aria-hidden="true"></div>
+  </section>
+
+  <!-- 4 · Announcement -->
+  <section class="announce" id="announce" aria-label="Engagement announcement">
+    <p class="ann-line a1" data-t="announcement.opening"></p>
+    <p class="ann-line a2" data-t="announcement.invite"></p>
+    <div class="rings" aria-hidden="true">
+      <img src="img/rings.webp" alt="" decoding="async">
+      <i class="glint rg1"></i><i class="glint rg2"></i><i class="glint rg3"></i>
+    </div>    <h2 class="ann-names"><span class="split">__WIC_ONE__</span><i>&amp;</i><span class="split">__WIC_TWO__</span></h2>
+    <p class="ann-date" data-t="@mainDay"></p>
+  </section>
+
+  <!-- 5 · Countdown -->
+  <section class="count" id="count" aria-label="Countdown">
+    <p class="count-kicker" data-t="headings.countdown"></p>
+    <div class="count-grid">
+      <div class="cbox"><b data-u="d">00</b><span>Days</span></div>
+      <div class="cbox"><b data-u="h">00</b><span>Hours</span></div>
+      <div class="cbox"><b data-u="m">00</b><span>Minutes</span></div>
+      <div class="cbox"><b data-u="s">00</b><span>Seconds</span></div>
+    </div>
+  </section>
+
+  <!-- 6 · Events -->
+  <section class="events" id="events" aria-label="The celebrations">
+    <div class="fairy" aria-hidden="true"></div>
+    <header class="events-head">
+      <p class="eyebrow" data-t="headings.celebrations"></p>
+      <h2 class="events-title"><span data-t="headings.celebrationsTitle"></span><br><em data-t="headings.celebrationsScript"></em></h2>
+    </header>
+    <div class="timeline">
+      <div class="tl-track" aria-hidden="true"><div class="tl-fill"></div><div class="tl-orb"></div></div>
+      <div class="tl-items" id="tlItems"></div>
+    </div>
+  </section>
+
+  <!-- 7 · Dress code -->
+  <section class="dress" id="dress" aria-label="Dress code">
+    <p class="eyebrow" data-t="dress.heading"></p>
+    <h2 class="dress-title" id="dressTitle"></h2>
+    <div class="swatches" id="swatches" aria-hidden="true"></div>
+    <p class="dress-line" id="dressLine"></p>
+  </section>
+
+  <!-- 7b · Reply -->
+  <section class="reply" id="reply" aria-label="Reply">
+    <p class="eyebrow" data-t="rsvp.kicker"></p>
+    <h2 class="reply-title" data-t="rsvp.title"></h2>
+    <p class="reply-note" data-t="rsvp.note"></p>
+    <div class="reply-box" id="replyBox"></div>
+  </section>
+
+  <!-- 8 · Close -->
+  <section class="close" id="close" aria-label="See you there">
+    <canvas class="fireworks" id="fireworks" aria-hidden="true"></canvas>
+    <div class="lanterns" aria-hidden="true"></div>
+    <div class="fairy fairy-close" aria-hidden="true"></div>
+    <div class="close-stage" aria-hidden="true"></div>
+    <div class="close-inner">
+      <p class="close-line" data-t="closing.line"></p>
+      <div class="poster">
+        <p class="poster-kicker" data-t="closing.kicker"></p>
+        <h2 class="poster-names"><span>__WIC_ONE__</span><i>&amp;</i><span>__WIC_TWO__</span></h2>
+        <p class="poster-are" data-t="closing.news"></p>
+        <p class="poster-date"><span data-t="@d"></span><i data-t="@m"></i><span data-t="@y"></span></p>
+        <p class="poster-place" data-t="town"></p>
+      </div>
+      <p class="hashtag" id="hashtag" data-t="hashtag"></p>
+      <p class="twic-credit">Made with love by The Wedding Invite Co.</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/reply.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

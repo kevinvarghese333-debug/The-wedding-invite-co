@@ -1,0 +1,236 @@
+{
+  "var": "INVITE",
+  "file": "js/config.js",
+  "config": {
+    "bride": "Diya",
+    "groom": "Arjun",
+    "start": "2027-12-04T16:30:00+05:30",
+    "timezone": "Asia/Kolkata",
+    "music": "",
+    "whatsapp": "",
+    "cover": {
+      "kicker": "You are invited",
+      "button": "Tap the seal to open",
+      "quiet": "or open without sound"
+    },
+    "opening": {
+      "line1": "A song at the next table.",
+      "line2": "A city that kept us close.",
+      "line3": "A home of our own.",
+      "scroll": "Scroll to begin our story",
+      "city": "Bengaluru",
+      "underCity": "12.97° N, 77.59° E",
+      "trainSign": "Namma Bengaluru"
+    },
+    "firstNote": {
+      "label": "Chapter I · The First Note",
+      "year": "2021",
+      "title": "It began at an open mic.",
+      "line1": "Arjun played.",
+      "line2": "Diya stayed for every song.",
+      "text": "He lost his capo that night. She found it under her chair, and kept it for a week before she wrote to him.",
+      "picture": "img/painting.jpg",
+      "recordTitle": "Side A · The First Note · 2021"
+    },
+    "message": {
+      "label": "Chapter II · The Message",
+      "from": "Diya",
+      "when": "One evening, 2021",
+      "text": "Hi! I think I have your capo. I also have opinions about your set list.",
+      "after1": "He wrote back in four minutes.",
+      "after2": "They have not stopped talking since."
+    },
+    "closer": {
+      "label": "Chapter III · Closer",
+      "title": "One filter coffee at a time.",
+      "text": "The capo was returned over coffee. Then there was a second coffee, a long walk through the flower market, and nobody looked at the time.",
+      "photos": [
+        {
+          "photo": "img/photos/p3.webp",
+          "caption": "The second coffee"
+        },
+        {
+          "photo": "img/photos/p2.webp",
+          "caption": "Jasmine, always"
+        }
+      ]
+    },
+    "oneCity": {
+      "label": "Interlude · Bengaluru",
+      "title1": "Then,",
+      "title2": "one city.",
+      "line": "Five years of weekends, all within one metro map.",
+      "spots": [
+        {
+          "name": "Cubbon Park",
+          "picture": "img/blr/spot-cubbon.webp"
+        },
+        {
+          "name": "MG Road",
+          "picture": "img/blr/spot-mgroad.webp"
+        },
+        {
+          "name": "Lalbagh",
+          "picture": "img/blr/spot-lalbagh.webp"
+        },
+        {
+          "name": "Filter coffee",
+          "picture": "img/blr/spot-coffee.webp"
+        },
+        {
+          "name": "Nandi Hills",
+          "picture": "img/blr/spot-nandi.webp"
+        }
+      ],
+      "home": "Home",
+      "end1": "They know every corner of this city by heart.",
+      "end2": "Now one of those corners is theirs."
+    },
+    "pinboard": {
+      "label": "Chapter IV · The Pinboard",
+      "title": "She saw it before it happened.",
+      "text": "Diya pins up things she hopes for. For years there was one clipping in the middle of the board that nobody was allowed to move.",
+      "clipping": "img/clipping.jpg",
+      "cameTrue": "img/photos/p5.webp",
+      "after1": "She had pinned a proposal.",
+      "after2": "Years later, by the sea, it",
+      "word": "came true."
+    },
+    "postcard": {
+      "picture": "img/blr/kochi.webp",
+      "caption": "Fort Kochi, where he asked.",
+      "postmark": "Kochi · Kerala"
+    },
+    "dates": {
+      "label": "Chapter V · The Dates",
+      "first": "2026-12-04",
+      "firstText": "The day he asked.",
+      "second": "2026-12-05",
+      "secondText": "The day we told our families.",
+      "line": "One year later, the same dates became our wedding dates."
+    },
+    "celebrations": {
+      "label": "The Celebrations",
+      "title1": "Two traditions,",
+      "title2": "one celebration.",
+      "text": "Two days, two homes. Here is where we hope to see you."
+    },
+    "events": [
+      {
+        "name": "Holy Matrimony",
+        "kind": "Church wedding",
+        "start": "2027-12-04T16:30:00+05:30",
+        "end": "2027-12-04T17:30:00+05:30",
+        "venue": "The Stone Chapel",
+        "place": "Richmond Town, Bengaluru",
+        "map": "https://www.google.com/maps/search/?api=1&query=Richmond+Town+Bengaluru",
+        "picture": "img/ev-church.webp",
+        "note": ""
+      },
+      {
+        "name": "Cocktails",
+        "kind": "Evening celebration",
+        "start": "2027-12-04T19:00:00+05:30",
+        "end": "2027-12-04T22:30:00+05:30",
+        "venue": "The Glasshouse",
+        "place": "Richmond Town, Bengaluru",
+        "map": "https://www.google.com/maps/search/?api=1&query=Richmond+Town+Bengaluru",
+        "picture": "img/ev-champagne.webp",
+        "note": ""
+      },
+      {
+        "name": "The Wedding",
+        "kind": "Hindu traditions",
+        "start": "2027-12-05T08:30:00+05:30",
+        "end": "2027-12-05T12:30:00+05:30",
+        "venue": "The Courtyard House",
+        "place": "Basavanagudi, Bengaluru",
+        "map": "https://www.google.com/maps/search/?api=1&query=Basavanagudi+Bengaluru",
+        "picture": "img/ev-mana.webp",
+        "note": "Lunch on banana leaves follows."
+      },
+      {
+        "name": "Reception",
+        "kind": "Dinner under the palms",
+        "start": "2027-12-05T18:30:00+05:30",
+        "end": "2027-12-05T22:30:00+05:30",
+        "venue": "The Lake Lawn",
+        "place": "Ulsoor, Bengaluru",
+        "map": "https://www.google.com/maps/search/?api=1&query=Ulsoor+Bengaluru",
+        "picture": "img/ev-reception10.webp",
+        "note": ""
+      }
+    ],
+    "families": {
+      "label": "The Families",
+      "title1": "Two families, two homes,",
+      "title2": "one celebration.",
+      "text": "With love and blessings, we invite you to share in our joy.",
+      "bride": {
+        "label": "The Bride",
+        "name": "Diya Mathew",
+        "relation": "Daughter of",
+        "parents": "Susan Mathew & George Mathew",
+        "house": "Richmond Town, Bengaluru",
+        "siblings": "Brother Joel"
+      },
+      "groom": {
+        "label": "The Groom",
+        "name": "Arjun Rao",
+        "relation": "Son of",
+        "parents": "Latha Rao & Suresh Rao",
+        "house": "Basavanagudi, Bengaluru",
+        "siblings": "Sister Kavya & her husband Nikhil"
+      }
+    },
+    "gallery": {
+      "label": "Our Journey",
+      "title": "Our little moments.",
+      "photos": [
+        {
+          "photo": "img/photos/p1.webp",
+          "caption": "The long way round"
+        },
+        {
+          "photo": "img/photos/p4.webp",
+          "caption": "Lamps at the tank"
+        },
+        {
+          "photo": "img/photos/p5.webp",
+          "caption": "Where he asked"
+        },
+        {
+          "photo": "img/photos/p6.webp",
+          "caption": "Five minutes to ourselves"
+        },
+        {
+          "photo": "img/photos/p2.webp",
+          "caption": "Flower market, 6 am"
+        },
+        {
+          "photo": "img/photos/p3.webp",
+          "caption": "Coffee, round two"
+        }
+      ]
+    },
+    "raceStart": {
+      "show": true,
+      "line": "Lights out."
+    },
+    "rsvp": {
+      "photo": "img/photos/p6.webp",
+      "label": "Join Us",
+      "title": "We would love to have you with us.",
+      "text": "The countdown has begun. Tell us you are coming, or leave us a wish below.",
+      "button": "Send RSVP",
+      "thanks": "We can’t wait to celebrate with you.",
+      "missed": "You will be missed. Thank you for letting us know.",
+      "endpoint": ""
+    },
+    "wishes": {
+      "label": "Wishes",
+      "title1": "Leave us a little",
+      "title2": "light."
+    }
+  }
+}

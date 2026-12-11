@@ -1,0 +1,188 @@
+{
+  "var": "INVITE",
+  "file": "js/config.js",
+  "config": {
+    "weddingStart": "2027-05-08T11:00:00+05:30",
+    "kicker": "Together with their families",
+    "invite": "invite you to celebrate their marriage",
+    "placeLine": "Kottayam · Kumarakom",
+    "note": "",
+    "signoff": "With love,",
+    "music": "/builder/music/first-light.mp3",
+    "timezone": "Asia/Kolkata",
+    "couple": {
+      "one": {
+        "first": "Neethu",
+        "last": "Jose"
+      },
+      "two": {
+        "first": "Jerin",
+        "last": "Thomas"
+      },
+      "joiner": "&"
+    },
+    "verse": {
+      "line": "We love because He first loved us",
+      "ref": "1 John 4:19"
+    },
+    "blessings": {
+      "label": "By the grace of God and with the blessings of",
+      "names": [
+        "Mrs. Annamma & Mr. K. J. Jose",
+        "Mrs. Mariamma & Mr. P. T. Thomas"
+      ]
+    },
+    "families": {
+      "one": {
+        "label": "Daughter of",
+        "names": "Mrs. Lissy Jose & Mr. Jose Kurian",
+        "house": "Puthenveedu House, Kottayam"
+      },
+      "two": {
+        "label": "Son of",
+        "names": "Mrs. Shiny Thomas & Mr. Thomas Philip",
+        "house": "Kizhakkel House, Kumarakom"
+      }
+    },
+    "events": [
+      {
+        "title": "The Betrothal",
+        "start": "2027-05-04T16:30:00+05:30",
+        "hours": 6,
+        "blurb": "An evening of vows, rings and a little sparkle",
+        "look": "night",
+        "parts": [
+          {
+            "what": "Betrothal",
+            "venue": "St. Mary’s Church",
+            "place": "Kottayam",
+            "time": "2027-05-04T16:30:00+05:30",
+            "follow": false,
+            "map": "https://www.google.com/maps/search/?api=1&query=St+Marys+Church+Kottayam"
+          },
+          {
+            "what": "Reception",
+            "venue": "The Lakeside Hall",
+            "place": "Kumarakom",
+            "time": "2027-05-04T18:30:00+05:30",
+            "follow": false,
+            "map": "https://www.google.com/maps/search/?api=1&query=Kumarakom+Lakeside"
+          }
+        ],
+        "dress": {
+          "line": "An evening affair. Bring a little sparkle.",
+          "colours": [
+            "#8c9a74",
+            "#c98a8f",
+            "#1f5a45",
+            "#5a2d6e",
+            "#d9c08c"
+          ],
+          "avoid": "Kindly skip navy, red and maroon."
+        }
+      },
+      {
+        "title": "Madhuramvepp",
+        "start": "2027-05-05T18:00:00+05:30",
+        "hours": 3,
+        "blurb": "Sweets, blessings and the family, at home",
+        "look": "dusk",
+        "parts": [
+          {
+            "what": "Madhuramvepp",
+            "venue": "At home",
+            "place": "Kottayam",
+            "time": "2027-05-05T18:00:00+05:30",
+            "follow": false,
+            "map": ""
+          }
+        ],
+        "dress": {
+          "line": "Dress in shades of off-white, cream and gold.",
+          "colours": [
+            "#f7f2e8",
+            "#ede0c4",
+            "#e3c27a",
+            "#c99a3e"
+          ],
+          "avoid": ""
+        }
+      },
+      {
+        "title": "The Wedding",
+        "start": "2027-05-08T11:00:00+05:30",
+        "hours": 5,
+        "blurb": "Holy Matrimony, with the reception to follow",
+        "look": "morning",
+        "parts": [
+          {
+            "what": "Holy Matrimony",
+            "venue": "St. Mary’s Church",
+            "place": "Kottayam",
+            "time": "2027-05-08T11:00:00+05:30",
+            "follow": false,
+            "map": "https://www.google.com/maps/search/?api=1&query=St+Marys+Church+Kottayam"
+          },
+          {
+            "what": "Reception",
+            "venue": "The Backwater Club",
+            "place": "Kumarakom",
+            "time": "",
+            "follow": true,
+            "map": "https://www.google.com/maps/search/?api=1&query=Backwater+Club+Kumarakom"
+          }
+        ],
+        "dress": {
+          "line": "Festive South Indian: silks, kasavu and Kanchipuram.",
+          "colours": [
+            "#5b2a6e",
+            "#1f5a45",
+            "#d4a017",
+            "#3d6aa3",
+            "#e7a08a"
+          ],
+          "avoid": "Kindly skip off-white, cream and beige."
+        }
+      }
+    ],
+    "photos": [
+      "assets/photos/veil.webp",
+      "assets/photos/rock.webp",
+      "assets/photos/walk.webp",
+      "assets/photos/hands.webp",
+      "assets/photos/run.webp",
+      "assets/photos/spin.webp"
+    ],
+    "photoCredit": "",
+    "map": {
+      "kicker": "On the wedding day",
+      "title": "From the church to the reception",
+      "note": "The reception follows at The Backwater Club, a short drive from the church.",
+      "distance": "12 km · about 25 minutes by car",
+      "from": {
+        "name": "St. Mary’s Church",
+        "sub": "CHURCH · 11 AM",
+        "map": "https://www.google.com/maps/search/?api=1&query=St+Marys+Church+Kottayam"
+      },
+      "to": {
+        "name": "Backwater Club",
+        "sub": "RECEPTION",
+        "map": "https://www.google.com/maps/search/?api=1&query=Backwater+Club+Kumarakom"
+      },
+      "directions": "https://www.google.com/maps/dir/?api=1&origin=Kottayam&destination=Kumarakom"
+    },
+    "headings": {
+      "photos": "Moments",
+      "dates": "Save the dates",
+      "venuesSmall": "Find your way",
+      "venues": "The venues"
+    },
+    "rsvp": {
+      "title": "Kindly reply",
+      "note": "Let us know which celebrations you can join us for.",
+      "button": "Send our reply",
+      "whatsapp": "",
+      "endpoint": ""
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "var": "INVITE",
+  "file": "js/config.js",
+  "config": {
+    "couples": {
+      "first": "Paul & Riya",
+      "second": "Nevin & Sara"
+    },
+    "start": "2027-12-12T10:30:00+05:30",
+    "timezone": "Asia/Kolkata",
+    "place": "Kumarakom, Kerala",
+    "music": "",
+    "cover": {
+      "kicker": "The Puthenveedu family",
+      "title1": "Two threads,",
+      "title2": "one prayer",
+      "line": "A wedding invitation",
+      "button": "Open the invitation"
+    },
+    "opening": {
+      "kicker": "Together with our families",
+      "title": "Two Weddings",
+      "line": "One day · One church · One mother’s blessing",
+      "scroll": "Follow the threads"
+    },
+    "parents": {
+      "label": "Chapter one",
+      "title": "Amma",
+      "line": "Every love story has a beginning.\nOurs has one name.",
+      "home": "Puthenveedu House",
+      "names": "Mrs. Leela Jacob",
+      "text": "She taught us both to thread a needle at the same kitchen table. Years later she sat at that table again, with two photographs and a great deal to think about.",
+      "text2": "She took her time. She was right both times.",
+      "end1": "Two children.",
+      "end2": "Two threads.",
+      "end3": "One pair of hands."
+    },
+    "son": {
+      "label": "Chapter two",
+      "title": "For her son",
+      "line": "The first thread travelled to Kizhakkekara House, where Amma found Riya for Paul.",
+      "home": {
+        "name": "Kizhakkekara House"
+      },
+      "photos": [
+        {
+          "photo": "assets/photos/one-1.jpg"
+        },
+        {
+          "photo": "assets/photos/one-2.jpg"
+        },
+        {
+          "photo": "assets/photos/one-3.jpg"
+        }
+      ],
+      "people": [
+        {
+          "name": "Paul",
+          "surname": "Jacob",
+          "parents": "Son of Mr. Jacob Kurian & Mrs. Leela Jacob",
+          "house": "Puthenveedu House"
+        },
+        {
+          "name": "Riya",
+          "surname": "Thomas",
+          "parents": "Daughter of Mr. Thomas Varkey & Mrs. Annie Thomas",
+          "house": "Kizhakkekara House"
+        }
+      ]
+    },
+    "daughter": {
+      "label": "Chapter three",
+      "title": "For her daughter",
+      "line": "The second thread travelled to Vadakkedath House, where Amma found Nevin for Sara.",
+      "home": {
+        "name": "Vadakkedath House"
+      },
+      "photos": [
+        {
+          "photo": "assets/photos/two-1.webp"
+        },
+        {
+          "photo": "assets/photos/two-2.webp"
+        }
+      ],
+      "people": [
+        {
+          "name": "Nevin",
+          "surname": "George",
+          "parents": "Son of Mr. George Cherian & Mrs. Mercy George",
+          "house": "Vadakkedath House"
+        },
+        {
+          "name": "Sara",
+          "surname": "Jacob",
+          "parents": "Daughter of Mr. Jacob Kurian & Mrs. Leela Jacob",
+          "house": "Puthenveedu House"
+        }
+      ]
+    },
+    "when": {
+      "label": "Chapter four",
+      "title": "The question of when",
+      "line": "Two matches made three families.\nThree families had one calendar.",
+      "text": "One Sunday clashed with an exam. Another had no priest. Then somebody turned the page to December, and the kitchen went quiet.",
+      "end1": "Same day.",
+      "end2": "Same time.",
+      "end3": "Same church."
+    },
+    "altar": {
+      "label": "Chapter five",
+      "line1": "Two threads that left one home…",
+      "line2": "…meet again at one altar.",
+      "end1": "Two weddings. One day.",
+      "end2": "One altar.",
+      "end3": "One mother’s blessing."
+    },
+    "celebration": {
+      "label": "You are invited",
+      "title": "The Celebration",
+      "countdown": "Until both threads are tied"
+    },
+    "events": [
+      {
+        "name": "The Wedding",
+        "start": "2027-12-12T10:30:00+05:30",
+        "venue": "St. Anne’s Church",
+        "place": "Kumarakom",
+        "map": "https://www.google.com/maps/search/?api=1&query=St+Anne+Church+Kumarakom",
+        "note": ""
+      },
+      {
+        "name": "The Wedding Feast",
+        "start": "2027-12-12T13:00:00+05:30",
+        "venue": "The Parish Hall",
+        "place": "Kumarakom",
+        "map": "https://www.google.com/maps/search/?api=1&query=Parish+Hall+Kumarakom",
+        "note": "Lunch is served as soon as you arrive."
+      }
+    ],
+    "rsvp": {
+      "label": "Kindly reply",
+      "title": "Will you be there?",
+      "line": "One reply is enough for both our couples.",
+      "yes": "Yes, we’ll come",
+      "no": "Sorry, can’t come",
+      "button": "Send our reply",
+      "thanks": "Thank you. Both our couples can’t wait to see you.",
+      "missed": "Thank you for telling us. Please keep both our couples in your prayers.",
+      "endpoint": ""
+    },
+    "closing": {
+      "line": "Three homes, now one family.\nPlease come and bless both our couples.",
+      "label": "With best compliments from",
+      "from": "Family & Siblings"
+    }
+  }
+}
