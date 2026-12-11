@@ -1,7 +1,8 @@
 /* The visitor's language and currency on the builder. Server only.
    Language: the address prefix (/de, /hi…), which middleware.ts passes on as the x-twic-lang header.
-   Currency: the one they picked (cookie twic_cur), else their country from their IP address, else the country in their
-   browser language (en-GB → GBP), else rupees. */
+   Currency: the one they picked (cookie twic_cur), else rupees if their device is on Indian time (cookie twic_ist, see
+   indianTimeScript below), else their country from their IP address, else the country in their browser language
+   (en-GB → GBP), else rupees. */
 import { cookies, headers } from "next/headers";
 import { countryOf } from "@/lib/geo";
 import { currencyForCountry, isCurrency, type Currency } from "@/lib/money";
@@ -9,6 +10,15 @@ import { isLang, translator, type Lang } from "@/lib/i18n/builder";
 
 export const CUR_COOKIE = "twic_cur";
 export const LANG_COOKIE = "twic_lang";
+/** "1" when the visitor's device is set to Indian time. */
+export const IST_COOKIE = "twic_ist";
+
+/* The IP list puts some Indian internet providers in other countries: a home connection in Kerala was shown NZ$.
+   The device's own clock is the better sign, but only the browser knows it. So the builder layout runs this before
+   anything is drawn: it notes Indian time in a cookie, and loads the page again only if the price would change.
+   It also forgets the note when the device has moved to another time zone. With cookies blocked it does nothing. */
+export const indianTimeScript = (cur: Currency) =>
+  `(function(){try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone,i=z==="Asia/Kolkata"||z==="Asia/Calcutta",h=function(){return/(^|; )${IST_COOKIE}=1/.test(document.cookie)};if(h()===i)return;document.cookie="${IST_COOKIE}="+(i?"1; max-age=31536000":"; max-age=0")+"; path=/; samesite=lax"+(location.protocol==="https:"?"; secure":"");if(h()===i&&(!i||${cur !== "INR"}))location.reload()}catch(e){}})()`;
 
 export async function getLang(): Promise<Lang> {
   const v = (await headers()).get("x-twic-lang");
@@ -21,6 +31,7 @@ export async function getT() {
 
 /** The two-letter country of this request, or "". */
 export async function requestCountry() {
+  if ((await cookies()).get(IST_COOKIE)?.value === "1") return "IN";
   const h = await headers();
   const ip = (h.get("x-forwarded-for") || "").split(",")[0].trim() || h.get("x-real-ip") || "";
   const geo = countryOf(ip);
@@ -30,9 +41,15 @@ export async function requestCountry() {
   return m ? m[1].toUpperCase() : "";
 }
 
-export async function getCurrency(): Promise<Currency> {
+/** The currency this visitor chose from the menu, or null. */
+export async function pickedCurrency(): Promise<Currency | null> {
   const picked = (await cookies()).get(CUR_COOKIE)?.value;
-  if (isCurrency(picked)) return picked;
+  return isCurrency(picked) ? picked : null;
+}
+
+export async function getCurrency(): Promise<Currency> {
+  const picked = await pickedCurrency();
+  if (picked) return picked;
   return currencyForCountry(await requestCountry()) ?? "INR";
 }
 

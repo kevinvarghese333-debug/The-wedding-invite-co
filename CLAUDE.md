@@ -37,7 +37,8 @@ One Next.js app serves **two sites** from one Docker container on Kev's Hostinge
   `middleware.ts` strips the prefix and sets `x-twic-lang`, cookie `twic_lang` remembers it. Editor, publish and
   links pages are still mostly English. Hindi and Malayalam need a native speaker's check.
 - Builder currencies (`lib/money.ts`): INR, USD, EUR, GBP, Gulf (AED, SAR, QAR, KWD, OMR, BHD), CAD, AUD, NZD, SGD,
-  MYR, HKD, CHF, SEK, NOK, DKK, JPY, ZAR. Picked by cookie `twic_cur`, else visitor country (`lib/geo.ts`, DB-IP
+  MYR, HKD, CHF, SEK, NOK, DKK, JPY, ZAR. Picked by cookie `twic_cur`, else INR when the device is on Indian time
+  (cookie `twic_ist`, set by `indianTimeScript` in the builder layout), else visitor country (`lib/geo.ts`, DB-IP
   Lite CSV downloaded monthly into `DATA_DIR/geo`, credited in the builder footer), else browser language, else INR.
   INR prices come from Admin → Settings; others from `DEFAULT_PRICES`, overridden by the `intl_prices` setting.
   One price covers every function (engagement to reception) on one invitation: no per-function prices
