@@ -1,5 +1,5 @@
 ---
-title: "Kerala Christian wedding invitation wording: samples for every function"
+title: "Kerala Christian wedding invitations: commonly used wordings"
 slug: kerala-christian-wedding-invitation-wording
 description: "Kerala Christian wedding invitation wording you can copy: Manasammatham, wedding Mass and reception, bride's and groom's side, a Malayalam version, Bible verses and the WhatsApp message to send with it."
 date: 2026-12-15
