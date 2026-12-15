@@ -6,7 +6,7 @@ import { blogImageUrl, formatDate, getPost, listPosts, readingMinutes } from "@/
 import { faqPairs, renderMarkdown } from "@/lib/markdown";
 import { builderUrl, siteUrl, STUDIO } from "@/lib/config";
 
-// Rendered per request so canonical links use the live SITE_URL; posts are cached for ten minutes in lib/blog.
+// Rendered per request so canonical links use the live SITE_URL; posts come from the build (lib/blog).
 export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ slug: string }> };

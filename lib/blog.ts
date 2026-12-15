@@ -2,9 +2,8 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 /* The blog. Posts live in content/blog/<slug>/post.md (with their pictures beside them) and are listed, newest first,
-   in content/blog/posts.json. The site reads them from the GitHub copy of that folder, so a new post goes live
-   with one commit to main and no rebuild (within about ten minutes). If GitHub can't be reached it falls back to
-   the copy built into the container. A post marked `status: draft` is never shown. */
+   in content/blog/posts.json. They are built into the container, so a new post goes live when the site is rebuilt
+   after the commit to main (the repo can stay private). A post marked `status: draft` is never shown. */
 
 export type BlogPost = {
   slug: string;
@@ -21,41 +20,21 @@ export type BlogPost = {
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const FILE = /^[a-z0-9]+(?:-[a-z0-9]+)*\.(?:jpg|jpeg|png|webp)$/;
-const TTL = 10 * 60 * 1000;
 const LOCAL = path.join(process.cwd(), "content", "blog");
 
-function remote() {
-  const src = process.env.BLOG_SOURCE ?? "https://raw.githubusercontent.com/kevinvarghese333-debug/the-wedding-invite-co/main/content/blog";
-  return src.replace(/\/$/, "");
-}
-
-type Entry = { at: number; value: unknown };
-const memo = new Map<string, Entry>();
-
-/** Keeps each answer for ten minutes; if a refresh fails, the last good answer is used. */
-async function cached<T>(key: string, load: () => Promise<T>): Promise<T> {
-  const hit = memo.get(key);
-  if (hit && Date.now() - hit.at < TTL) return hit.value as T;
-  try {
-    const value = await load();
-    memo.set(key, { at: Date.now(), value });
-    return value;
-  } catch (e) {
-    if (hit) return hit.value as T;
-    throw e;
+/** The posts are part of the build, so each answer is read once and kept for the life of the container. */
+const memo = new Map<string, Promise<unknown>>();
+function cached<T>(key: string, load: () => Promise<T>): Promise<T> {
+  let hit = memo.get(key) as Promise<T> | undefined;
+  if (!hit) {
+    hit = load();
+    memo.set(key, hit);
+    hit.catch(() => memo.delete(key));
   }
+  return hit;
 }
 
 async function blogFile(rel: string): Promise<Buffer | null> {
-  const src = remote();
-  if (src) {
-    try {
-      const res = await fetch(`${src}/${rel}`, { cache: "no-store", signal: AbortSignal.timeout(6000) });
-      if (res.ok) return Buffer.from(await res.arrayBuffer());
-    } catch {
-      /* fall through to the built-in copy */
-    }
-  }
   try {
     return await readFile(path.join(LOCAL, rel));
   } catch {

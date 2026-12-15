@@ -4,7 +4,7 @@ import { BlogFooter, BlogHeader, blogWrap } from "@/components/blog/chrome";
 import { blogImageUrl, formatDate, listPosts, readingMinutes } from "@/lib/blog";
 import { siteUrl, STUDIO } from "@/lib/config";
 
-// Rendered per request so canonical links use the live SITE_URL; posts are cached for ten minutes in lib/blog.
+// Rendered per request so canonical links use the live SITE_URL; posts come from the build (lib/blog).
 export const dynamic = "force-dynamic";
 
 const TITLE = "Kerala Wedding Invitation Wording and Ideas · The Wedding Invite Co. Blog";
