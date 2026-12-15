@@ -449,3 +449,78 @@
 :lang(hi) .at-label {
   font-size: 12.5px;
 }
+
+/* ---------- Blog posts (app/blog/[slug]) ---------- */
+.blog-prose {
+  font-size: 17.5px;
+  line-height: 1.75;
+  color: #3a0d12;
+}
+.blog-prose > * + * {
+  margin-top: 1.15em;
+}
+.blog-prose h2 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  font-size: clamp(28px, 3.6vw, 36px);
+  line-height: 1.12;
+  margin-top: 2.1em;
+  scroll-margin-top: 88px;
+}
+.blog-prose h3,
+.blog-prose h4 {
+  font-weight: 600;
+  font-size: 1.1em;
+  margin-top: 1.8em;
+  scroll-margin-top: 88px;
+}
+.blog-prose a {
+  color: #6b1420;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.blog-prose a:hover {
+  color: var(--clay-ink);
+}
+.blog-prose strong {
+  font-weight: 600;
+}
+.blog-prose ul,
+.blog-prose ol {
+  padding-left: 1.3em;
+}
+.blog-prose ul {
+  list-style: disc;
+}
+.blog-prose ol {
+  list-style: decimal;
+}
+.blog-prose li + li {
+  margin-top: 0.45em;
+}
+.blog-prose li::marker {
+  color: var(--clay-ink);
+}
+.blog-prose blockquote {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid #c9a24a;
+  border-radius: 12px;
+  padding: 1.1em 1.3em;
+  font-size: 0.97em;
+}
+.blog-prose blockquote > * + * {
+  margin-top: 0.8em;
+}
+.blog-prose figure img,
+.blog-prose p img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.blog-prose figure {
+  margin-top: 1.8em;
+  margin-bottom: 1.8em;
+}

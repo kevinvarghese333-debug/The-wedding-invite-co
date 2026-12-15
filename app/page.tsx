@@ -255,6 +255,7 @@ export default function Home() {
                 ["#features", "Features"],
                 ["#pricing", "Packages"],
                 ["#faq", "FAQ"],
+                ["/blog", "Blog"],
                 [builderUrl(), "Make it yourself"],
               ].map(([href, label]) => (
                 <Button key={href} variant="ghost" size="sm" asChild className="text-muted-foreground">
@@ -688,6 +689,7 @@ export default function Home() {
               ["#features", "Features"],
               ["#pricing", "Packages"],
               ["#faq", "FAQ"],
+              ["/blog", "Blog"],
               [builderUrl(), "Make it yourself"],
             ].map(([href, label]) => (
               <Button key={href} variant="ghost" size="sm" asChild className="text-muted-foreground">
@@ -719,6 +721,7 @@ export default function Home() {
                 {x.nav}
               </a>
             ))}
+            <a href="/blog" className="hover:text-foreground underline-offset-4 hover:underline">Blog</a>
             <a href="/privacy" className="hover:text-foreground underline-offset-4 hover:underline">Privacy</a>
           </nav>
           <p className="text-muted-foreground w-full text-center text-[13px]">© {new Date().getFullYear()} {STUDIO} · Wedding invitation websites, made in Kerala.</p>

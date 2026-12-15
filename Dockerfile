@@ -20,6 +20,8 @@ ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0 DAT
 COPY --from=build /app/.next/standalone ./
 COPY --from=build /app/.next/static ./.next/static
 COPY --from=build /app/public ./public
+# Blog posts built into the image, used when the GitHub copy can't be reached (lib/blog.ts).
+COPY --from=build /app/content ./content
 RUN rm -rf /app/data && mkdir -p /app/data && chown -R node:node /app
 USER node
 EXPOSE 3000

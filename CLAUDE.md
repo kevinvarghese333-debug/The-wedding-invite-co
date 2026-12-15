@@ -62,6 +62,10 @@ One Next.js app serves **two sites** from one Docker container on Kev's Hostinge
 - Business facts (prices, add-ons, terms, stats, founders, support, UPI) are edited in **Admin → Settings**
   (`lib/settings.ts`) and appear on the site only when filled in.
 - Live sample invitations are listed in `lib/samples.ts` and linked through `/i/<slug>`.
+- Blog (`/blog`, `app/blog`, `lib/blog.ts`, `lib/markdown.ts`): posts are `content/blog/<slug>/post.md` plus pictures,
+  listed in `content/blog/posts.json`. The live site reads that folder from GitHub `main` (cached ten minutes, falls
+  back to the copy in the image), so publishing a post is one commit to main with no rebuild. Kev approves each post
+  before it is committed. See `content/blog/README.md`.
 
 ## Rules Kev has set
 - Copy: no em dashes, no stock AI phrasing. Never say "testimonial" on the site.
