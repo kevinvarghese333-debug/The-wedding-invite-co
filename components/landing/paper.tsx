@@ -4,6 +4,7 @@
 import { useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Ticks } from "@/components/landing/occasions";
 import { EnquireButton } from "@/components/landing/enquiry";
 import { afterLoadOrScroll } from "@/components/landing/motion-gate";
 
@@ -214,7 +215,7 @@ function FairyLights({ className }: { className: string }) {
 
 /* ---------- hero: maroon stage, cutouts in the corners, envelope opens on scroll ---------- */
 
-export function PaperHero({ builder }: { builder: string }) {
+export function PaperHero({ builder, ticks, reviews }: { builder: string; ticks: string[]; reviews?: React.ReactNode }) {
   const stage = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -304,6 +305,7 @@ export function PaperHero({ builder }: { builder: string }) {
       <img className="pc-cut pc-float d4" id="pc-ringbox" src="/media/opt/ringbox-320.webp" srcSet="/media/opt/ringbox-210.webp 210w, /media/opt/ringbox-320.webp 320w" sizes="(max-width: 640px) 70px, 160px" alt="" aria-hidden />
 
       <div className="pc-copy">
+        {reviews}
         <h1 id="hero-h" className="pc-eyebrow"><span className="sr-only">Wedding invitation websites in Kerala: </span>The future of wedding invitations</h1>
         <p className="sr-only">{HEADLINE}</p>
         <DotHeadline />
@@ -318,6 +320,7 @@ export function PaperHero({ builder }: { builder: string }) {
             Contact us to build your dream invite
           </EnquireButton>
         </div>
+        <Ticks items={ticks} />
       </div>
 
       <div className="pc-env-wrap">

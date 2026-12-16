@@ -44,6 +44,7 @@ export type Site = {
   src: string | null; // where the couple first came from: instagram, whatsapp, invite…
   completed_at: string | null; // when their names and date first replaced the sample
   checkout_at: string | null; // when they first opened the publish page
+  account_id: string | null; // who it belongs to, if they logged in (see lib/accounts.ts)
 };
 
 export type Rsvp = {
@@ -125,7 +126,7 @@ function db() {
     const cols = (d.prepare("PRAGMA table_info(sites)").all() as { name: string }[]).map((c) => c.name);
     if (!cols.includes("claim_ref")) d.exec("ALTER TABLE sites ADD COLUMN claim_ref TEXT");
     if (!cols.includes("claimed_at")) d.exec("ALTER TABLE sites ADD COLUMN claimed_at TEXT");
-    for (const c of ["addons", "links", "live_until", "occasion", "currency", "coupon", "src", "completed_at", "checkout_at"]) if (!cols.includes(c)) d.exec(`ALTER TABLE sites ADD COLUMN ${c} TEXT`);
+    for (const c of ["addons", "links", "live_until", "occasion", "currency", "coupon", "src", "completed_at", "checkout_at", "account_id"]) if (!cols.includes(c)) d.exec(`ALTER TABLE sites ADD COLUMN ${c} TEXT`);
     if (!cols.includes("team")) d.exec("ALTER TABLE sites ADD COLUMN team INTEGER");
     const ocols = (d.prepare("PRAGMA table_info(site_orders)").all() as { name: string }[]).map((c) => c.name);
     if (!ocols.includes("currency")) d.exec("ALTER TABLE site_orders ADD COLUMN currency TEXT");
@@ -396,6 +397,15 @@ export function allSites(): Site[] {
 
 export function listByEmail(email: string): Site[] {
   return db().prepare("SELECT * FROM sites WHERE lower(email) = lower(?) ORDER BY updated_at DESC LIMIT 20").all(email) as Site[];
+}
+
+/** Everything that belongs to someone logged in: made while logged in, or saved with their email. */
+export function listByAccount(a: { id: string; email: string }): Site[] {
+  return db().prepare("SELECT * FROM sites WHERE account_id = ? OR lower(email) = ? ORDER BY updated_at DESC LIMIT 100").all(a.id, a.email) as Site[];
+}
+
+export function setAccount(id: string, accountId: string) {
+  db().prepare("UPDATE sites SET account_id = ? WHERE id = ? AND account_id IS NULL").run(accountId, id);
 }
 
 export function listByIds(ids: string[]): Site[] {

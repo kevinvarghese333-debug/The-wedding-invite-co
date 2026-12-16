@@ -1,5 +1,6 @@
 "use client";
 
+import { CleanFrame } from "@/components/clean-frame";
 import * as React from "react";
 import { ExternalLink, Play } from "lucide-react";
 import { SAMPLES, sampleHref } from "@/lib/samples";
@@ -49,7 +50,7 @@ function Phone({
         <span aria-hidden className="absolute top-2 left-1/2 z-20 h-5 w-24 -translate-x-1/2 rounded-full bg-[#2a0a0e]" />
         <div className="absolute inset-0 grid place-items-center bg-[#F8F1EA] p-6 text-center text-sm text-[#6E4A47]">Loading {s.names}…</div>
         {near && !paused ? (
-          <iframe
+          <CleanFrame
             ref={frame}
             key={s.slug}
             src={s.live}

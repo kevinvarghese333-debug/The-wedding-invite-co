@@ -1,5 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
+import { Stars } from "@/components/landing/review-line";
 import { listCoupleWords, monthLabel, type CoupleWord } from "@/lib/couples";
+import { translator, type Lang } from "@/lib/i18n/builder";
 
 /* "What our happily married couples say": words marked "On the website" in /admin/couples.
    With four or more, the cards drift slowly to the left in a continuous loop (pausing on hover).
@@ -18,6 +20,12 @@ function Card({ w }: { w: CoupleWord }) {
   const where = [w.place, monthLabel(w.wedding_month)].filter(Boolean).join(" · ");
   return (
     <figure className="flex h-full w-[min(84vw,400px)] flex-none flex-col rounded-2xl bg-white p-6 shadow-[0_1px_2px_rgba(60,10,16,.06),0_12px_30px_rgba(60,10,16,.08)] sm:p-7">
+      {w.stars ? (
+        <p className="mb-3">
+          <Stars value={w.stars} />
+          <span className="sr-only">{w.stars} of 5 stars</span>
+        </p>
+      ) : null}
       {w.title ? <p className="heading text-[22px] leading-snug text-[#4A0F16]">&ldquo;{w.title}&rdquo;</p> : null}
       <blockquote className={`flex-1 text-[15px] leading-[1.65] text-[#5B3B39] ${w.title ? "mt-3" : ""}`}>
         <p className="line-clamp-5">{w.title ? w.quote : <>&ldquo;{w.quote}&rdquo;</>}</p>
@@ -58,7 +66,8 @@ function Row({ words, seconds, offset = false }: { words: CoupleWord[]; seconds:
   );
 }
 
-export function CoupleWords() {
+export function CoupleWords({ lang = "en" }: { lang?: Lang }) {
+  const t = translator(lang);
   let words: CoupleWord[] = [];
   try {
     words = listCoupleWords("published").slice(0, 24);
@@ -74,12 +83,12 @@ export function CoupleWords() {
   const rowB = twoRows ? words.slice(half) : [];
 
   return (
-    <section id="couples" aria-labelledby="couples-h" className="pc-section overflow-hidden py-[clamp(64px,8vw,110px)]" data-motion="off">
+    <section id="couples" aria-labelledby="couples-h" className="pc-section scroll-mt-10 overflow-hidden py-[clamp(64px,8vw,110px)]" data-motion="off">
       <div className="pc-wrap">
         <div className="pc-head">
-          <p className="pc-eyebrow">Happily ever after</p>
+          <p className="pc-eyebrow">{t("rv_label")}</p>
           <h2 id="couples-h">
-            What our happily married <em>couples say.</em>
+            {t("rv_h1")} <em>{t("rv_h2")}</em>
           </h2>
         </div>
       </div>

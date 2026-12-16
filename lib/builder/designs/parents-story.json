@@ -1,0 +1,207 @@
+{
+  "var": "INVITE",
+  "file": "js/config.js",
+  "config": {
+    "couples": {
+      "first": "Basil & Tessa",
+      "second": "Alan & Rhea"
+    },
+    "start": "2027-11-14T10:30:00+05:30",
+    "timezone": "Asia/Kolkata",
+    "place": "Vagamon, Kerala",
+    "music": "",
+    "church": {
+      "picture": "assets/church.webp"
+    },
+    "cover": {
+      "label": "Wedding Invitation",
+      "and": "and",
+      "button": "Tap to open"
+    },
+    "opening": {
+      "label": "Two Weddings · One Day · One Altar"
+    },
+    "invite": {
+      "text": "Together with their families,\nyou are lovingly invited to the wedding of\ntwo couples, joined in holy matrimony\non one blessed morning, at one altar.",
+      "goldWords": "two couples, one blessed morning, one altar"
+    },
+    "parents": {
+      "names": "Mathai Kurian & Rosamma",
+      "home": "Thekkumkara House"
+    },
+    "story": {
+      "label": "Our Story",
+      "title": "Appa & Amma’s Story",
+      "line": "How two parents found two forevers",
+      "chapters": [
+        {
+          "label": "Chapter One",
+          "title": "A parents’ prayer",
+          "text": "Appa and Amma held one quiet wish close to their hearts: to see both their children, Basil and Rhea, settled with the partners God had meant for them.",
+          "photo": ""
+        },
+        {
+          "label": "Chapter Two",
+          "title": "They found Tessa for Basil",
+          "text": "Through family, faith and many conversations, they found Tessa of Mannoor House, and a new family became our own.",
+          "photo": "assets/photos/one-1.webp"
+        },
+        {
+          "label": "Chapter Three",
+          "title": "They found Alan for Rhea",
+          "text": "And then they found Alan of Kaithakuzhi House for their daughter. Two matches, both made with the same love and the same blessing.",
+          "photo": "assets/photos/two-2.webp"
+        },
+        {
+          "label": "Chapter Four",
+          "title": "Many talks, many dates…",
+          "text": "There were family gatherings, cups of tea and calendars full of options. Three families came together, and one idea kept coming back: why not celebrate together?",
+          "photo": ""
+        }
+      ]
+    },
+    "altar": {
+      "title": "One day, one time,\none church",
+      "text": "Both stories meet at the same altar."
+    },
+    "couplesText": {
+      "label": "The Couples",
+      "title": "Together with our families",
+      "quote": "“A brother and a sister, two new beginnings,\none family’s prayer answered twice.”"
+    },
+    "firstCouple": {
+      "label": "The First Couple",
+      "photo": "assets/photos/one-1.webp",
+      "photos": [
+        {
+          "photo": "assets/photos/one-1.webp"
+        },
+        {
+          "photo": "assets/photos/one-2.webp"
+        }
+      ],
+      "people": [
+        {
+          "role": "The Groom",
+          "name": "Basil",
+          "surname": "Mathai",
+          "parents": "Son of Mr. Mathai Kurian & Mrs. Rosamma Mathai",
+          "house": "Thekkumkara House"
+        },
+        {
+          "role": "The Bride",
+          "name": "Tessa",
+          "surname": "Jose",
+          "parents": "Daughter of Mr. Jose Zachariah & Mrs. Beena Jose",
+          "house": "Mannoor House"
+        }
+      ]
+    },
+    "secondCouple": {
+      "label": "The Second Couple",
+      "photo": "assets/photos/two-1.webp",
+      "photos": [
+        {
+          "photo": "assets/photos/two-1.webp"
+        },
+        {
+          "photo": "assets/photos/two-2.webp"
+        }
+      ],
+      "people": [
+        {
+          "role": "The Groom",
+          "name": "Alan",
+          "surname": "Varghese",
+          "parents": "Son of Mr. Varghese Paul & Mrs. Lizy Varghese",
+          "house": "Kaithakuzhi House"
+        },
+        {
+          "role": "The Bride",
+          "name": "Rhea",
+          "surname": "Mathai",
+          "parents": "Daughter of Mr. Mathai Kurian & Mrs. Rosamma Mathai",
+          "house": "Thekkumkara House"
+        }
+      ]
+    },
+    "day": {
+      "label": "Save the Date",
+      "title": "Counting the moments…",
+      "line": "until two weddings become one big celebration",
+      "done": "Today, two stories become one celebration. Thank God!"
+    },
+    "events": [
+      {
+        "name": "Holy Matrimony",
+        "start": "2027-11-14T10:30:00+05:30",
+        "venue": "St. Theresa’s Church",
+        "place": "Vagamon",
+        "map": "https://www.google.com/maps/search/?api=1&query=St+Theresa+Church+Vagamon",
+        "note": "Both couples exchange their vows at one altar."
+      },
+      {
+        "name": "Reception",
+        "start": "2027-11-14T12:30:00+05:30",
+        "venue": "The Parish Hall",
+        "place": "Vagamon",
+        "map": "https://www.google.com/maps/search/?api=1&query=Parish+Hall+Vagamon",
+        "note": "The celebration continues after the ceremony. Come, rejoice with both couples."
+      }
+    ],
+    "moments": {
+      "label": "Moments",
+      "title": "Along the way to forever"
+    },
+    "families": {
+      "label": "With the blessings of",
+      "title": "Our Families",
+      "homes": [
+        {
+          "house": "Mannoor House",
+          "names": "Mr. Jose Zachariah\n& Mrs. Beena Jose",
+          "note": "Parents of Tessa"
+        },
+        {
+          "house": "Thekkumkara House",
+          "names": "Mr. Mathai Kurian\n& Mrs. Rosamma Mathai",
+          "note": "Parents of Basil & Rhea"
+        },
+        {
+          "house": "Kaithakuzhi House",
+          "names": "Mr. Varghese Paul\n& Mrs. Lizy Varghese",
+          "note": "Parents of Alan"
+        }
+      ]
+    },
+    "venue": {
+      "label": "The Venue",
+      "title": "Join us at the altar",
+      "button": "Get Directions",
+      "address": "Idukki, Kerala"
+    },
+    "finale": {
+      "label": "Chapter Five",
+      "title": "Same day. Same time.\nSame church.",
+      "line": "Two couples, one altar,",
+      "blessing": "Appa & Amma’s blessing."
+    },
+    "rsvp": {
+      "label": "Kindly reply",
+      "title": "Will you be there?",
+      "line": "One reply is enough for both our couples.",
+      "yes": "Yes, we’ll come",
+      "no": "Sorry, can’t come",
+      "button": "Send our reply",
+      "thanks": "Thank you. Both our couples can’t wait to see you.",
+      "missed": "Thank you for telling us. Please keep both our couples in your prayers.",
+      "endpoint": ""
+    },
+    "closing": {
+      "text": "Your presence and prayers will make\nour new beginnings complete.",
+      "thanks": "With gratitude to Appa & Amma,\nwho found our forever",
+      "label": "With best compliments from",
+      "from": "Family & Siblings"
+    }
+  }
+}

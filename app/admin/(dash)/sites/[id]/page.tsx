@@ -11,12 +11,14 @@ import { expired, getSite, hasUnpublishedChanges, listRsvps, siteSummary, sugges
 import { ADDONS, linkLimit, parseAddons, parseLinks } from "@/lib/builder/addons";
 import { findDesign } from "@/lib/builder/designs";
 import { editLink, liveUrl, siteDue } from "@/lib/builder/server";
+import { describeCode } from "@/lib/builder/codes";
 import { money } from "@/lib/money";
 import { templateOrDefault } from "@/lib/builder/templates";
 import { setTeamAction } from "@/app/admin/scorecard-actions";
 import { deleteSiteAction, markPaidAction, publishChangesAction, revokeAction, setPlanAction, setSlugAction, setStatusAction } from "@/app/admin/site-actions";
 import { fmtDate, fmtDateTime, fmtPhone } from "@/lib/format";
 import { whatsappHref } from "@/lib/whatsapp";
+import { getAccount } from "@/lib/accounts";
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string; error?: string }> };
 
@@ -38,11 +40,12 @@ export default async function SiteAdminPage({ params, searchParams }: Props) {
   const rows: [string, React.ReactNode][] = [
     ["Design", t.name],
     ["Currency", due.cur],
-    ["First-timer code", s.coupon ? `${s.coupon} (${due.coupon ? `${due.coupon.percent}% off` : "no longer valid"})` : "None"],
+    ["Code", s.coupon ? `${describeCode(s.coupon)}${due.coupon ? "" : ", no longer valid"}` : "None"],
     ["Wedding", d.date ? fmtDate(d.date) : "Not set"],
     ["Contact", s.contact_name || "Not saved"],
     ["WhatsApp", s.phone ? <a key="w" className="underline underline-offset-4" href={`https://wa.me/${s.phone}`} target="_blank" rel="noopener">{fmtPhone(s.phone)}</a> : "Not saved"],
     ["Email", s.email ? <a key="e" className="underline underline-offset-4" href={`mailto:${s.email}`}>{s.email}</a> : "Not saved"],
+    ["Account", getAccount(s.account_id)?.email ?? "Not logged in"],
     ["Started", fmtDateTime(s.created_at)],
     ["Last edited", fmtDateTime(s.updated_at)],
     ["First came from", s.src || "Not known"],

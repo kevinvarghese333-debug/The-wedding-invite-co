@@ -7,7 +7,8 @@ import { upiPayment } from "@/lib/builder/upi";
 import { liveUrl, siteDue } from "@/lib/builder/server";
 import { CUR_COOKIE, currencyFrom } from "@/lib/builder/locale";
 import { createRazorpayOrder, razorpayKeyId, razorpayReady } from "@/lib/builder/razorpay";
-import { onContactSaved } from "@/lib/builder/publish";
+import { completePayment, onContactSaved } from "@/lib/builder/publish";
+import { describeCode, holdCode, useUpCode } from "@/lib/builder/codes";
 import { notifyStudio } from "@/lib/notify";
 import { publicWhatsApp, siteUrl, STUDIO } from "@/lib/config";
 import { money } from "@/lib/money";
@@ -39,7 +40,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   if (Object.keys(errors).length) return json({ ok: false, errors }, 422);
 
   const addons = cleanAddons(body.addons);
-  // The currency the page showed them, and their first-timer code if they have one.
+  // The currency the page showed them, and their code if they have one.
   const cur = currencyFrom(body.currency, (await cookies()).get(CUR_COOKIE)?.value ?? site.currency ?? undefined);
   const due = siteDue(site, { cur, addons, coupon: typeof body.coupon === "string" ? body.coupon : null });
   setSlug(site.id, slug);
@@ -54,7 +55,16 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   const amount = due.net;
   const price = money(amount, cur);
   const extras = addons.map((a) => ADDONS.find((x) => x.id === a)!.title);
-  const what = [extras.length ? `Add-ons: ${extras.join(", ")}.` : "", due.coupon ? `Code ${due.coupon.code} (${due.coupon.percent}% off ${money(due.total, cur)}).` : ""].filter(Boolean).join("\n");
+  const what = [extras.length ? `Add-ons: ${extras.join(", ")}.` : "", due.coupon ? `${describeCode(due.coupon.code)}, off ${money(due.total, cur)}.` : ""].filter(Boolean).join("\n");
+
+  if (due.coupon) holdCode(due.coupon.code, site.id);
+  // A business has paid for all of it: nothing to collect, so it goes live now. The code is taken first, so two
+  // people can't both use it.
+  if (amount <= 0 && due.coupon) {
+    if (!useUpCode(due.coupon.code, site.id)) return json({ ok: false, error: "That code has just been used for another invitation." }, 409);
+    await completePayment(site.id, { amount: 0, ref: due.coupon.code, method: "free", currency: cur });
+    return json({ ok: true, paid: true, url: liveUrl(slug) });
+  }
 
   if (!razorpayReady()) {
     const first = !site.publish_requested_at;

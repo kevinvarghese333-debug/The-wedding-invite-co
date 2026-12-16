@@ -7,6 +7,7 @@ import { STUDIO } from "@/lib/config";
 import { logout } from "@/app/admin/actions";
 import { countPending } from "@/lib/couples";
 import { siteStats } from "@/lib/builder/sites";
+import { openOrders } from "@/lib/builder/business";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: `Leads · ${STUDIO}`, robots: { index: false } };
@@ -15,6 +16,7 @@ export default async function DashLayout({ children }: { children: React.ReactNo
   await requireAdmin();
   const pending = countPending();
   const requested = siteStats().requested;
+  const orders = openOrders();
   return (
     <div className="bg-muted min-h-dvh">
       <header className="bg-card sticky top-0 z-30 border-b">
@@ -34,6 +36,11 @@ export default async function DashLayout({ children }: { children: React.ReactNo
             <Button variant="ghost" size="sm" asChild>
               <Link href="/admin/sites">
                 Builder{requested ? <span className="bg-clay text-clay-foreground ml-1 rounded-full px-1.5 text-xs">{requested}</span> : null}
+              </Link>
+            </Button>
+            <Button variant="ghost" size="sm" asChild>
+              <Link href="/admin/gifts">
+                Gifts{orders ? <span className="bg-clay text-clay-foreground ml-1 rounded-full px-1.5 text-xs">{orders}</span> : null}
               </Link>
             </Button>
             <Button variant="ghost" size="sm" asChild>

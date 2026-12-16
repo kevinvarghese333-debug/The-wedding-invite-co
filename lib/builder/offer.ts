@@ -61,7 +61,7 @@ function newCode() {
   }
 }
 
-export const cleanCode = (v: unknown) => (typeof v === "string" ? v.trim().toUpperCase().replace(/\s+/g, "").slice(0, 16) : "");
+export const cleanCode = (v: unknown) => (typeof v === "string" ? v.trim().toUpperCase().replace(/\s+/g, "").slice(0, 24) : "");
 
 export function getCoupon(code: string): Coupon | undefined {
   if (!/^TWIC-[A-Z0-9]{6}$/.test(code)) return undefined;
@@ -98,16 +98,9 @@ export function usableCoupon(code: unknown, siteId?: string): Coupon | undefined
 }
 
 export function markCouponUsed(code: string, siteId: string) {
-  db().prepare("UPDATE builder_coupons SET used_at = COALESCE(used_at, strftime('%Y-%m-%dT%H:%M:%fZ','now')), site_id = ? WHERE code = ? AND (used_at IS NULL OR site_id = ?)").run(siteId, code, siteId);
+  return db().prepare("UPDATE builder_coupons SET used_at = COALESCE(used_at, strftime('%Y-%m-%dT%H:%M:%fZ','now')), site_id = ? WHERE code = ? AND (used_at IS NULL OR site_id = ?)").run(siteId, code, siteId).changes > 0;
 }
 
 export function listCoupons(limit = 200): Coupon[] {
   return db().prepare("SELECT * FROM builder_coupons ORDER BY created_at DESC LIMIT ?").all(limit) as Coupon[];
-}
-
-/** The code saved in this browser, if it can still be used: for the bar, the design page and the publish page. */
-export async function savedOffer(): Promise<{ code: string; percent: number } | null> {
-  const { cookies } = await import("next/headers");
-  const c = usableCoupon((await cookies()).get(OFFER_COOKIE)?.value);
-  return c ? { code: c.code, percent: c.percent } : null;
 }

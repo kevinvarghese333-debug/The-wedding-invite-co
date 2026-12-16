@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Heart, ImagePlus, Loader2 } from "lucide-react";
+import { Heart, ImagePlus, Loader2, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 export function KindWordsForm() {
   const [status, setStatus] = React.useState<"idle" | "sending" | "done">("idle");
   const [errors, setErrors] = React.useState<Record<string, string>>({});
+  const [stars, setStars] = React.useState(0);
   const [preview, setPreview] = React.useState<string | null>(null);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -54,6 +55,17 @@ export function KindWordsForm() {
           <Input id="kw-month" name="wedding_month" type="month" />
         </div>
       </div>
+      <fieldset>
+        <legend className="text-sm leading-none font-medium">How was it?</legend>
+        <div className="mt-1.5 -ml-2 flex">
+          {[1, 2, 3, 4, 5].map((n) => (
+            <label key={n} className="has-focus-visible:outline-primary grid size-11 cursor-pointer place-items-center rounded-full has-focus-visible:outline-2">
+              <input type="radio" name="stars" value={n} checked={stars === n} onChange={() => setStars(n)} className="sr-only" aria-label={n === 1 ? "1 star" : `${n} stars`} />
+              <Star className={`size-7 stroke-[1.4] transition-colors ${n <= stars ? "fill-[#c79a4b] text-[#c79a4b]" : "text-[#c79a4b]/60"}`} aria-hidden />
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <div className="grid gap-2">
         <Label htmlFor="kw-quote">Your words</Label>
         <Textarea id="kw-quote" name="quote" rows={5} placeholder="Our guests kept telling us..." required aria-invalid={!!errors.quote} />

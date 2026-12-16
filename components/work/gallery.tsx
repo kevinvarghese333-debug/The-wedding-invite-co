@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import { CleanFrame } from "@/components/clean-frame";
 import * as React from "react";
 import { ArrowUpRight, Heart, Maximize2, X } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -99,7 +100,7 @@ export function Gallery({ works, chat }: { works: WorkCard[]; chat: string }) {
             <div className={cn("relative overflow-hidden rounded-[6px] bg-[#f4f2ef]", w.wide ? "aspect-[390/760] sm:aspect-[16/10]" : "aspect-[390/760]")}>
               {live === w.slug ? (
                 <>
-                  <iframe src={w.src} title={`${w.names}: their wedding invitation`} className="size-full border-0" allow="autoplay; fullscreen" />
+                  <CleanFrame src={w.src} title={`${w.names}: their wedding invitation`} className="size-full border-0" allow="autoplay; fullscreen" />
                   <button type="button" onClick={() => { setLive(null); setFull(w); }} className="absolute right-3 bottom-3 grid size-10 cursor-pointer place-items-center rounded-full bg-white text-[#201a17] shadow-[0_4px_14px_rgba(0,0,0,0.22)] hover:bg-[#f4f2ef]" aria-label={`Open ${w.names} full screen`} title="Full screen">
                     <Maximize2 className="size-[17px]" />
                   </button>
@@ -133,8 +134,8 @@ export function Gallery({ works, chat }: { works: WorkCard[]; chat: string }) {
       </ul>
 
       {full ? (
-        <div role="dialog" aria-modal="true" aria-label={`${full.names}'s invitation`} className="fixed inset-0 z-40 flex flex-col bg-white">
-          <iframe src={full.src} title={`${full.names}: their wedding invitation`} className="w-full flex-1 border-0" allow="autoplay; fullscreen" />
+        <div role="dialog" aria-modal="true" aria-label={`${full.names}'s invitation`} className="fixed inset-0 z-40 flex flex-col overflow-hidden bg-white">
+          <CleanFrame src={full.src} title={`${full.names}: their wedding invitation`} className="w-full flex-1 border-0" allow="autoplay; fullscreen" />
           <div className="flex items-center gap-2 border-t border-[#e9e5e1] bg-white px-3 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] sm:px-5">
             <button type="button" autoFocus onClick={close} className="grid size-11 flex-none cursor-pointer place-items-center rounded-full hover:bg-[#f4f2ef]" aria-label="Back to all invitations">
               <X className="size-5" />

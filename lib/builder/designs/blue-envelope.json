@@ -1,0 +1,148 @@
+{
+  "var": "INVITE",
+  "file": "js/config.js",
+  "config": {
+    "bride": {
+      "label": "The Bride",
+      "name": "Leah",
+      "relation": "Daughter of",
+      "parents": "Mr. Cherian Paul & Mrs. Susan Cherian",
+      "home": "Kandathil House, Alappuzha",
+      "photo": "assets/photos/bride.webp"
+    },
+    "groom": {
+      "label": "The Groom",
+      "name": "Mathew",
+      "relation": "Son of",
+      "parents": "Mr. Tom Abraham & Mrs. Lissy Tom",
+      "home": "Puthuparambil House, Changanassery",
+      "photo": "assets/photos/groom.webp"
+    },
+    "start": "2027-08-29T11:30:00+05:30",
+    "timezone": "Asia/Kolkata",
+    "music": "",
+    "opening": {
+      "label": "Engagement invitation",
+      "kicker": "With love & blessings",
+      "message": "You are cordially invited",
+      "hint": "Tap the seal to open"
+    },
+    "hero": {
+      "label": "Together with our families",
+      "line": "A new chapter, written together.",
+      "photo": "assets/photos/platform.webp",
+      "note": "the beginning of our forever",
+      "news": "We’re getting engaged",
+      "scroll": "Unfold our invitation"
+    },
+    "story": {
+      "label": "Every beautiful beginning",
+      "title": "Two hearts.\nOne promise.",
+      "text": "With grateful hearts and the blessings of our families, we begin a new chapter together.",
+      "last": "And we’d love for you to be part of it.",
+      "photo": "assets/photos/ridge.webp"
+    },
+    "couple": {
+      "label": "A little introduction",
+      "title": "The two of us"
+    },
+    "verse": {
+      "label": "With gratitude & grace",
+      "text": "“This is the Lord’s doing;\nit is marvelous in our eyes.”",
+      "from": "Psalm 118:23",
+      "photo": "assets/photos/lakeside.webp"
+    },
+    "doors": {
+      "label": "Come, celebrate with us",
+      "title": "A beautiful beginning",
+      "blessing": "With love & blessings"
+    },
+    "invite": {
+      "label": "An invitation from the heart",
+      "cross": true,
+      "text": "cordially invite you and your family\nto the Engagement Ceremony\nof their daughter",
+      "with": "with",
+      "before": "which will, Deo Volente, be held on",
+      "after": "followed by a reception at"
+    },
+    "celebration": {
+      "label": "Save a place in your heart",
+      "title": "A day to remember"
+    },
+    "events": [
+      {
+        "name": "The engagement",
+        "start": "2027-08-29T11:30:00+05:30",
+        "venue": "St. Raphael’s Church",
+        "place": "Alappuzha",
+        "map": "https://www.google.com/maps/search/?api=1&query=St+Raphael+Church+Alappuzha",
+        "picture": "",
+        "note": ""
+      },
+      {
+        "name": "The reception",
+        "start": "2027-08-29T13:00:00+05:30",
+        "venue": "Lakeview Hall",
+        "place": "Punnamada, Alappuzha",
+        "map": "https://www.google.com/maps/search/?api=1&query=Punnamada+Alappuzha",
+        "picture": "",
+        "note": "Join us after the ceremony."
+      }
+    ],
+    "countdown": {
+      "label": "Every day, a little closer",
+      "title": "Until we say yes.",
+      "line": "We can’t wait to celebrate with you.",
+      "done": "Today, we celebrate a beautiful beginning."
+    },
+    "moments": {
+      "label": "Little moments, lasting memories",
+      "title": "Better, together.",
+      "line": "A few smiles from our journey.",
+      "photos": [
+        {
+          "photo": "assets/photos/tea.webp",
+          "caption": "The everyday kind of happiness"
+        },
+        {
+          "photo": "assets/photos/lane.webp",
+          "caption": "Side by side"
+        },
+        {
+          "photo": "assets/photos/boat.webp",
+          "caption": "The slow way home"
+        },
+        {
+          "photo": "assets/photos/lantern.webp",
+          "caption": "A wish, sent up together"
+        },
+        {
+          "photo": "assets/photos/platform.webp",
+          "caption": "We nearly missed this train"
+        },
+        {
+          "photo": "assets/photos/hands.webp",
+          "caption": "A beautiful beginning"
+        }
+      ]
+    },
+    "rsvp": {
+      "label": "Kindly reply",
+      "title": "Will you be there?",
+      "line": "A short reply helps our families plan the day.",
+      "yes": "Happily, yes",
+      "no": "Sorry, can’t come",
+      "button": "Send our reply",
+      "thanks": "Thank you. We can’t wait to see you.",
+      "missed": "Thank you for telling us. You will be missed.",
+      "endpoint": ""
+    },
+    "closing": {
+      "label": "Your presence is our joy",
+      "title": "Come for the promise.\nStay for the memories.",
+      "text": "With love and prayers,\nboth our families",
+      "sharing": "Sharing the happiness",
+      "from": "Anu & Cyril"
+    }
+  }
+}

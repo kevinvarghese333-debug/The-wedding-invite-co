@@ -6,6 +6,7 @@ import { useLocale, useT } from "@/components/builder/base";
 import { AddonPicker } from "@/components/builder/funnel";
 import { PriceTag } from "@/components/builder/price-tag";
 import type { Prices } from "@/lib/builder/addons";
+import type { CodeInfo } from "@/lib/money";
 
 /* The right-hand side of a design's page, inside its "Create" form: one price that covers every function,
    what's included (passed in as children), the extras and the big button. */
@@ -16,7 +17,7 @@ export function DesignOrder({
   children,
 }: {
   prices: Prices;
-  coupon: { code: string; percent: number } | null;
+  coupon: CodeInfo | null;
   payLine: string;
   children: React.ReactNode;
 }) {
@@ -45,7 +46,8 @@ export function DesignOrder({
       </div>
 
       <div className="grid gap-3">
-        <button type="submit" className="at-btn min-h-[3.75rem] w-full text-[13px]">
+        <p className="text-center text-[15px] text-balance">{t("not_today")}</p>
+        <button type="submit" data-main-cta className="at-btn min-h-[3.75rem] w-full text-[13px]">
           {t("create")} <ArrowRight aria-hidden />
         </button>
         <p className="text-muted-foreground flex items-center justify-center gap-2 text-center text-[13px]">

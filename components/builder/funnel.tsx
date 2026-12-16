@@ -5,11 +5,11 @@ import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLocale, useT } from "@/components/builder/base";
 import { OFFERED, isOffered, totalFor, type AddonId, type Prices } from "@/lib/builder/addons";
-import { afterCoupon, money } from "@/lib/money";
+import { applyCode, money, type CodeInfo } from "@/lib/money";
 import type { Key } from "@/lib/i18n/builder";
 
 /* The add-ons as checkable rows, with the total. Hidden inputs carry the choice in a form.
-   With a first-timer code, the total shows what's left after it. */
+   With a code, the total shows what's left after it. */
 export function AddonPicker({
   prices,
   initial = [],
@@ -21,7 +21,7 @@ export function AddonPicker({
   initial?: AddonId[];
   onChange?: (a: AddonId[]) => void;
   mode: "design" | "publish";
-  coupon?: { code: string; percent: number } | null;
+  coupon?: CodeInfo | null;
 }) {
   const t = useT();
   const { lang } = useLocale();
@@ -33,7 +33,7 @@ export function AddonPicker({
     onChange?.(next);
   };
   const total = totalFor(prices, picked);
-  const net = coupon ? afterCoupon(total, coupon.percent, prices.cur) : total;
+  const net = coupon ? applyCode(total, coupon, prices.cur) : total;
   return (
     <div className="grid gap-2">
       {OFFERED.map((a) => {

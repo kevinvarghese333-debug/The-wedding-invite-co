@@ -142,4 +142,7 @@ export function money(n: number | null | undefined, c: Currency = "INR", lang = 
 
 /* ---------- the first-timer offer ---------- */
 export const FIRST_OFFER_PERCENT = 10;
+/** A code as the pages see it: a percentage off the whole order or, from a business, an amount already paid. */
+export type CodeInfo = { code: string; percent: number; value?: number; from?: string };
+export const applyCode = (total: number, c: Pick<CodeInfo, "percent" | "value">, cur: Currency) => (c.value != null ? roundAmount(Math.max(0, total - c.value), cur) : afterCoupon(total, c.percent, cur));
 export const afterCoupon = (total: number, percent: number, c: Currency) => roundAmount(total * (1 - percent / 100), c);

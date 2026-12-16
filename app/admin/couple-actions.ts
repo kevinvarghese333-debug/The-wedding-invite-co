@@ -3,12 +3,13 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
-import { createCoupleWord, deleteCoupleWord, deletePhoto, getCoupleWord, listCoupleWords, savePhoto, updateCoupleWord, COUPLE_STATUSES, type CoupleWord } from "@/lib/couples";
+import { createCoupleWord, deleteCoupleWord, deletePhoto, getCoupleWord, listCoupleWords, savePhoto, starsFrom, updateCoupleWord, COUPLE_STATUSES, type CoupleWord } from "@/lib/couples";
 
 const str = (fd: FormData, k: string, max: number) => String(fd.get(k) || "").trim().slice(0, max);
 const month = (v: string) => (/^\d{4}-\d{2}$/.test(v) ? v : null);
 const back = (q = "") => {
   revalidatePath("/");
+  revalidatePath("/build");
   revalidatePath("/admin/couples");
   redirect(`/admin/couples${q}`);
 };
@@ -34,6 +35,7 @@ export async function addCoupleWord(fd: FormData) {
     place: str(fd, "place", 80),
     wedding_month: month(str(fd, "wedding_month", 7)),
     photo,
+    stars: starsFrom(fd.get("stars")),
     status: fd.get("publish") === "yes" ? "published" : "hidden",
     source: "admin",
   });
@@ -51,6 +53,7 @@ export async function editCoupleWord(fd: FormData) {
     quote: str(fd, "quote", 900) || w!.quote,
     place: str(fd, "place", 80) || null,
     wedding_month: month(str(fd, "wedding_month", 7)),
+    stars: starsFrom(fd.get("stars")),
   };
   const file = fd.get("photo");
   if (file instanceof File && file.size > 0) {

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Wedding Invite Co.</title>
+<meta name="theme-color" content="#F3F9FD">
+<link rel="preload" href="assets/fonts/tangerine-0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" href="assets/opening-envelope.webp"><link rel="preload" as="image" href="assets/gold-seal.webp">
+<link rel="stylesheet" href="invitation.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"></div>
+<noscript><style>.gate{display:none}</style></noscript>
+<div id="gate" class="gate ceremonial-gate" role="dialog" aria-label="Open the invitation">
+<div class="stationery-backdrop" aria-hidden="true"></div>
+<div class="ceremonial-content">
+<div class="gate-heading"><p class="eyebrow gate-top" data-t="opening.label"></p><h1 data-pair data-fit></h1><p class="gate-date" data-t="@date"></p></div>
+<div class="letter-stage">
+<button id="openInvite" class="stationery-open" aria-label="Break the wax seal to open the invitation">
+<span class="paper-invitation" aria-hidden="true"><span class="paper-kicker" data-t="opening.kicker"></span><span class="paper-names" data-pair data-fit></span><span class="paper-date" data-t="@date"></span><span class="paper-message" data-t="opening.message"></span></span>
+<img class="envelope-base" src="assets/opening-envelope.webp" alt="A blue invitation envelope with gold edges" width="1280" height="853" fetchpriority="high" decoding="async">
+<img class="envelope-flap" src="assets/opening-envelope.webp" alt="" aria-hidden="true" width="1280" height="853" decoding="async">
+<span class="wax-seal" aria-hidden="true"><img src="assets/gold-seal.webp" alt="" width="512" height="505" decoding="async"><span class="wax-letters" data-initials></span></span>
+</button>
+</div>
+<div class="gate-caption"><p data-t="opening.hint"></p><button id="quietOpen" class="text-button">Open without music</button></div>
+</div>
+</div>
+<header class="site-nav"><a class="monogram" href="#home" aria-label="Back to the top" data-initials></a><nav aria-label="Invitation"><a href="#invitation">The invitation</a><a href="#celebration">When &amp; where</a><a href="#moments">Our moments</a><a href="#rsvp">RSVP</a></nav><span class="nav-date" data-t="@dots"></span></header>
+<main id="main">
+<section class="hero" id="home">
+<div class="hero-heading"><p class="eyebrow" data-t="hero.label"></p><h2 data-pair data-fit></h2><p class="hero-sub" data-t="hero.line"></p></div>
+<div class="hero-photo-wrap"><div class="arch-outline"></div><div class="hero-photo"><img data-img="hero.photo" data-alt="pair" fetchpriority="high" decoding="async"></div><img class="hero-floral floral" src="assets/botanical.svg" alt="" decoding="async"><span class="photo-note" data-t="hero.note"></span></div>
+<div class="hero-foot"><p data-t="hero.news"></p><div class="date-line"><span></span><b data-t="@day"></b><span></span></div><p data-t="@where"></p><a class="scroll-cue" href="#beginning"><span data-t="hero.scroll"></span><i></i></a></div>
+</section>
+<section class="beginning" id="beginning"><div class="beginning-sticky"><div class="story-photo"><img data-img="story.photo" data-alt="pair" loading="lazy" decoding="async"></div><div class="story-copy"><p class="eyebrow reveal" data-t="story.label"></p><h2 class="reveal" data-em="story.title"></h2><p class="reveal" data-t="story.text"></p><div class="little-flower reveal" aria-hidden="true">✳</div><p class="story-last reveal" data-t="story.last"></p></div></div></section>
+<section class="couple section-pad" id="couple"><div class="section-heading reveal"><p class="eyebrow" data-t="couple.label"></p><h2 data-t="couple.title"></h2></div><div class="portrait-pair"><figure class="portrait bride reveal"><div class="portrait-image"><img data-img="bride.photo" data-alt="bride.name" loading="lazy" decoding="async"></div><figcaption><span class="eyebrow" data-t="bride.label"></span><h3 data-t="bride.name" data-fit></h3><p data-family="bride"></p><p class="home" data-t="bride.home"></p></figcaption></figure><span class="pair-amp" aria-hidden="true">&amp;</span><figure class="portrait groom reveal"><div class="portrait-image"><img data-img="groom.photo" data-alt="groom.name" loading="lazy" decoding="async"></div><figcaption><span class="eyebrow" data-t="groom.label"></span><h3 data-t="groom.name" data-fit></h3><p data-family="groom"></p><p class="home" data-t="groom.home"></p></figcaption></figure></div></section>
+<section class="promise"><img data-img="verse.photo" loading="lazy" decoding="async"><div class="promise-wash"></div><div class="promise-text reveal"><span class="eyebrow" data-t="verse.label"></span><blockquote data-t="verse.text"></blockquote><p data-t="verse.from"></p></div></section>
+<section class="portal" id="door" aria-labelledby="portalTitle">
+<svg class="portal-clips" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs>
+<clipPath id="portal-opening-clip" clipPathUnits="objectBoundingBox"><path d="M.22 .3445H.795V.899H.22Z"/></clipPath>
+<clipPath id="portal-left-clip" clipPathUnits="objectBoundingBox"><path d="M.22 .3445H.504V.899H.22Z"/></clipPath>
+<clipPath id="portal-right-clip" clipPathUnits="objectBoundingBox"><path d="M.504 .3445H.795V.899H.504Z"/></clipPath>
+<clipPath id="portal-frame-clip" clipPathUnits="objectBoundingBox"><path clip-rule="evenodd" d="M0 0H1V1H0Z M.22 .3445H.795V.899H.22Z"/></clipPath>
+</defs></svg>
+<div class="portal-pin">
+<div class="portal-heading"><p class="eyebrow" data-t="doors.label"></p><h2 id="portalTitle" data-t="doors.title" data-fit></h2></div>
+<div class="portal-scene" role="img" aria-label="Blue double doors beneath flowering vines">
+<div class="portal-light"></div><div class="portal-inside" aria-hidden="true"><span class="portal-monogram" data-initials="plain"></span><span class="portal-blessing" data-t="doors.blessing"></span></div>
+<div class="portal-leaf portal-left"><img src="assets/flowering-vine-door.webp" alt="" width="736" height="1288" loading="lazy" decoding="async"></div>
+<div class="portal-leaf portal-right"><img src="assets/flowering-vine-door.webp" alt="" width="736" height="1288" loading="lazy" decoding="async"></div>
+<div class="portal-frame"><img src="assets/flowering-vine-door.webp" alt="" width="736" height="1288" loading="lazy" decoding="async"></div>
+</div>
+<div class="portal-controls"><p>Scroll to open the doors, or</p><button type="button" class="portal-open">Open the doors</button></div>
+<div class="portal-wash" aria-hidden="true"></div>
+</div>
+</section>
+<section class="invitation section-pad" id="invitation"><img class="invite-floral floral" src="assets/botanical.svg" alt="" decoding="async"><div class="invite-content reveal"><p class="eyebrow" data-t="invite.label"></p><div class="tiny-cross" id="cross" aria-hidden="true">✝</div><p class="hosts" data-t="bride.parents"></p><p class="home" data-t="bride.home"></p><p class="invitation-lead" data-t="invite.text"></p><h2 data-t="bride.name" data-fit></h2><p class="with" data-t="invite.with"></p><h2 data-t="groom.name" data-fit></h2><p class="groom-parents" data-family="groom" data-home="1"></p><p class="deo" data-t="invite.before"></p><p class="invite-date" data-t="@date"></p><p id="inviteWhere"></p><div class="ornament" aria-hidden="true"><span></span>❧<span></span></div><p class="reception-intro" data-t="invite.after"></p><p class="reception-venue" id="inviteNext"></p></div></section>
+<section class="celebration section-pad" id="celebration"><div class="section-heading reveal"><p class="eyebrow" data-t="celebration.label"></p><h2 data-t="celebration.title"></h2><p data-t="@day"></p></div><div class="event-scenes" id="events"></div><button type="button" class="calendar-button event-calendar" id="save">Add to your calendar</button></section>
+<section class="countdown"><div class="reveal"><p class="eyebrow" data-t="countdown.label"></p><h2 data-em="countdown.title"></h2><div class="countdown-clock" role="timer" aria-label="Time until the celebration"><div><b id="days">00</b><span>Days</span></div><i>:</i><div><b id="hours">00</b><span>Hours</span></div><i>:</i><div><b id="minutes">00</b><span>Minutes</span></div><i>:</i><div><b id="seconds">00</b><span>Seconds</span></div></div><p id="countdownCaption" data-t="countdown.line"></p></div></section>
+<section class="moments section-pad" id="moments"><div class="section-heading reveal"><p class="eyebrow" data-t="moments.label"></p><h2 data-t="moments.title"></h2><p data-t="moments.line"></p></div><div class="gallery" id="gallery"></div><p class="gallery-hint">Tap a photograph to take a closer look</p></section>
+<section class="rsvp section-pad" id="rsvp"><img class="rsvp-floral floral" src="assets/botanical.svg" alt="" decoding="async"><div class="section-heading reveal"><p class="eyebrow" data-t="rsvp.label"></p><h2 data-t="rsvp.title"></h2><p data-t="rsvp.line"></p></div><div class="rsvp-form" id="reply"></div></section>
+<section class="closing"><img class="closing-floral floral" src="assets/botanical.svg" alt="" decoding="async"><div class="closing-content reveal"><p class="eyebrow" data-t="closing.label"></p><h2 data-em="closing.title"></h2><p data-t="closing.text"></p><div class="closing-monogram" data-initials></div><p class="sharing" id="sharing"></p><a class="line-link" href="#home">Back to the beginning</a></div></section>
+</main>
+<footer><span id="footLine"></span><span class="credit"><img src="assets/twic-seal.webp" alt="" loading="lazy" decoding="async"><span>Made with love by The Wedding Invite Co.</span></span></footer>
+<button class="music-button" id="musicButton" aria-label="Play background music" aria-pressed="false" hidden><span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="musicLabel">Sound off</span></button>
+<audio id="music" preload="none" loop></audio>
+<dialog id="lightbox" aria-label="Photo gallery"><button id="closePhoto" class="lightbox-close" aria-label="Close photograph">×</button><button id="previousPhoto" class="lightbox-nav previous" aria-label="Previous photograph">‹</button><figure><div class="lightbox-media"><img id="fullPhoto" alt=""></div><figcaption id="photoCaption"></figcaption></figure><button id="nextPhoto" class="lightbox-nav next" aria-label="Next photograph">›</button><p id="photoCount" class="photo-count"></p></dialog>
+<script src="js/config.js"></script>
+<script src="js/reply.js"></script>
+<script src="js/content.js"></script>
+<script src="js/app.js"></script>
+<script src="js/door.js"></script>
+<script src="js/motion.js"></script>
+</body></html>

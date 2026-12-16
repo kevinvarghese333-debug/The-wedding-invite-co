@@ -245,6 +245,9 @@ function fillTokens(out: string, design: Design, config: Config) {
     .replace(/__WIC_([A-Z0-9_]+)__/g, (m, k) => (k in vals ? safeName(vals[k]) : ""));
 }
 
+/** Invitations scroll without a visible scroll bar: in the phone previews it was a white strip down the side. */
+export const NO_BAR = "<style>html,body{scrollbar-width:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important}</style>";
+
 export function renderStudio(design: Design, html: string, config: Config, o: StudioOpts) {
   let c = config;
   if (design.endpoint) c = setPath(c, design.endpoint, o.mode === "live" && o.rsvpUrl ? o.rsvpUrl : "");
@@ -255,6 +258,7 @@ export function renderStudio(design: Design, html: string, config: Config, o: St
 
   const head = [
     `<base href="${designBase(design.id)}">`,
+    NO_BAR,
     `<title>${h(o.title)}</title>`,
     `<meta name="robots" content="noindex, nofollow">`,
     `<meta name="description" content="${h(o.description)}">`,

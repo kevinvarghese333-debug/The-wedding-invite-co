@@ -36,6 +36,15 @@ function Fields({ w }: { w?: CoupleWord }) {
           <Input id={`${k}-month`} name="wedding_month" type="month" defaultValue={w?.wedding_month ?? ""} />
         </div>
       </div>
+      <div className="grid gap-2 sm:max-w-56">
+        <Label htmlFor={`${k}-stars`}>Stars</Label>
+        <select id={`${k}-stars`} name="stars" defaultValue={w?.stars ?? ""} className="border-input bg-background h-9 rounded-md border px-3 text-sm">
+          <option value="">They didn&apos;t give any</option>
+          {[5, 4, 3, 2, 1].map((n) => (
+            <option key={n} value={n}>{n} {n === 1 ? "star" : "stars"}</option>
+          ))}
+        </select>
+      </div>
       <div className="grid gap-2">
         <Label htmlFor={`${k}-title`}>Headline (optional)</Label>
         <Input id={`${k}-title`} name="title" defaultValue={w?.title ?? ""} placeholder="Dad sent it to everyone. Twice." />
@@ -123,6 +132,7 @@ export default async function CouplesPage({ searchParams }: { searchParams: Prom
                   <p className="font-semibold">{w.names}</p>
                   <Badge variant={STATUS[w.status].variant}>{STATUS[w.status].label}</Badge>
                   <Badge variant="outline">{w.source === "couple" ? "Sent by the couple" : "Added by you"}</Badge>
+                  {w.stars ? <Badge variant="outline">{w.stars} of 5 stars</Badge> : null}
                 </div>
                 <p className="text-muted-foreground mt-0.5 text-sm">
                   {[w.place, monthLabel(w.wedding_month)].filter(Boolean).join(" · ") || "No place or date"} · received {fmtDate(w.created_at)}

@@ -12,11 +12,10 @@ export function upiAccount() {
   return /^[a-zA-Z0-9._-]{2,256}@[a-zA-Z][a-zA-Z0-9.-]{1,64}$/.test(id) ? { id, name } : null;
 }
 
-/** The UPI payment for one invitation, or null when no UPI ID is set. */
-export async function upiPayment(amount: number, siteId: string): Promise<Upi | null> {
+/** The UPI payment for one invitation (or, with its own note, anything else), or null when no UPI ID is set. */
+export async function upiPayment(amount: number, siteId: string, note = `Invitation ${siteId}`): Promise<Upi | null> {
   const acct = upiAccount();
   if (!acct) return null;
-  const note = `Invitation ${siteId}`;
   // pa stays as typed (its characters are checked above): UPI apps expect a literal "@" there.
   const uri = `upi://pay?pa=${acct.id}&pn=${encodeURIComponent(acct.name || "The Wedding Invite Co")}&am=${amount.toFixed(2)}&cu=INR&tn=${encodeURIComponent(note)}`;
   const qr = await QRCode.toString(uri, { type: "svg", margin: 1, errorCorrectionLevel: "M", color: { dark: "#2a0a0e", light: "#ffffff" } });

@@ -19,6 +19,7 @@ export type CoupleWord = {
   source: "admin" | "couple";
   contact: string | null; // phone or email from the couple, never shown publicly
   sort: number;
+  stars: number | null; // 1 to 5, when the couple gave any
 };
 
 export const COUPLE_STATUSES = ["pending", "published", "hidden"] as const;
@@ -46,6 +47,7 @@ function db() {
     ready = true;
     const cols = (d.prepare("PRAGMA table_info(couple_words)").all() as { name: string }[]).map((c) => c.name);
     if (!cols.includes("title")) d.exec("ALTER TABLE couple_words ADD COLUMN title TEXT");
+    if (!cols.includes("stars")) d.exec("ALTER TABLE couple_words ADD COLUMN stars INTEGER");
     // First words on the site: from the couple whose invitation started it all. Added once; deleting it in admin keeps it gone.
     if (!getSettings().seed_keerthy) {
       d.prepare("INSERT INTO couple_words (names, place, wedding_month, quote, status, source) VALUES (?, ?, ?, ?, 'published', 'admin')").run(
@@ -193,18 +195,27 @@ export function getCoupleWord(id: number) {
   return db().prepare("SELECT * FROM couple_words WHERE id = ?").get(id) as CoupleWord | undefined;
 }
 
+/** What's on the website, and the stars couples gave with their words. */
+export function coupleRating() {
+  const r = db().prepare("SELECT COUNT(*) AS published, COUNT(stars) AS rated, AVG(stars) AS average FROM couple_words WHERE status = 'published'").get() as { published: number; rated: number; average: number | null };
+  return { published: r.published, rated: r.rated, average: r.average ?? 0 };
+}
+
+/** 1 to 5, or null for anything else. */
+export const starsFrom = (v: unknown) => (/^[1-5]$/.test(String(v ?? "")) ? Number(v) : null);
+
 export function countPending() {
   return (db().prepare("SELECT COUNT(*) AS n FROM couple_words WHERE status = 'pending'").get() as { n: number }).n;
 }
 
-export function createCoupleWord(w: Pick<CoupleWord, "names" | "quote" | "status" | "source"> & Partial<Pick<CoupleWord, "title" | "place" | "wedding_month" | "photo" | "contact">>) {
+export function createCoupleWord(w: Pick<CoupleWord, "names" | "quote" | "status" | "source"> & Partial<Pick<CoupleWord, "title" | "place" | "wedding_month" | "photo" | "contact" | "stars">>) {
   const r = db()
-    .prepare("INSERT INTO couple_words (names, title, place, wedding_month, quote, photo, status, source, contact) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)")
-    .run(w.names, w.title || null, w.place || null, w.wedding_month || null, w.quote, w.photo || null, w.status, w.source, w.contact || null);
+    .prepare("INSERT INTO couple_words (names, title, place, wedding_month, quote, photo, status, source, contact, stars) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+    .run(w.names, w.title || null, w.place || null, w.wedding_month || null, w.quote, w.photo || null, w.status, w.source, w.contact || null, w.stars || null);
   return Number(r.lastInsertRowid);
 }
 
-export function updateCoupleWord(id: number, w: Partial<Pick<CoupleWord, "names" | "title" | "place" | "wedding_month" | "quote" | "photo" | "status" | "sort">>) {
+export function updateCoupleWord(id: number, w: Partial<Pick<CoupleWord, "names" | "title" | "place" | "wedding_month" | "quote" | "photo" | "status" | "sort" | "stars">>) {
   const keys = Object.keys(w).filter((k) => (w as Record<string, unknown>)[k] !== undefined);
   if (!keys.length) return;
   db()

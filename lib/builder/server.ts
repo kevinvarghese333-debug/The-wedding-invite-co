@@ -4,14 +4,17 @@ import fs from "node:fs";
 import path from "node:path";
 import { cookies, headers } from "next/headers";
 import { isAdmin } from "@/lib/auth";
+import { TEAM_COOKIE } from "@/lib/analytics";
+import { currentAccount, type Account } from "@/lib/accounts";
 import { builderUrl, publicWhatsApp, siteUrl } from "@/lib/config";
 import { ADDONS, parseAddons, totalFor, type AddonId, type Prices } from "@/lib/builder/addons";
-import { usableCoupon } from "@/lib/builder/offer";
-import { DEFAULT_PRICES, afterCoupon, isCurrency, parsePriceLines, type Currency, type PriceRow } from "@/lib/money";
+import { OFFER_COOKIE } from "@/lib/builder/offer";
+import { usableCode } from "@/lib/builder/codes";
+import { DEFAULT_PRICES, applyCode, isCurrency, parsePriceLines, type CodeInfo, type Currency, type PriceRow } from "@/lib/money";
 import { getLang } from "@/lib/builder/locale";
 import { getSettings } from "@/lib/settings";
 import { BUILT_IN, trackSrc, type Track } from "@/lib/builder/music";
-import { listByIds, listLibraryTracks, siteData, siteSummary, studioConfig, liveData, type Site } from "@/lib/builder/sites";
+import { listByAccount, listByIds, listLibraryTracks, setAccount, siteData, siteSummary, studioConfig, liveData, type Site } from "@/lib/builder/sites";
 import { findDesign, designThumb } from "@/lib/builder/designs";
 import { greetingBanner, onlyEvents, renderStudio, studioEvents } from "@/lib/builder/studio";
 import type { GuestLink } from "@/lib/builder/addons";
@@ -22,8 +25,9 @@ import type { InviteData } from "@/lib/builder/types";
 import { withWatermark } from "@/lib/builder/watermark";
 
 /* ---------- ownership ----------
-   No accounts: whoever holds a site's edit link may edit it. The link carries an HMAC of the site id,
-   so nothing secret is stored in the database, and Admin can revoke old links by bumping token_v. */
+   No account needed: whoever holds a site's edit link may edit it. The link carries an HMAC of the site id,
+   so nothing secret is stored in the database, and Admin can revoke old links by bumping token_v.
+   Someone logged in may also edit the designs in their account (lib/accounts.ts), on any device. */
 const COOKIE = (id: string) => `wicb_${id}`;
 const YEAR = 365 * 24 * 60 * 60;
 
@@ -49,8 +53,13 @@ export function tokenOk(s: Pick<Site, "id" | "token_v">, token: string | undefin
 
 export async function ownsSite(s: Site) {
   const jar = await cookies();
-  return tokenOk(s, jar.get(COOKIE(s.id))?.value);
+  if (tokenOk(s, jar.get(COOKIE(s.id))?.value)) return true;
+  const a = await currentAccount();
+  return !!a && belongsTo(s, a);
 }
+
+/** Made while logged in to this account, or saved with its email (which they've proved is theirs). */
+const belongsTo = (s: Site, a: Account) => s.account_id === a.id || (!!s.email && s.email.toLowerCase() === a.email);
 
 /** The couple who made it, or the studio. */
 export async function canEdit(s: Site) {
@@ -75,7 +84,26 @@ export async function cookieSiteIds() {
 export async function mySites() {
   const jar = await cookies();
   const ids = await cookieSiteIds();
-  return listByIds(ids).filter((s) => tokenOk(s, jar.get(COOKIE(s.id))?.value));
+  const here = listByIds(ids).filter((s) => tokenOk(s, jar.get(COOKIE(s.id))?.value));
+  const a = await currentAccount();
+  if (!a) return here;
+  const theirs = listByAccount(a);
+  const seen = new Set(theirs.map((s) => s.id));
+  return [...theirs, ...here.filter((s) => !seen.has(s.id))].sort((x, y) => y.updated_at.localeCompare(x.updated_at));
+}
+
+/** On logging in: the designs already made on this phone or computer join their account. Our own devices hold couples'
+    edit links, so nothing is moved there. */
+export async function keepDrafts(a: Account) {
+  const jar = await cookies();
+  if (jar.get(TEAM_COOKIE)?.value === "1" || (await isAdmin())) return;
+  for (const s of listByIds(await cookieSiteIds())) if (tokenOk(s, jar.get(COOKIE(s.id))?.value)) setAccount(s.id, a.id);
+}
+
+/** On logging out: this browser forgets the designs that are safe in the account, in case the computer is shared. */
+export async function forgetDrafts(a: Account) {
+  const jar = await cookies();
+  for (const s of listByIds(await cookieSiteIds())) if (belongsTo(s, a)) jar.delete(COOKIE(s.id));
 }
 
 /** The magic link we email: opens the editor on any device. */
@@ -157,15 +185,21 @@ export function prices(template?: string, cur: Currency = "INR"): Prices {
 }
 
 /** What publishing a site costs: in the currency they chose at checkout (or the one given),
-    with its add-ons and first-timer code. `net` is what to charge. */
+    with its add-ons and their code, if they have one. `net` is what to charge. */
 export function siteDue(s: Site, o: { cur?: Currency; addons?: AddonId[]; coupon?: string | null } = {}) {
   const cur: Currency = o.cur ?? (isCurrency(s.currency) ? s.currency : "INR");
   const pr = prices(s.template, cur);
   const addons = o.addons ?? parseAddons(s.addons);
   const total = totalFor(pr, addons);
-  const c = usableCoupon(o.coupon !== undefined ? o.coupon : s.coupon, s.id);
-  const net = c ? afterCoupon(total, c.percent, cur) : total;
-  return { cur, prices: pr, addons, total, net, coupon: c ? { code: c.code, percent: c.percent } : null };
+  const c = usableCode(o.coupon !== undefined ? o.coupon : s.coupon, s.id, pr.base, priceRow(cur));
+  const net = c ? applyCode(total, c, cur) : total;
+  return { cur, prices: pr, addons, total, net, coupon: c ?? null };
+}
+
+/** The code saved in this browser, if it can still be used: for the bar, the design page and the gift boxes. */
+export async function savedCode(cur: Currency, template?: string): Promise<CodeInfo | null> {
+  const code = (await cookies()).get(OFFER_COOKIE)?.value;
+  return (code && usableCode(code, undefined, prices(template, cur).base, priceRow(cur))) || null;
 }
 
 export type Support = { phone: string; hours: string; email: string; call: string };

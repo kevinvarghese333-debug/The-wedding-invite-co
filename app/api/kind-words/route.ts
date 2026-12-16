@@ -1,6 +1,6 @@
 import { after } from "next/server";
 import { rateLimited } from "@/lib/auth";
-import { createCoupleWord, savePhoto } from "@/lib/couples";
+import { createCoupleWord, savePhoto, starsFrom } from "@/lib/couples";
 import { sendWhatsApp } from "@/lib/notify";
 import { siteUrl } from "@/lib/config";
 
@@ -29,6 +29,7 @@ export async function POST(req: Request) {
   const place = clean(fd.get("place"), 80);
   const month = clean(fd.get("wedding_month"), 7);
   const contact = clean(fd.get("contact"), 120);
+  const stars = starsFrom(fd.get("stars"));
   const consent = fd.get("consent") === "yes";
 
   const errors: Record<string, string> = {};
@@ -47,9 +48,9 @@ export async function POST(req: Request) {
     }
   }
 
-  const id = createCoupleWord({ names, quote, place, wedding_month: /^\d{4}-\d{2}$/.test(month) ? month : null, photo, contact, status: "pending", source: "couple" });
+  const id = createCoupleWord({ names, quote, place, wedding_month: /^\d{4}-\d{2}$/.test(month) ? month : null, photo, contact, stars, status: "pending", source: "couple" });
   after(async () => {
-    await sendWhatsApp(`💌 ${names} sent kind words for the website:\n\n"${quote.slice(0, 300)}"\n\nApprove it here: ${siteUrl()}/admin/couples#w${id}`).catch(() => {});
+    await sendWhatsApp(`💌 ${names} sent kind words for the website${stars ? ` (${stars} of 5 stars)` : ""}:\n\n"${quote.slice(0, 300)}"\n\nApprove it here: ${siteUrl()}/admin/couples#w${id}`).catch(() => {});
   });
   return Response.json({ ok: true });
 }

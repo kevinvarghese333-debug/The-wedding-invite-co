@@ -9,7 +9,7 @@ import { editLink, liveUrl } from "@/lib/builder/server";
 import { templateOrDefault } from "@/lib/builder/templates";
 import { findDesign } from "@/lib/builder/designs";
 import { INR_PER, isCurrency, money, type Currency } from "@/lib/money";
-import { markCouponUsed } from "@/lib/builder/offer";
+import { describeCode, useUpCode } from "@/lib/builder/codes";
 import { ADDONS, parseAddons } from "@/lib/builder/addons";
 
 const adminLink = (s: Site) => `${siteUrl()}/admin/sites/${s.id}`;
@@ -55,8 +55,8 @@ export async function completePayment(siteId: string, p: { amount: number; ref: 
   const cur: Currency = isCurrency(p.currency) ? p.currency : isCurrency(before.currency) ? before.currency : "INR";
   const s = markPaid(siteId, { amount: p.amount, ref: p.ref, method: p.method, currency: cur });
   if (!s || before.paid_at) return s;
-  if (s.coupon) markCouponUsed(s.coupon, s.id);
-  const paid = money(p.amount, cur);
+  const codeOk = !s.coupon || useUpCode(s.coupon, s.id);
+  const paid = p.amount ? money(p.amount, cur) : "with a gift code";
   const d = siteSummary(s);
   const url = s.slug ? liveUrl(s.slug) : "";
   const bought = parseAddons(s.addons);
@@ -78,7 +78,7 @@ export async function completePayment(siteId: string, p: { amount: number; ref: 
     bought.includes("custom") ? "We'll message you on WhatsApp to plan how we customise your invitation." : "",
     bought.includes("build") ? "We'll message you on WhatsApp to collect your details and photos, and build it for you." : "",
   ].filter(Boolean);
-  const extraLines = [s.coupon ? `First-timer code: ${s.coupon}` : "", cur !== "INR" ? `About ₹${Math.round(p.amount * INR_PER[cur]).toLocaleString("en-IN")}` : ""].filter(Boolean);
+  const extraLines = [s.coupon ? describeCode(s.coupon) : "", codeOk ? "" : "CHECK: this code had already been used for another invitation.", cur !== "INR" ? `About ₹${Math.round(p.amount * INR_PER[cur]).toLocaleString("en-IN")}` : ""].filter(Boolean);
   if (s.lead_id && getLead(s.lead_id)) {
     updateLead(s.lead_id, { status: "booked", amount: Math.round(p.amount * INR_PER[cur]) });
     addEvent(s.lead_id, "builder", `Paid ${paid} (${p.method}${p.ref ? ` ${p.ref}` : ""}) and published ${url}`);

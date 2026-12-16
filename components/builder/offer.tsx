@@ -6,9 +6,9 @@ import { ArrowRight, Check, Copy, Loader2 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { useBase, useLocale, useT } from "@/components/builder/base";
 import { cn } from "@/lib/utils";
-import { FIRST_OFFER_PERCENT } from "@/lib/money";
+import { FIRST_OFFER_PERCENT, type CodeInfo } from "@/lib/money";
 
-type Saved = { code: string; percent: number } | null;
+type Saved = CodeInfo | null;
 
 /* The first-timer offer: a strip above the header. "Get my code" opens three short screens:
    names, WhatsApp and email → wedding date (optional) → the code. */
@@ -29,7 +29,7 @@ export function OfferBar({ on, saved }: { on: boolean; saved: Saved }) {
       <div className="mx-auto flex min-h-10 max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2 text-center text-[13px] tracking-wide">
         {saved ? (
           <>
-            <span>{t("offer_saved", { code: saved.code, p: saved.percent })}</span>
+            <span>{saved.from ? t("biz_saved", { from: saved.from, code: saved.code }) : t("offer_saved", { code: saved.code, p: saved.percent })}</span>
             <button type="button" onClick={() => copy(saved.code)} className="inline-flex items-center gap-1 text-[11px] font-semibold tracking-[0.16em] uppercase underline-offset-4 hover:underline">
               {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />} {copied ? t("copied") : t("copy")}
             </button>

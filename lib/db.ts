@@ -90,7 +90,7 @@ export function createLead(input: NewLead): Lead {
     )
     .run(input);
   const id = Number(info.lastInsertRowid);
-  addEvent(id, "created", "Enquiry received from the website");
+  addEvent(id, "created", input.source === "WhatsApp message" ? "Wrote to us on WhatsApp" : "Enquiry received from the website");
   return getLead(id)!;
 }
 

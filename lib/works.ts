@@ -59,8 +59,15 @@ const SEED: Seed[] = [
   ["dolly-kapil", "Dolly & Kapil", "thread-to-forever", "https://theweddinginviteco.xyz/dolly-kapil/", "Two days of celebrations, sealed in gold on wine red."],
   ["lara-lorenzo", "Lara & Lorenzo", "", "https://lara-lorenzo.vercel.app/", "Doodles, all over.", undefined, "hidden"],
 ];
+/* Finished after the first list went live, so it has its own one-time step. They go in near the top, where they get seen. */
+const SEED2: Seed[] = [
+  ["temple-bell", "", "temple-bell", "", "Ring the bell, and four days of celebrations begin."],
+  ["blue-envelope", "", "blue-envelope", "", "An engagement in powder blue. Break the seal to open it."],
+  ["parents-story", "Basil & Tessa, Alan & Rhea", "parents-story", "", "Two weddings on one day, told by Appa and Amma."],
+];
+const SEED2_AT = 4;
 /** The first works' pictures ship with the site (public/work): the opening, then two more moments the card fades through. */
-const BUILT_IN = new Map(SEED.filter((s) => s[6] !== "hidden").map((s) => [s[0], !!s[5]]));
+const BUILT_IN = new Map([...SEED, ...SEED2].filter((s) => s[6] !== "hidden").map((s) => [s[0], !!s[5]]));
 
 let ready = false;
 function db() {
@@ -82,13 +89,21 @@ function db() {
       );
     `);
     ready = true;
-    // Added once. Anything you change, hide or delete in Admin → Our work stays that way.
-    if (!getSettings().seed_works) {
-      const ins = d.prepare("INSERT OR IGNORE INTO works (slug, names, note, link, design, wide, status, sort) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
-      d.transaction(() => {
-        SEED.forEach(([slug, names, design, link, note, wide, status], i) => ins.run(slug, names || sampleNames(design), note, link || null, design || null, wide ?? 0, status ?? "published", i + 1));
-      })();
+    // Each list is added once. Anything you change, hide or delete in Admin → Our work stays that way.
+    const seeded = getSettings();
+    const ins = d.prepare("INSERT OR IGNORE INTO works (slug, names, note, link, design, wide, status, sort) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+    const add = (list: Seed[], at: number) =>
+      list.forEach(([slug, names, design, link, note, wide, status], i) => ins.run(slug, names || sampleNames(design), note, link || null, design || null, wide ?? 0, status ?? "published", at + i));
+    if (!seeded.seed_works) {
+      d.transaction(() => add(SEED, 1))();
       setSetting("seed_works", "1");
+    }
+    if (!seeded.seed_works2) {
+      d.transaction(() => {
+        d.prepare("UPDATE works SET sort = sort + ? WHERE sort >= ?").run(SEED2.length, SEED2_AT);
+        add(SEED2, SEED2_AT);
+      })();
+      setSetting("seed_works2", "1");
     }
   }
   return d;

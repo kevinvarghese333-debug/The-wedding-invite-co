@@ -6,7 +6,7 @@ import { fontStack, fontsHref } from "@/lib/builder/fonts";
 import { type Palette, type Template, isDark, paletteFor } from "@/lib/builder/templates";
 import * as art from "@/lib/builder/art";
 import { RUNTIME } from "@/lib/builder/runtime";
-import { greetingBanner } from "@/lib/builder/studio";
+import { greetingBanner, NO_BAR } from "@/lib/builder/studio";
 
 export type RenderMode = "live" | "preview" | "editor" | "thumb";
 export type RenderOpts = {
@@ -551,6 +551,7 @@ ${o.pageUrl ? `<meta property="og:url" content="${h(o.pageUrl)}"><link rel="cano
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="wic-fonts" rel="stylesheet" href="${h(r.fonts)}">
 <style id="wic-css">${r.css}</style>
+${NO_BAR}
 </head>
 <body${d.show.opening && o.mode !== "thumb" && o.mode !== "editor" ? ' class="locked"' : ""}>
 ${art.DEFS}

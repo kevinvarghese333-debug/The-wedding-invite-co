@@ -1,0 +1,187 @@
+{
+  "var": "INVITE",
+  "file": "assets/js/config.js",
+  "config": {
+    "bride": "Gauri",
+    "groom": "Siddharth",
+    "start": "2027-12-12T09:30:00+05:30",
+    "timezone": "Asia/Kolkata",
+    "music": "",
+    "gate": {
+      "greeting": "Dear family and friends,",
+      "hint": "Ring the bell to enter"
+    },
+    "hero": {
+      "invocation": "|| Shree Ganeshaya Namah ||",
+      "blessing": "With the blessings of Lord Ganesha and the love of our families,",
+      "invite": "we joyfully invite you to celebrate the wedding of"
+    },
+    "families": {
+      "bride": {
+        "photo": "assets/img/photos/bride.webp",
+        "grandparents": "Granddaughter of Late Shri Raghavan Nair & Smt. Lakshmi Nair",
+        "parents": "Daughter of Shri Suresh Nair & Smt. Bindu Nair"
+      },
+      "groom": {
+        "photo": "assets/img/photos/groom.webp",
+        "grandparents": "Grandson of Shri Vasant Kulkarni & Smt. Sushila Kulkarni",
+        "parents": "Son of Shri Anil Kulkarni & Smt. Rekha Kulkarni"
+      }
+    },
+    "moments": {
+      "label": "The two of us",
+      "title": "Moments together",
+      "photos": [
+        {
+          "photo": "assets/img/photos/temple.webp"
+        },
+        {
+          "photo": "assets/img/photos/flowers.webp"
+        },
+        {
+          "photo": "assets/img/photos/close.webp"
+        },
+        {
+          "photo": "assets/img/photos/lamps.webp"
+        }
+      ]
+    },
+    "countdown": {
+      "label": "The celebrations begin in",
+      "done": "The celebrations have begun"
+    },
+    "timeline": {
+      "title": "The timeline"
+    },
+    "celebrations": {
+      "label": "Join us for",
+      "title": "The celebrations"
+    },
+    "events": [
+      {
+        "name": "Mehendi",
+        "sub": "& live music",
+        "start": "2027-12-10T17:00:00+05:30",
+        "end": "2027-12-10T21:30:00+05:30",
+        "venue": "",
+        "map": "",
+        "note": "",
+        "dress": "White or green",
+        "swatches": [
+          "#ffffff",
+          "#4f7a2a"
+        ],
+        "picture": "assets/img/oval/mehndi.jpg"
+      },
+      {
+        "name": "Haldi",
+        "sub": "",
+        "start": "2027-12-11T10:00:00+05:30",
+        "end": "2027-12-11T12:30:00+05:30",
+        "venue": "",
+        "map": "",
+        "note": "",
+        "dress": "Yellow or pink",
+        "swatches": [
+          "#f2b705",
+          "#e0457b"
+        ],
+        "picture": "assets/img/oval/haldi.jpg"
+      },
+      {
+        "name": "Sangeet",
+        "sub": "",
+        "start": "2027-12-11T18:00:00+05:30",
+        "end": "2027-12-11T22:00:00+05:30",
+        "venue": "",
+        "map": "",
+        "note": "We exchange rings at 6:30, before the dancing starts.",
+        "dress": "Glam and glitter",
+        "swatches": [
+          "#c9a13b",
+          "#3a2a6b"
+        ],
+        "picture": "assets/img/oval/sangeet.jpg"
+      },
+      {
+        "name": "Kerala Wedding",
+        "sub": "",
+        "start": "2027-12-12T09:30:00+05:30",
+        "end": "2027-12-12T11:30:00+05:30",
+        "venue": "",
+        "map": "",
+        "note": "",
+        "dress": "Kasavu saree or mundu",
+        "swatches": [
+          "#f7ecd5",
+          "#c9a13b"
+        ],
+        "picture": "assets/img/oval/kerala.jpg"
+      },
+      {
+        "name": "Marathi Wedding",
+        "sub": "",
+        "start": "2027-12-12T16:30:00+05:30",
+        "end": "2027-12-12T19:30:00+05:30",
+        "venue": "",
+        "map": "",
+        "note": "The baraat sets off at 4:30. The ceremony follows at 6.",
+        "dress": "Your traditional best",
+        "swatches": [
+          "#8c1d40",
+          "#2f6b4f"
+        ],
+        "picture": "assets/img/oval/mangalsutra.jpg"
+      }
+    ],
+    "stay": {
+      "checkIn": "2027-12-10T12:00:00+05:30",
+      "checkOut": "2027-12-13T11:00:00+05:30",
+      "note": "Ask for your keys at the front desk"
+    },
+    "venue": {
+      "name": "Lakeside Heritage Resort",
+      "area": "Kumarakom, Kerala",
+      "address": "Kavanattinkara, Kumarakom, Kerala 686563",
+      "map": "https://www.google.com/maps/search/?api=1&query=Kavanattinkara+Kumarakom+Kerala",
+      "routes": [
+        {
+          "title": "By air",
+          "text": "Cochin International Airport (COK) is the closest, about two hours by taxi."
+        },
+        {
+          "title": "By train",
+          "text": "Kottayam station is the nearest, around half an hour away by taxi or auto."
+        },
+        {
+          "title": "By road",
+          "text": "Kumarakom is 14 km west of Kottayam. The resort is on the main road, beside the lake."
+        }
+      ]
+    },
+    "details": {
+      "label": "Before you pack",
+      "title": "Good to know",
+      "hashtags": [
+        "#GauriKaSid",
+        "#SiddharthGotGauri"
+      ],
+      "stay": "Rooms for all our guests are booked at the resort from Friday to Monday.",
+      "weather": "December by the lake is warm in the day and pleasant after dark, around 30°C and 23°C. Pack light cottons, and mosquito repellent for the evenings.",
+      "questions": "Ask us anything, or tell us if you need something arranged before you arrive.",
+      "whatsapp": ""
+    },
+    "rsvp": {
+      "label": "Will you join us?",
+      "title": "RSVP",
+      "line": "Tell us you’re coming, and how and when you’ll arrive, so we can plan the days around you.",
+      "yes": "Happily, yes",
+      "no": "Sorry, can’t come",
+      "button": "Send our reply",
+      "thanks": "Thank you. We can’t wait to celebrate with you.",
+      "missed": "Thank you for telling us. You will be missed.",
+      "endpoint": ""
+    },
+    "closing": "We can’t wait to celebrate with you."
+  }
+}

@@ -32,6 +32,9 @@ import songAndCity from "@/lib/builder/designs/song-and-city.json";
 import twoThreads from "@/lib/builder/designs/two-threads.json";
 import fourHearts from "@/lib/builder/designs/four-hearts.json";
 import churchBells from "@/lib/builder/designs/church-bells.json";
+import templeBell from "@/lib/builder/designs/temple-bell.json";
+import blueEnvelope from "@/lib/builder/designs/blue-envelope.json";
+import parentsStory from "@/lib/builder/designs/parents-story.json";
 
 export type Json = string | number | boolean | null | Json[] | { [k: string]: Json };
 export type Config = { [k: string]: Json };
@@ -548,6 +551,57 @@ export const DESIGNS: Design[] = [
       tip: "The six captions follow the walk into the church, so keep their order. The church and the choir are paintings and stay as they are.",
     },
     churchBells
+  ),
+  D(
+    {
+      id: "temple-bell",
+      name: "Ring the Bell",
+      blurb: "A brass temple bell hangs between marigold strands. Guests ring it to open the invitation, then follow your celebrations day by day, each with its own painting in a gold oval frame.",
+      tags: ["Hindu", "Kerala", "Temple wedding", "Two traditions"],
+      one: "bride",
+      two: "groom",
+      date: "start",
+      place: "venue.name",
+      endpoint: "rsvp.endpoint",
+      music: "music",
+      hide: ["timezone"],
+      tip: "The timeline builds itself from your celebrations, so you only type each one once. Leave a celebration's picture empty and we pick a painting from its name.",
+    },
+    templeBell
+  ),
+  D(
+    {
+      id: "blue-envelope",
+      name: "The Blue Envelope",
+      blurb: "A pale blue envelope closed with gold wax. Guests break the seal, read on past your photographs, and a pair of blue doors under a flowering vine swings open on the invitation itself.",
+      tags: ["Engagement", "Christian", "Kerala", "Watercolour"],
+      one: "bride.name",
+      two: "groom.name",
+      date: "start",
+      place: "events[0].venue",
+      endpoint: "rsvp.endpoint",
+      music: "music",
+      hide: ["timezone"],
+      tip: "Written for an engagement, and easy to turn into a wedding by changing the words. Leave a celebration's picture empty and we paint a church or a laid table from its name.",
+    },
+    blueEnvelope
+  ),
+  D(
+    {
+      id: "parents-story",
+      name: "Appa & Amma’s Story",
+      blurb: "Two weddings, told by the parents who arranged them. A lilac thread and a sage thread leave the family home, pass through each chapter and meet at the altar, where two pairs of doves tie one bow as the bells ring.",
+      tags: ["Double wedding", "Christian", "Kerala", "Story"],
+      one: "couples.first",
+      two: "couples.second",
+      date: "start",
+      place: "place",
+      endpoint: "rsvp.endpoint",
+      music: "music",
+      hide: ["timezone"],
+      tip: "Write each couple as two names with an & between them. A chapter that names one couple takes that couple's colour and side by itself, and you can swap the painted church for a picture of yours.",
+    },
+    parentsStory
   ),
 ];
 

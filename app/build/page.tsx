@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarHeart, Check, Download, Images, Link2, MapPin, Send, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarHeart, Download, Images, Link2, MapPin, Send, Sparkles } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { BuilderFooter, BuilderHeader } from "@/components/builder/header";
 import { OfferBar } from "@/components/builder/offer";
@@ -8,11 +8,20 @@ import { HelpStrip } from "@/components/builder/help-strip";
 import { DESIGNS, designThumb } from "@/lib/builder/designs";
 import { TEMPLATES } from "@/lib/builder/templates";
 import { samplePhotoCount } from "@/lib/builder/studio";
-import { getBase, priceRow, prices, support } from "@/lib/builder/server";
+import { getBase, priceRow, prices, savedCode, support } from "@/lib/builder/server";
 import { getCurrency, getT } from "@/lib/builder/locale";
-import { offerOn, savedOffer } from "@/lib/builder/offer";
+import { offerOn } from "@/lib/builder/offer";
 import { OFFERED } from "@/lib/builder/addons";
-import { LANGS, type Key } from "@/lib/i18n/builder";
+import { OneTap } from "@/components/builder/google";
+import { currentAccount, googleClientId } from "@/lib/accounts";
+import { eventNames, LANGS, type Key } from "@/lib/i18n/builder";
+import { MotionGate } from "@/components/landing/motion-gate";
+import { Numbers, OccasionsRow, Ticks } from "@/components/landing/occasions";
+import { GiftBand } from "@/components/landing/gift-band";
+import { CoupleWords } from "@/components/landing/couple-words";
+import { ReviewLine } from "@/components/landing/review-line";
+import { TeamFaces } from "@/components/landing/team";
+import { getSettings } from "@/lib/settings";
 import { money, type Occasion } from "@/lib/money";
 import { builderUrl, siteUrl } from "@/lib/config";
 
@@ -43,11 +52,13 @@ const HERO_PHONES = ["fort-gates", "lotus-pond", "four-laavan"];
 const wrap = "mx-auto w-full max-w-6xl px-4 sm:px-6";
 
 export default async function BuilderHome({ searchParams }: { searchParams: Promise<{ busy?: string }> }) {
-  const [base, t, cur, saved, sp] = await Promise.all([getBase(), getT(), getCurrency(), savedOffer(), searchParams]);
+  const [base, t, cur, saved, sp, account] = await Promise.all([getBase(), getT(), getCurrency(), getCurrency().then((c) => savedCode(c)), searchParams, currentAccount()]);
+  const google = account ? "" : googleClientId();
   const m = (n: number) => money(n, cur, t.lang);
   const row = priceRow(cur);
   const simple = prices(undefined, cur);
   const sup = support();
+  const st = getSettings();
 
   const priceBy = { story: prices(DESIGNS[0].id, cur).base, simple: simple.base };
   const items: CollectionItem[] = [
@@ -66,11 +77,14 @@ export default async function BuilderHome({ searchParams }: { searchParams: Prom
     <div className="atelier min-h-dvh">
       <OfferBar on={offerOn()} saved={saved} />
       <BuilderHeader base={base} active="designs" />
+      {google ? <OneTap clientId={google} /> : null}
+      <MotionGate />
       <main>
         {/* ---------- hero ---------- */}
         <section className="overflow-hidden border-b border-[#e9dfd3]">
           <div className={`${wrap} grid items-center gap-12 py-[clamp(48px,7vw,104px)] lg:grid-cols-[1.05fr_1fr]`}>
             <div className="max-lg:text-center">
+              <ReviewLine lang={t.lang} className="rise max-lg:justify-center" />
               <p className="at-label rise">{t("hero_label")}</p>
               <h1 className="heading rise d1 mt-5 text-[clamp(44px,6.6vw,86px)] leading-[0.98] text-balance">
                 {t("hero_a")} <em className="text-primary">{t("hero_b")}</em>
@@ -87,9 +101,11 @@ export default async function BuilderHome({ searchParams }: { searchParams: Prom
               <p className="rise d3 mt-5 text-[15px] lining-nums">
                 <span className="font-medium">{t("from", { price: m(simple.base) })}</span>
                 {simple.was > simple.base ? <span className="text-muted-foreground ml-2 line-through">{m(simple.was)}</span> : null}
+                <span className="text-muted-foreground"> · {t("trust_free")}</span>
               </p>
+              <Ticks className="rise d3 mt-5 max-lg:justify-center" items={[t("tick_once"), t("tick_guests"), t("tick_edit")]} />
             </div>
-            <div className="relative mx-auto flex h-[440px] w-full max-w-[520px] items-end justify-center sm:h-[540px]" aria-hidden>
+            <div className="relative mx-auto flex h-[516px] w-full max-w-[520px] items-end justify-center sm:h-[540px]" aria-hidden>
               {HERO_PHONES.map((id, i) => (
                 <span
                   key={id}
@@ -114,16 +130,10 @@ export default async function BuilderHome({ searchParams }: { searchParams: Prom
           </div>
         </section>
 
-        {/* ---------- trust strip ---------- */}
-        <section aria-label="Why couples choose us" className="border-b border-[#e9dfd3] bg-white/60">
-          <ul className={`${wrap} grid grid-cols-2 gap-x-4 gap-y-3 py-5 text-[13px] sm:text-sm lg:grid-cols-4`}>
-            {(["trust_free", "trust_once", "trust_year", "trust_people"] as const).map((k) => (
-              <li key={k} className="flex items-center gap-2.5 max-lg:justify-start lg:justify-center">
-                <Check className="text-clay-ink size-4 flex-none" strokeWidth={2.2} aria-hidden />
-                {t(k)}
-              </li>
-            ))}
-          </ul>
+        {/* ---------- what it's for, and how much of it we've done ---------- */}
+        <section aria-label={t("events_for")} className="oc-band" data-motion="off">
+          <OccasionsRow names={eventNames(t.lang)} label={t("events_for")} />
+          <Numbers items={[[t("num_events"), st.stats_invites], [t("num_templates"), String(DESIGNS.length + TEMPLATES.length)], [t("num_guests"), st.stats_guests]]} />
         </section>
 
         {/* ---------- the collection ---------- */}
@@ -146,6 +156,9 @@ export default async function BuilderHome({ searchParams }: { searchParams: Prom
             </div>
           </div>
         </section>
+
+        <GiftBand href={`${base}/gifts`} lang={t.lang} />
+        <CoupleWords lang={t.lang} />
 
         {/* ---------- included ---------- */}
         <section aria-labelledby="inc-h" className="border-y border-[#e9dfd3] bg-white/60 py-[clamp(56px,7vw,104px)]">
@@ -262,7 +275,7 @@ export default async function BuilderHome({ searchParams }: { searchParams: Prom
               {t("faq_h")}
             </h2>
             <Accordion type="single" collapsible className="border-t border-[#e2d6c8]">
-              {([1, 2, 3, 4, 5, 6] as const).map((i) => (
+              {([1, 7, 2, 3, 4, 5, 6] as const).map((i) => (
                 <AccordionItem key={i} value={`q${i}`} className="border-[#e2d6c8]">
                   <AccordionTrigger className="py-5 text-left text-[17px] font-medium">{t(`q${i}`)}</AccordionTrigger>
                   <AccordionContent className="text-muted-foreground text-[15px]">{t(`a${i}`)}</AccordionContent>
@@ -272,7 +285,21 @@ export default async function BuilderHome({ searchParams }: { searchParams: Prom
           </div>
         </section>
 
-        <section className="pb-[clamp(56px,7vw,104px)]">
+        {/* ---------- the team ---------- */}
+        <section aria-labelledby="team-h" className="border-y border-[#e9dfd3] bg-white/60 py-[clamp(56px,7vw,104px)]">
+          <div className={wrap}>
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="at-label">{t("team_label")}</p>
+              <h2 id="team-h" className="heading mt-3 text-[clamp(34px,4.4vw,54px)] leading-[1.04]">
+                {t("team_h")}
+              </h2>
+              <p className="text-muted-foreground mt-4 text-[17px] text-balance">{t("team_text")}</p>
+            </div>
+            <TeamFaces className="mt-12" jobs={([1, 2, 3, 4, 5, 6] as const).map((i) => t(`team_${i}`))} />
+          </div>
+        </section>
+
+        <section className="py-[clamp(56px,7vw,104px)]">
           <div className={wrap}>
             <HelpStrip {...sup} />
           </div>

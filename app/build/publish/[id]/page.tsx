@@ -12,6 +12,7 @@ import { OFFER_COOKIE } from "@/lib/builder/offer";
 import { publicWhatsApp, siteUrl } from "@/lib/config";
 import { razorpayReady } from "@/lib/builder/razorpay";
 import { upiPayment } from "@/lib/builder/upi";
+import { me } from "@/lib/accounts";
 
 export const metadata = { title: "Publish your invitation", robots: { index: false } };
 
@@ -29,6 +30,7 @@ export default async function PublishPage({ params }: { params: Promise<{ id: st
   const saved = (await cookies()).get(OFFER_COOKIE)?.value;
   const due = siteDue(site, { cur: await getCurrency(), addons, coupon: site.coupon || saved || null });
   const t = await getT();
+  const account = await me();
   const rzp = razorpayReady();
   const upi = rzp || due.cur !== "INR" ? null : await upiPayment(due.net, site.id);
   return (
@@ -42,7 +44,7 @@ export default async function PublishPage({ params }: { params: Promise<{ id: st
         addons={addons}
         host={`${siteUrl().replace(/^https?:\/\//, "")}/i/`}
         initialSlug={slug}
-        contact={{ name: site.contact_name || "", email: site.email || "", phone: site.phone || "" }}
+        contact={{ name: site.contact_name || account?.name || "", email: site.email || account?.email || "", phone: site.phone || "" }}
         paid={!!site.paid_at}
         liveUrl={liveUrl(slug)}
         requested={!site.paid_at && !!site.publish_requested_at}

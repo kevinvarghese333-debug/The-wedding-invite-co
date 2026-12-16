@@ -32,6 +32,8 @@ import { PaperHero, PaperOrigin, PaperSamples } from "@/components/landing/paper
 import { StickyCta, TrustStrip, InlineCta } from "@/components/landing/funnel";
 import { WhatsAppMoment } from "@/components/landing/whatsapp-chat";
 import { CoupleWords } from "@/components/landing/couple-words";
+import { ReviewLine } from "@/components/landing/review-line";
+import { giftSeason } from "@/lib/builder/gifts";
 import { builderUrl, publicWhatsApp, siteUrl, STUDIO } from "@/lib/config";
 import { prices, storyPrice } from "@/lib/builder/server";
 import { DESIGNS, findDesign } from "@/lib/builder/designs";
@@ -39,6 +41,11 @@ import { TEMPLATES } from "@/lib/builder/templates";
 import { sampleHref } from "@/lib/samples";
 import { Packages, type PackageInfo } from "@/components/landing/packages";
 import { getSettings } from "@/lib/settings";
+import { Numbers, OccasionsRow, Ticks } from "@/components/landing/occasions";
+import { GiftBand } from "@/components/landing/gift-band";
+import { ReadyDates } from "@/components/landing/ready-dates";
+import { TeamFaces } from "@/components/landing/team";
+import { eventNames } from "@/lib/i18n/builder";
 import { LivePreview } from "@/components/landing/live-preview";
 import { MotionGate } from "@/components/landing/motion-gate";
 import { CtaText, WhatsAppButton } from "@/components/landing/cta";
@@ -52,6 +59,8 @@ export function generateMetadata() {
 const rupeesPlain = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
 export const dynamic = "force-dynamic";
+
+const TICKS = ["Pay once, no subscription", "Unlimited guests", "Edit any time"];
 
 const CHAPTERS = [
   { img: "/media/sc-church.jpg", alt: "Kerala Christian wedding invitation website: watercolour church chapter", text: "Every day, the bells rang at Don Bosco Church." },
@@ -71,6 +80,7 @@ const COLLAGE = [
 ];
 
 const FAQ = [
+  ["Do we pay for each guest?", "No. You pay once for the invitation and invite as many guests as you like. There is no subscription and no price per guest."],
   ["Do our guests need to download anything?", "No. It opens in the browser on any phone, straight from WhatsApp. Grandparents included."],
   ["Can different guests see different functions?", "Yes. We make a separate link for each guest list, so office friends see the reception while close family sees everything. Each link has its own RSVP choices and its own WhatsApp preview."],
   ["Can we keep it private?", "Yes. Add a password and only the guests you share it with can open the invitation."],
@@ -230,6 +240,17 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
       {/* Announcement */}
       <div className="bg-primary text-primary-foreground px-4 py-2.5 text-center text-[13px]">
+        {giftSeason() ? (
+        <a href={`${builderUrl()}/gifts`} className="inline-flex flex-wrap items-center justify-center gap-2">
+          <Badge className="bg-clay text-clay-foreground">Until 1 January</Badge>
+          <span>
+            A new gift box every day<span className="max-sm:hidden">, with a discount for your invitation inside</span>
+          </span>
+          <span className="inline-flex items-center gap-1 underline underline-offset-3">
+            Open<span className="max-sm:hidden"> today&apos;s</span> <ArrowRight className="size-3.5" aria-hidden />
+          </span>
+        </a>
+        ) : (
         <a href="#pricing" className="inline-flex flex-wrap items-center justify-center gap-2">
           <Badge className="bg-clay text-clay-foreground">Now booking</Badge>
           <span>
@@ -239,12 +260,13 @@ export default function Home() {
             See packages <ArrowRight className="size-3.5" aria-hidden />
           </span>
         </a>
+        )}
       </div>
 
       {/* Header */}
       <header className="sticky top-0 z-40 border-b bg-[#F8F1EA]/90 backdrop-blur-md backdrop-saturate-150">
-        <nav aria-label="Main" className={`${wrap} flex h-16 items-center justify-between gap-4`}>
-          <div className="flex items-center gap-7">
+        <nav aria-label="Main" className="mx-auto flex h-16 w-full max-w-[1290px] items-center justify-between gap-4 px-[clamp(16px,3vw,40px)]">
+          <div className="flex items-center gap-4">
             <a href="#top" aria-label={`${STUDIO} home`}>
               <Logo name={STUDIO} />
             </a>
@@ -252,20 +274,23 @@ export default function Home() {
               {[
                 ["#samples", "Samples"],
                 ["#designs", "Designs"],
-                ["#features", "Features"],
                 ["#pricing", "Packages"],
-                ["#faq", "FAQ"],
-                ["/blog", "Blog"],
                 [builderUrl(), "Make it yourself"],
-              ].map(([href, label]) => (
-                <Button key={href} variant="ghost" size="sm" asChild className="text-muted-foreground">
+                ["/business", "For business"],
+                ["/blog", "Blog", "max-xl:hidden"],
+                ["#faq", "FAQ", "max-[1359px]:hidden"],
+              ].map(([href, label, hide = ""]) => (
+                <Button key={href} variant="ghost" size="sm" asChild className={`text-muted-foreground px-2.5 ${hide}`}>
                   <a href={href}>{label}</a>
                 </Button>
               ))}
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <EnquireButton size="sm" variant="outline" origin="header" className="max-md:hidden">
+            <Button variant="ghost" size="sm" asChild className="text-muted-foreground px-2.5 max-sm:hidden">
+              <a href={`${builderUrl()}/login`}>Log in</a>
+            </Button>
+            <EnquireButton size="sm" variant="outline" origin="header" className="max-xl:hidden">
               <CtaText />
             </EnquireButton>
             <WhatsAppButton href={chat} origin="header" size="sm">
@@ -276,25 +301,33 @@ export default function Home() {
       </header>
 
       <main>
-        <PaperHero builder={builderUrl()} />
+        <PaperHero builder={builderUrl()} ticks={TICKS} reviews={<ReviewLine />} />
         <MotionGate />
+        <section aria-label="What we make" className="oc-band" data-motion="off">
+          <Ticks items={TICKS} />
+          <OccasionsRow names={eventNames("en")} label="Invitations for" />
+          <Numbers items={[["Events created", st.stats_invites], ["Wedding templates", String(designCount)], ["Guests delighted", st.stats_guests]]} />
+        </section>
         <LivePreview />
         <PaperSamples />
         <TrustStrip />
-        {st.stats_invites || st.stats_guests ? (
-          <div className="bg-primary text-primary-foreground">
-            <dl className="mx-auto flex max-w-[900px] flex-wrap justify-center gap-x-14 gap-y-4 px-4 py-8 text-center">
-              {([["Invitations delivered", st.stats_invites], ["Guests reached", st.stats_guests]] as [string, string | undefined][]).filter(([, v]) => v).map(([k, v]) => (
-                <div key={k}>
-                  <dd className="heading text-5xl">{v}</dd>
-                  <dt className="mt-1 text-xs tracking-[0.2em] text-[#EAD9CD] uppercase">{k}</dt>
-                </div>
-              ))}
-            </dl>
-          </div>
-        ) : null}
+        <GiftBand href={`${builderUrl()}/gifts`} />
         <WhatsAppMoment />
         <CoupleWords />
+        <section id="team" aria-labelledby="team-h" className="border-y border-[#EAD9CD] bg-[#FFFAF5] py-[clamp(64px,8vw,108px)]">
+          <div className={wrap}>
+            <div className="mx-auto max-w-[680px] text-center">
+              <Badge variant="outline">Who makes it</Badge>
+              <h2 id="team-h" className="heading mt-4 text-[clamp(40px,5vw,64px)] leading-[1.02] text-balance">
+                We are a team <em className="text-clay-ink font-normal">of six.</em>
+              </h2>
+              <p className="text-muted-foreground mt-4 text-[17px] leading-relaxed">
+                A real person reads your message, checks every date and answers you on WhatsApp. These are our six stand-ins, and what each of us looks after.
+              </p>
+            </div>
+            <TeamFaces className="mt-[clamp(36px,4.6vw,60px)]" jobs={["Draws the scenes", "Picks paper and colour", "Writes the words", "Finds the music", "Answers your messages", "Checks every name and date"]} />
+          </div>
+        </section>
         <PaperOrigin
           studio={STUDIO}
           founder={
@@ -561,6 +594,7 @@ export default function Home() {
               whatsapp={wa}
               signature={{ video: "/media/story.mp4", poster: "/media/poster-story.jpg", live: sampleHref("keerthy-rosheel") }}
             />
+            <ReadyDates />
             {goodToKnow.length || st.bundle_price ? (
               <Card className="mx-auto mt-10 max-w-[920px] gap-0 px-6 py-2">
                 <p className="mt-3.5 mb-1.5 text-sm font-semibold">Good to know</p>
@@ -691,6 +725,9 @@ export default function Home() {
               ["#faq", "FAQ"],
               ["/blog", "Blog"],
               [builderUrl(), "Make it yourself"],
+              ["/business", "For business"],
+              ...(giftSeason() ? [[`${builderUrl()}/gifts`, "Gift boxes"]] : []),
+              [`${builderUrl()}/login`, "Log in"],
             ].map(([href, label]) => (
               <Button key={href} variant="ghost" size="sm" asChild className="text-muted-foreground">
                 <a href={href}>{label}</a>

@@ -12,12 +12,14 @@ export function blogChat() {
   return whatsappHref(publicWhatsApp(), "Hi! I read your blog and we'd love an invitation for our wedding. Our names are ");
 }
 
-export function BlogHeader({ origin }: { origin: string }) {
+export function BlogHeader({ origin, at = "/blog" }: { origin: string; at?: string }) {
   const links: [string, string][] = [
     ["/", "Home"],
     ["/work", "Our work"],
-    ["/blog", "Blog"],
     [builderUrl(), "Make it yourself"],
+    ["/business", "For business"],
+    ["/blog", "Blog"],
+    [`${builderUrl()}/login`, "Log in"],
   ];
   return (
     <header className="sticky top-0 z-40 border-b bg-[#F8F1EA]/90 backdrop-blur-md backdrop-saturate-150">
@@ -31,7 +33,7 @@ export function BlogHeader({ origin }: { origin: string }) {
               <a
                 key={href}
                 href={href}
-                aria-current={href === "/blog" ? "page" : undefined}
+                aria-current={href === at ? "page" : undefined}
                 className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground rounded-md px-3 py-1.5 text-sm font-medium aria-[current=page]:underline aria-[current=page]:underline-offset-8"
               >
                 {label}
@@ -53,6 +55,7 @@ export function BlogFooter() {
       <nav aria-label="Footer" className={`${blogWrap} text-muted-foreground flex flex-wrap justify-center gap-x-5 gap-y-2 text-[13px]`}>
         <a href="/" className="hover:text-foreground">Home</a>
         <a href="/work" className="hover:text-foreground">Our work</a>
+        <a href="/business" className="hover:text-foreground">For business</a>
         <a href="/blog" className="hover:text-foreground">Blog</a>
         {AUDIENCES.map((x) => (
           <a key={x.slug} href={`/${x.slug}`} className="hover:text-foreground">{x.nav}</a>

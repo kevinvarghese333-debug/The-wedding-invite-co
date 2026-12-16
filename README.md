@@ -92,6 +92,24 @@ This uses WhatsApp Web, the unofficial route, like your Hermes relay. Keep it to
 
 After changing `.env`, run `docker compose up -d` again and press **Send test notification**.
 
+### Answering WhatsApp messages by name
+
+When someone writes "Hi! I'm interested in the Blue Envelope design", the site can answer "Hi Kevin! 😊 The Blue Envelope is a lovely
+choice. Here it is 💌" with the link. The plain WhatsApp Business app can't put names in its greeting, so the number has to be on
+WhatsApp's Cloud API. Two ways:
+
+1. **Keep the WhatsApp Business app on your phone too.** Meta only lets its partners connect a number that's still in use in the app
+   (they call it coexistence). Sign up with a partner, scan their QR code, then fill in `WHATSAPP_CLOUD_TOKEN` (their key),
+   `WHATSAPP_CLOUD_URL` (their address, without `/messages` at the end) and `WHATSAPP_CLOUD_KEY` (a long word you make up, which they
+   send back in an `x-webhook-key` header).
+2. **A separate number just for this, straight from Meta.** In developers.facebook.com make a Business app, add WhatsApp and fill in
+   `WHATSAPP_CLOUD_TOKEN` (a permanent system user token), `WHATSAPP_CLOUD_PHONE_ID`, `WHATSAPP_CLOUD_APP_SECRET` and
+   `WHATSAPP_CLOUD_VERIFY_TOKEN` (a word you make up). That number can't be used in the WhatsApp app.
+
+The webhook address for both is `https://<DOMAIN>/api/whatsapp`, with the `messages` field (and `smb_message_echoes` for the first way,
+so the automatic answers stop when you reply from your phone). Restart with `docker compose up -d`. The switch and the wording are in
+Admin → Settings → Enquiries and WhatsApp. Meta has charged for these replies, per message, since 1 October 2026.
+
 ## Do-it-yourself builder
 
 Couples design their own invitation from our templates, for a lower price than a custom one.

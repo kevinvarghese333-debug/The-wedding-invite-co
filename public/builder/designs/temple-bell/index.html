@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en" class="gated">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Wedding Invite Co.</title>
+<meta name="theme-color" content="#5e3568">
+<script>
+  /* Loading part-way down breaks the scroll triggers, so always start at the top. */
+  history.scrollRestoration = 'manual';
+  if (location.search.includes('skip')) document.documentElement.classList.remove('gated');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Tangerine:wght@700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/ganesha.webp">
+<link rel="stylesheet" href="assets/css/invite.css">
+<noscript><style>.gate{display:none}html.gated{overflow:auto}[data-reveal],.hero [data-in]{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<!-- The gate: ringing the bell opens the invitation and starts the music. -->
+<div class="gate" id="gate">
+  <div class="ripples" aria-hidden="true"><i></i><i></i><i></i></div>
+  <img class="toran toran-l" src="assets/img/gate/marigold.webp" alt="">
+  <img class="toran toran-r" src="assets/img/gate/marigold.webp" alt="">
+  <button class="bell" id="bell" type="button" aria-label="Ring the bell to open the invitation">
+    <img src="assets/img/gate/bell.webp" alt="">
+  </button>
+  <div class="gate-card">
+    <p class="gate-dear" data-t="gate.greeting"></p>
+    <p class="gate-names cn" data-pair data-fit></p>
+    <p class="gate-when" data-t="@range"></p>
+    <p class="gate-hint" data-t="gate.hint"></p>
+  </div>
+</div>
+
+<a class="skip-link" href="#events">Skip to the events</a>
+
+<main id="top">
+
+<div class="t-purple">
+
+  <!-- 1. The invitation, as on the printed card -->
+  <section class="hero" id="hero">
+    <img class="leaf leaf-tr hero-leaf" src="assets/img/leaf.webp" alt="">
+    <img class="leaf leaf-bl hero-leaf" src="assets/img/leaf.webp" alt="">
+    <div class="hero-inner">
+      <img class="hero-ganesha" data-in src="assets/img/ganesha.webp" alt="Lord Ganesha seated on a throne">
+      <p class="invocation" data-in data-t="hero.invocation"></p>
+      <p class="blessing" data-in data-t="hero.blessing"></p>
+      <p class="invite-line" data-in data-t="hero.invite"></p>
+      <h1 class="names cn" data-fit>
+        <span class="n-bride" data-t="bride"></span>
+        <span class="n-amp amp">&amp;</span>
+        <span class="n-groom" data-t="groom"></span>
+      </h1>
+      <div class="hero-when" data-in>
+        <p class="hero-dates" data-t="@dates"></p>
+        <p class="hero-venue" data-t="@where"></p>
+      </div>
+      <a class="scroll-cue" data-in href="#families" aria-label="Scroll to the families">
+        <span>Scroll</span><i></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- 2. The two families -->
+  <section class="families" id="families">
+    <div class="fam" data-reveal>
+      <figure class="arch"><img id="photo-bride" alt="" loading="lazy" decoding="async"></figure>
+      <p class="fam-name cn" data-t="bride" data-fit></p>
+      <p class="fam-line" data-t="families.bride.grandparents"></p>
+      <p class="fam-line fam-parents" data-t="families.bride.parents"></p>
+    </div>
+    <div class="fam-amp cn amp" aria-hidden="true">&amp;</div>
+    <div class="fam" data-reveal>
+      <figure class="arch"><img id="photo-groom" alt="" loading="lazy" decoding="async"></figure>
+      <p class="fam-name cn" data-t="groom" data-fit></p>
+      <p class="fam-line" data-t="families.groom.grandparents"></p>
+      <p class="fam-line fam-parents" data-t="families.groom.parents"></p>
+    </div>
+  </section>
+
+</div>
+
+<!-- Pink, opened like a doorway: two rows of arches, a gold lintel and marigold strands. -->
+<div class="t-pink" id="pink">
+  <div class="threshold" aria-hidden="true">
+    <div class="arches arches-back" data-arches="#d6337f" data-line="#f2dfae"></div>
+    <div class="arches arches-front" data-arches="#fbe4ee" data-line="#d9b25f"></div>
+    <div class="drape drape-l"><img src="assets/img/gate/marigold.webp" alt=""></div>
+    <div class="drape drape-r"><img src="assets/img/gate/marigold.webp" alt=""></div>
+  </div>
+
+  <!-- 3. Photos of the two of them -->
+  <section class="moments" id="moments">
+    <header class="sec-head" data-reveal>
+      <p class="kicker" data-t="moments.label"></p>
+      <h2 data-t="moments.title"></h2>
+    </header>
+    <div class="reel" id="reel" tabindex="0" aria-label="Photos of the couple"></div>
+    <p class="reel-hint" aria-hidden="true">Swipe</p>
+  </section>
+
+  <!-- 4. Countdown -->
+  <section class="countdown" id="countdown">
+    <div class="cd-card" data-reveal>
+      <img class="cd-ganesha" src="assets/img/ganesha.webp" alt="" loading="lazy" decoding="async">
+      <p class="kicker" data-t="countdown.label"></p>
+      <div class="clock" id="clock" aria-live="off">
+        <div><b data-cd="d">00</b><span>Days</span></div>
+        <div><b data-cd="h">00</b><span>Hours</span></div>
+        <div><b data-cd="m">00</b><span>Minutes</span></div>
+        <div><b data-cd="s">00</b><span>Seconds</span></div>
+      </div>
+      <p class="cd-note" id="cd-note"></p>
+    </div>
+  </section>
+
+  <!-- 5. The timeline, day by day -->
+  <section class="timeline" id="timeline">
+    <header class="sec-head" data-reveal>
+      <p class="kicker" id="tl-label"></p>
+      <h2 data-t="timeline.title"></h2>
+    </header>
+    <div class="days" id="days"></div>
+    <div class="tl-foot" data-reveal>
+      <button class="btn btn-ghost" type="button" id="cal-all">Save all the dates</button>
+    </div>
+  </section>
+
+</div>
+
+<div class="t-purple">
+  <div class="arches arches-top" data-arches="#55305f" data-line="#d9b25f" aria-hidden="true"></div>
+
+  <!-- 6. Each celebration, in a gold oval frame -->
+  <section class="events" id="events">
+    <header class="sec-head" data-reveal>
+      <p class="kicker" data-t="celebrations.label"></p>
+      <h2 data-t="celebrations.title"></h2>
+    </header>
+    <div id="event-list"></div>
+  </section>
+
+  <!-- 7. The venue and how to get there -->
+  <section class="venue" id="venue">
+    <header class="sec-head" data-reveal>
+      <p class="kicker">The venue</p>
+      <h2 data-t="venue.name"></h2>
+      <p class="venue-address" data-t="venue.address"></p>
+    </header>
+    <div class="venue-grid">
+      <div class="map" data-reveal>
+        <iframe id="map" title="Map of the venue" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a class="btn" id="map-link" target="_blank" rel="noopener">Open in Google Maps</a>
+      </div>
+      <div class="routes" id="routes"></div>
+    </div>
+    <p class="fine" id="fine" data-reveal>Distances and times are approximate.</p>
+  </section>
+
+  <!-- 8. RSVP -->
+  <section class="rsvp" id="rsvp">
+    <div class="rsvp-card" data-reveal>
+      <img class="rsvp-art" src="assets/img/line/hands.webp" alt="" loading="lazy" decoding="async">
+      <p class="kicker" data-t="rsvp.label"></p>
+      <h2 data-t="rsvp.title"></h2>
+      <p class="rsvp-lead" data-t="rsvp.line"></p>
+      <div id="replyBox"></div>
+    </div>
+  </section>
+
+</div>
+
+<div class="t-pink">
+  <div class="arches arches-top" data-arches="#fbe4ee" data-line="#d9b25f" aria-hidden="true"></div>
+
+  <!-- 9. Good to know -->
+  <section class="good" id="good">
+    <header class="sec-head" data-reveal>
+      <p class="kicker" data-t="details.label"></p>
+      <h2 data-t="details.title"></h2>
+    </header>
+    <div class="good-grid">
+      <article class="good-card" data-reveal>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16h8l3-5h14l3 5h8v22H6z"/><circle cx="24" cy="26" r="7.5"/><path d="M36 21h2"/></svg>
+        <h3>Share your photos</h3>
+        <p>Post your pictures from the celebrations with our hashtags, so we can find them all.</p>
+        <div class="tags" id="hashtags"></div>
+      </article>
+      <article class="good-card" data-reveal>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 36V14M6 28h36v8M42 36v-8c0-4-3-7-7-7H21v7"/><circle cx="13.5" cy="22.5" r="3.5"/></svg>
+        <h3>Accommodation</h3>
+        <p data-t="details.stay"></p>
+      </article>
+      <article class="good-card" data-reveal>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="17" r="6"/><path d="M18 4v3M18 27v3M5 17h3M28 17h3M8.8 7.8l2.1 2.1M25.1 24.1l2.1 2.1M8.8 26.2l2.1-2.1M27.2 7.8l-2.1 2.1"/><path d="M20 40h18a7 7 0 0 0 0-14 9 9 0 0 0-17 3 5.5 5.5 0 0 0-1 11z"/></svg>
+        <h3>Weather</h3>
+        <p data-t="details.weather"></p>
+      </article>
+      <article class="good-card" data-reveal>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32v22H22l-9 7v-7H8z"/><path d="M16 19h16M16 25h10"/></svg>
+        <h3>Questions?</h3>
+        <p data-t="details.questions"></p>
+        <a class="btn wa-btn" id="contact-link" target="_blank" rel="noopener" hidden>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path class="wa-ring" d="M16 3.5A12.5 12.5 0 0 0 5.2 22.3L3.6 28.4l6.3-1.6A12.5 12.5 0 1 0 16 3.5z"/><path class="wa-phone" d="M11.6 9.6c.4-.5 1.2-.5 1.5.1l1.3 2.6c.2.4.1.9-.2 1.2l-.9.8c.9 1.9 2.4 3.4 4.3 4.3l.8-.9c.3-.3.8-.4 1.2-.2l2.6 1.3c.6.3.6 1.1.1 1.5-1.1.9-2.6 1.3-4 .8-3.6-1.2-6.4-4-7.6-7.6-.5-1.4-.1-2.9.9-3.9z"/></svg>
+          <span>Chat on WhatsApp</span>
+        </a>
+        <a class="wa-number" id="contact-number" target="_blank" rel="noopener" hidden></a>
+      </article>
+    </div>
+  </section>
+
+</div>
+
+  <footer class="foot t-night">
+    <div class="arches arches-top" data-arches="#2e1b44" data-line="#d9b25f" aria-hidden="true"></div>
+    <img class="foot-ganesha" src="assets/img/ganesha.webp" alt="" loading="lazy" decoding="async">
+    <p class="foot-names cn" data-pair data-fit></p>
+    <p class="foot-date" data-t="@dots"></p>
+    <p class="foot-note" data-t="closing"></p>
+    <div class="credit">
+      <img class="credit-seal" src="assets/img/seal.webp" alt="" width="84" height="80" loading="lazy" decoding="async">
+      <span>Made with love by The Wedding Invite Co.</span>
+    </div>
+  </footer>
+</main>
+
+<nav class="dock" id="dock" aria-label="Sections">
+  <a href="#timeline">Timeline</a>
+  <a href="#events">Events</a>
+  <a href="#venue">Venue</a>
+  <a href="#rsvp">RSVP</a>
+  <a href="#good">Info</a>
+</nav>
+
+<button class="sound" id="sound" type="button" aria-label="Mute music" hidden><i></i><i></i><i></i></button>
+
+<div class="cal-menu" id="cal-menu" hidden>
+  <a id="cal-google" target="_blank" rel="noopener">Google Calendar</a>
+  <a id="cal-ics" download>Apple or Outlook (.ics)</a>
+</div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/reply.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

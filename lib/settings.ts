@@ -8,8 +8,9 @@ export const SETTING_FIELDS = [
   { key: "addon_pages", label: "Add-on price: save-the-date and thank-you pages (The Studio)", type: "text" },
   { key: "bundle_price", label: "Third package: invitation + printed QR cards, price", type: "text", help: "For example from ₹7,499. Fill this to show a third package card." },
   { key: "bundle_note", label: "Third package: what it includes", type: "textarea", help: "One item per line. For example: The Studio / 100 printed cards with your QR code / Delivered to your home." },
-  { key: "stats_invites", label: "Invitations delivered", type: "text", help: "A number, for example 24. Shown with guests reached once filled." },
-  { key: "stats_guests", label: "Guests reached", type: "text", help: "A number, for example 6,500." },
+  { key: "stats_pages", label: "Pages created (the line with the stars)", type: "text", help: "Shown with the stars above both headlines, for example 693. Use your real count. While it's empty the line shows Events created instead." },
+  { key: "stats_invites", label: "Events created", type: "text", help: "Shown near the top of the home page and the builder, for example 250+. Empty hides it." },
+  { key: "stats_guests", label: "Guests delighted", type: "text", help: "Shown next to it, for example 50K+. Empty hides it. The number of designs between them counts itself." },
   { key: "turnaround", label: "Turnaround", type: "text", help: "For example: Preview in 48 hours, live in 5 days." },
   { key: "payment_terms", label: "Payment terms", type: "text", help: "For example: 50% to start, 50% before the link goes live." },
   { key: "revisions", label: "Changes and revisions", type: "text", help: "Not shown on the site any more: the rounds sit in the small Details fold of The Studio and The Signature. Kept for your reference." },
@@ -33,22 +34,33 @@ export const SETTING_FIELDS = [
   { key: "addon_b_seal", label: "Builder add-on: a wax seal with their initials (set up by the team), in rupees", type: "text", help: "Empty means ₹499." },
   { key: "intl_prices", label: "Builder: prices in other currencies", type: "textarea", help: "Visitors outside India see prices in their own currency. One line per currency you want to change, for example: USD simple 29, story 39, links 15, domain 25, year 9, language 12, colours 10, seal 7, custom 79, custom_simple 69. Anything you leave out keeps our default. One price covers every function on the invitation. Card payments in other currencies need Razorpay international payments switched on." },
   { key: "first_offer", label: "Builder: 10% off for first-timers", type: "toggle", help: "Shows a bar offering 10% off. Couples get a code after giving their names, WhatsApp number and email, and you get them as a lead." },
+  { key: "gift_boxes", label: "Gift boxes: one a day until 1 January 2027", type: "toggle", help: "The gift box page, the gift icon in the builder and the band on both home pages. They all disappear on their own after 1 January." },
+  { key: "gift_days", label: "Gift boxes: what's inside each day", type: "textarea", help: "One line per day you want to change, the date and the percentage, for example: 2026-12-24 10. Never more than 10. Days you leave out keep ours, from 5 to 10 (the full list is in Gifts). Changing today's box doesn't change codes people already opened." },
+  { key: "business_tiers", label: "For business: discount when they buy several invitations", type: "textarea", help: "One line per step: how many invitations, then the percentage off. Earlier orders from the same WhatsApp number count too. Empty means: 3 5, 5 8, 10 10 (5% from three invitations, 8% from five, 10% from ten)." },
   { key: "addon_round", label: "Add-on price: an extra round of changes (The Studio and The Signature)", type: "text", help: "After the rounds included: 2 with The Studio, 3 with The Signature. Empty means ₹999." },
   { key: "addon_year", label: "Add-on price: one more year live (The Studio and The Signature)", type: "text", help: "These stay live until a week after the couple's last function. Empty means ₹399." },
   { key: "call_link", label: "Link for “Book a free call”", type: "url", help: "A Calendly or Google Calendar booking link. Empty opens WhatsApp with a message asking for a call." },
   { key: "upi_id", label: "UPI ID for builder payments", type: "text", help: "For example yourname@okbank. Couples see a QR code with the amount filled in, then tell us their transaction ID. Only used while Razorpay keys aren't set." },
   { key: "upi_name", label: "Name on the UPI account", type: "text", help: "Shown to couples next to the QR code, for example Kevin Varghese." },
+  { key: "google_client_id", label: "Log in with Google: client ID", type: "text", help: "From Google Cloud → Google Auth Platform → Clients. It ends in .apps.googleusercontent.com and isn't a secret. Until it's filled in, couples log in with a code we email and the Google button stays hidden." },
   { key: "autoreply", label: "Instant reply to new enquiries", type: "toggle", help: "Sends the couple a thank-you right after they enquire: by WhatsApp when WAHA is set up, otherwise by email if they gave one." },
+  { key: "wa_reply", label: "Answer new WhatsApp messages by name", type: "toggle", help: "When someone writes to our WhatsApp number, they get an answer with their first name and a link to the design they asked about. Once one of us replies from the phone, the automatic answers stop in that chat for a day. Works only after the number is connected to WhatsApp's Cloud API (the WHATSAPP_CLOUD lines in the server settings)." },
+  { key: "wa_reply_design", label: "WhatsApp answer when they name a design", type: "textarea", help: "Write {name} for their first name, {design} for the design and {link} for its page. Empty means our usual words: Hi {name}! 😊 {design} is a lovely choice. Here it is 💌 {link}" },
+  { key: "wa_reply_hello", label: "WhatsApp answer to any other first message", type: "textarea", help: "Sent once a week at most to the same person. {name}, {studio} and {link} (all our designs) work here. Empty means our usual words." },
 ] as const;
 
-export type SettingKey = (typeof SETTING_FIELDS)[number]["key"] | "addon_b_build" | "addon_chapters" | "offer_ends" | "founder_photo" | "seed_keerthy" | "seed_keerthy2" | "seed_twelve" | "seed_works";
+export type SettingKey = (typeof SETTING_FIELDS)[number]["key"] | "addon_b_build" | "addon_chapters" | "offer_ends" | "founder_photo" | "seed_keerthy" | "seed_keerthy2" | "seed_twelve" | "seed_works" | "seed_works2";
 export type Settings = Partial<Record<SettingKey, string>>;
 
 const DEFAULTS: Settings = {
   founder_name: "Kevin Varghese & Greeny Saju",
   founder_story: "We built the first one for our sister's wedding, because a PDF couldn't hold four functions and two families. Every invitation since is planned with us, directly on WhatsApp.",
   autoreply: "on",
+  wa_reply: "on",
   first_offer: "on",
+  gift_boxes: "on",
+  stats_invites: "250+",
+  stats_guests: "50K+",
   addon_year: "₹399",
   addon_domain: "₹1,599",
   addon_links: "₹999",

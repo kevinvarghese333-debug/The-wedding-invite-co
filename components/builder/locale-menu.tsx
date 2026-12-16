@@ -35,10 +35,10 @@ function Menu({ label, button, children }: { label: string; button: React.ReactN
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="hover:bg-accent text-foreground/80 inline-flex h-9 items-center gap-1.5 px-2 text-[13px] font-medium tracking-wide transition-colors"
+        className="hover:bg-accent text-foreground/80 inline-flex h-9 items-center gap-1.5 px-2 text-[13px] font-medium tracking-wide transition-colors max-sm:px-1.5 max-sm:text-[12px]"
       >
         {button}
-        <ChevronDown className="size-3.5 opacity-60" aria-hidden />
+        <ChevronDown className="size-3.5 opacity-60 max-sm:hidden" aria-hidden />
       </button>
       {open ? (
         <div role="listbox" aria-label={label} className="bg-background absolute right-0 z-50 mt-1 max-h-[70vh] w-60 overflow-y-auto border py-1 shadow-lg">
@@ -82,7 +82,7 @@ export function LocaleMenu() {
 
   return (
     <div className="flex items-center">
-      <Menu label={t("currency")} button={<><span aria-hidden>{CURRENCY_INFO[cur].flag}</span>{cur}</>}>
+      <Menu label={t("currency")} button={<><span aria-hidden className="max-sm:hidden">{CURRENCY_INFO[cur].flag}</span>{cur}</>}>
         {(close) =>
           CURRENCIES.map((c) => (
             <Option key={c} on={c === cur} onPick={() => (close(), pickCurrency(c))}>
@@ -93,7 +93,7 @@ export function LocaleMenu() {
           ))
         }
       </Menu>
-      <Menu label={t("language")} button={<><span aria-hidden>{LANG_INFO[lang].flag}</span><span className="max-sm:hidden">{LANG_INFO[lang].name}</span><span className="sm:hidden">{lang.toUpperCase()}</span></>}>
+      <Menu label={t("language")} button={<><span aria-hidden className="max-sm:hidden">{LANG_INFO[lang].flag}</span><span className="max-sm:hidden">{LANG_INFO[lang].name}</span><span className="sm:hidden">{lang.toUpperCase()}</span></>}>
         {(close) =>
           LANGS.map((l) => (
             <Option key={l} on={l === lang} onPick={() => (close(), pickLang(l))}>

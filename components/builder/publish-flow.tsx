@@ -11,7 +11,7 @@ import { useBase, useLocale } from "@/components/builder/base";
 import { AddonPicker } from "@/components/builder/funnel";
 import { ADDONS, totalFor, type AddonId, type Prices } from "@/lib/builder/addons";
 import { cn } from "@/lib/utils";
-import { afterCoupon, money } from "@/lib/money";
+import { applyCode, money, type CodeInfo } from "@/lib/money";
 
 type Props = {
   siteId: string;
@@ -29,8 +29,8 @@ type Props = {
   razorpay: boolean;
   upi: { id: string; name: string; uri: string; qr: string; note: string } | null;
   claimRef: string;
-  /** A first-timer code already checked on the server (saved on this device, or used at an earlier checkout) */
-  coupon: { code: string; percent: number } | null;
+  /** A code already checked on the server (saved on this device, or used at an earlier checkout) */
+  coupon: CodeInfo | null;
 };
 
 type RzpResponse = { razorpay_payment_id: string; razorpay_order_id: string; razorpay_signature: string };
@@ -71,9 +71,9 @@ export function PublishFlow(p: Props) {
   const [coupon, setCoupon] = React.useState(p.coupon);
   const [codeState, setCodeState] = React.useState<"" | "checking" | "bad">("");
   const total = totalFor(p.prices, addons);
-  const net = coupon ? afterCoupon(total, coupon.percent, cur) : total;
+  const net = coupon ? applyCode(total, coupon, cur) : total;
 
-  // Check a typed first-timer code.
+  // Check a typed code: first-timer, gift box or one from a business.
   const checked = React.useRef(p.coupon?.code ?? "");
   React.useEffect(() => {
     const c = code.trim().toUpperCase();
@@ -87,10 +87,10 @@ export function PublishFlow(p: Props) {
     setCodeState("checking");
     const id = setTimeout(async () => {
       checked.current = c;
-      const r = await fetch(`/api/build/offer?code=${encodeURIComponent(c)}&site=${p.siteId}`).catch(() => null);
+      const r = await fetch(`/api/build/offer?code=${encodeURIComponent(c)}&site=${p.siteId}&cur=${cur}`).catch(() => null);
       const j = r ? await r.json().catch(() => null) : null;
       if (j?.ok) {
-        setCoupon({ code: j.code, percent: j.percent });
+        setCoupon({ code: j.code, percent: j.percent, value: j.value, from: j.from });
         setCodeState("");
       } else {
         setCoupon(null);
@@ -98,7 +98,7 @@ export function PublishFlow(p: Props) {
       }
     }, 400);
     return () => clearTimeout(id);
-  }, [code, p.siteId]);
+  }, [code, p.siteId, cur]);
 
   React.useEffect(() => {
     if (stage !== "form") return;
@@ -311,17 +311,17 @@ export function PublishFlow(p: Props) {
               <AddonPicker prices={p.prices} initial={p.addons} onChange={setAddons} mode="publish" coupon={coupon} />
             </Card>
             <Card className="gap-3 p-6">
-              <Label htmlFor="p-code" className="font-semibold">First-timer code (optional)</Label>
-              <Input id="p-code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="TWIC-XXXXXX" autoCapitalize="characters" autoComplete="off" spellCheck={false} className="max-w-xs font-mono tracking-wider" aria-describedby="p-code-msg" />
+              <Label htmlFor="p-code" className="font-semibold">Discount or gift code (optional)</Label>
+              <Input id="p-code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="CODE-XXXXXX" autoCapitalize="characters" autoComplete="off" spellCheck={false} className="max-w-xs font-mono tracking-wider" aria-describedby="p-code-msg" />
               <p id="p-code-msg" role="status" className={cn("text-xs", coupon ? "text-[#2F4A2E]" : codeState === "bad" ? "text-destructive" : "text-muted-foreground")}>
                 {coupon ? (
-                  <><Check className="mr-1 inline size-3" />{coupon.percent}% off applied</>
+                  <><Check className="mr-1 inline size-3" />{coupon.from ? `A gift from ${coupon.from}. ${rupee(total - net)} is already paid.` : `${coupon.percent}% off applied`}</>
                 ) : codeState === "checking" ? (
                   "Checking…"
                 ) : codeState === "bad" ? (
                   "That code isn't valid, or it's been used already."
                 ) : (
-                  "Got a code for 10% off? Enter it here."
+                  "A first-timer code, one from a gift box, or a gift code someone sent you. One code per invitation."
                 )}
               </p>
             </Card>
@@ -333,17 +333,19 @@ export function PublishFlow(p: Props) {
                 </p>
               ) : null}
               <Button type="submit" size="lg" disabled={stage === "paying" || !slugState.ok}>
-                {stage === "paying" ? <Loader2 className="animate-spin" /> : <Lock />} {p.razorpay ? `Pay ${rupee(net)} and publish` : `Continue to pay ${rupee(net)}`}
+                {stage === "paying" ? <Loader2 className="animate-spin" /> : <Lock />} {net <= 0 ? "Publish, nothing to pay" : p.razorpay ? `Pay ${rupee(net)} and publish` : `Continue to pay ${rupee(net)}`}
               </Button>
               <p className="text-muted-foreground text-xs">
-                {p.razorpay
+                {net <= 0
+                  ? "Your invitation goes live straight away."
+                  : p.razorpay
                   ? cur === "INR"
                     ? "UPI, cards and net banking through Razorpay."
                     : "Secure card payment through Razorpay."
                   : cur === "INR" && p.upi
                     ? "Pay by UPI from any app: Google Pay, PhonePe, Paytm or BHIM."
                     : "We send you the payment details on WhatsApp."}{" "}
-                One-time payment, no subscription.
+                {net <= 0 ? null : "One-time payment, no subscription."}
               </p>
             </Card>
           </form>
@@ -382,7 +384,7 @@ export function PublishFlow(p: Props) {
           {coupon ? (
             <p className="text-primary flex items-baseline justify-between gap-3">
               <span>
-                {coupon.code} · {coupon.percent}% off
+                {coupon.code} · {coupon.from ? `gift from ${coupon.from}` : `${coupon.percent}% off`}
               </span>
               <span className="lining-nums">-{rupee(Math.round((total - net) * 100) / 100)}</span>
             </p>

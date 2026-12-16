@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Wedding Invite Co.</title>
+<meta name="theme-color" content="#0f1420">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<noscript><style>#gate{display:none}.reveal{opacity:1;transform:none}</style></noscript>
+
+<div id="gate" class="night" role="dialog" aria-label="Open the invitation">
+  <div class="stars"></div>
+  <div class="inner">
+    <svg class="cross" viewBox="0 0 24 40" fill="none" stroke="#e6cf9c" stroke-width="1.4" aria-hidden="true"><path d="M12 2v36M4 12h16"/></svg>
+    <div class="eyebrow" data-t="cover.label"></div>
+    <div class="pair"><b class="ln" data-pair="first" data-fit></b><i data-t="cover.and"></i><b class="ln" data-pair="second" data-fit></b></div>
+    <button class="btn-open" id="openBtn" data-t="cover.button"></button>
+  </div>
+  <img class="night-church" data-church alt="" aria-hidden="true">
+</div>
+
+<canvas id="petals" aria-hidden="true"></canvas>
+<audio id="audio" loop preload="none"></audio>
+<button id="music" aria-label="Turn the music on or off"><span class="bars"><i></i><i></i><i></i><i></i></span></button>
+
+<section id="hero" class="night">
+  <div class="stars"></div>
+  <div class="inner">
+    <div class="eyebrow reveal" data-t="opening.label"></div>
+    <div class="hero-couples">
+      <div class="hero-couple m reveal d1" data-stack="first"></div>
+      <div class="hero-divider reveal d2" aria-hidden="true">✦</div>
+      <div class="hero-couple s reveal d2" data-stack="second"></div>
+    </div>
+    <div class="hero-date reveal d3"><i></i><span data-t="@when"></span><i></i></div>
+    <div class="tag reveal d3" data-t="@where"></div>
+  </div>
+  <img class="night-church" data-church alt="" aria-hidden="true">
+</section>
+
+<section id="invite">
+  <div class="wrap">
+    <svg class="cross-sm reveal" viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2v36M4 12h16"/></svg>
+    <p class="lead reveal d1" id="lead"></p>
+    <div class="ornament reveal d2">✦</div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="eyebrow" style="color:var(--gold)" data-t="story.label"></div><h2 class="script" style="margin-top:6px" data-t="story.title" data-fit></h2><p data-t="story.line"></p></div>
+    <div class="story-track" id="storyTrack">
+      <svg class="story-svg" id="storySvg" viewBox="0 0 400 1000" aria-hidden="true">
+        <path class="ghost" id="pS0" d=""/><path class="ghost" id="pM0" d=""/>
+        <path class="s draw" id="pS" d=""/><path class="m draw" id="pM" d=""/>
+      </svg>
+      <div class="story-parents reveal">
+        <div class="home-mark"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 19L20 7l14 12M10 16v16h20V16"/><path d="M20 32v-8M16 22h8"/></svg></div>
+        <div class="names" style="margin-top:18px" data-t="parents.names" data-fit></div>
+        <div class="house" data-t="parents.home"></div>
+      </div>
+      <div id="chapters"></div>
+      <div class="altar reveal" id="altar">
+        <div class="arch"><img data-church data-alt="church"></div>
+        <h3 data-t="altar.title"></h3>
+        <p data-t="altar.text"></p>
+        <p class="when2" id="altarWhen"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="couples" class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="eyebrow" style="color:var(--gold)" data-t="couplesText.label"></div><h2 style="margin-top:8px" data-t="couplesText.title"></h2><div class="ornament">✦</div></div>
+    <div class="couples" id="cards"></div>
+    <p class="quote reveal" data-t="couplesText.quote"></p>
+  </div>
+</section>
+
+<section id="day" class="sec">
+  <div class="stars"></div>
+  <div class="wrap" style="position:relative;z-index:2">
+    <div class="sec-head reveal"><div class="eyebrow" style="color:var(--gold-lt)" data-t="day.label"></div><h2 style="margin-top:8px" data-t="day.title"></h2></div>
+    <div class="when reveal">
+      <div><div class="k">Day</div><div class="v" data-t="@weekday"></div></div>
+      <div><div class="k">Date</div><div class="v" data-t="@date"></div></div>
+      <div><div class="k">Time</div><div class="v" data-t="@time"></div></div>
+    </div>
+    <div class="count reveal d1" id="count" role="timer" aria-label="Time until the wedding">
+      <div class="u"><div class="n" id="cd-d">00</div><div class="l">Days</div></div>
+      <div class="u"><div class="n" id="cd-h">00</div><div class="l">Hours</div></div>
+      <div class="u"><div class="n" id="cd-m">00</div><div class="l">Minutes</div></div>
+      <div class="u"><div class="n" id="cd-s">00</div><div class="l">Seconds</div></div>
+    </div>
+    <p class="count-note reveal d2" id="countNote" data-t="day.line"></p>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<section id="moments" class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="eyebrow" style="color:var(--gold)" data-t="moments.label"></div><h2 style="margin-top:8px" data-t="moments.title"></h2><div class="ornament">✦</div></div>
+    <div id="galleries"></div>
+  </div>
+</section>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Photograph"><img alt=""><button type="button" aria-label="Close">×</button></div>
+
+<section id="families" class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="eyebrow" style="color:var(--gold)" data-t="families.label"></div><h2 style="margin-top:8px" data-t="families.title"></h2><div class="ornament">✦</div></div>
+    <div class="fams" id="fams"></div>
+  </div>
+</section>
+
+<section id="venue" class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="eyebrow" style="color:var(--gold)" data-t="venue.label"></div><h2 style="margin-top:8px" data-t="venue.title"></h2></div>
+    <div class="venue reveal">
+      <div class="info">
+        <img class="venue-ph" data-church data-alt="church" loading="lazy">
+        <p id="venueWhen"></p>
+        <a class="btn" id="mapBtn" target="_blank" rel="noopener" data-t="venue.button"></a>
+        <address class="addr"><b data-t="@venue"></b><span data-t="venue.address"></span></address>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="finale" aria-label="Two pairs of white doves, one with a lilac ribbon and one with a sage ribbon, tie their ribbons into one bow over the church">
+  <div class="fin-head reveal"><div class="eyebrow" style="color:var(--gold)" data-t="finale.label"></div><h2 data-t="finale.title"></h2></div>
+  <div class="fin-stage" id="finStage">
+    <div class="fin-doves" id="finDoves"><img class="cp cp-l" src="assets/two-couples.webp" alt=""><img class="cp cp-r" src="assets/two-couples.webp" alt=""></div>
+    <p class="fn fn-l" data-names="first"></p>
+    <p class="fn fn-r" data-names="second"></p>
+    <img class="fin-church" data-church data-alt="church" loading="lazy">
+  </div>
+  <p class="fin-blessing reveal"><b style="font-weight:400" data-t="finale.line"></b><span data-t="finale.blessing"></span></p>
+</section>
+
+<section id="rsvp" class="sec">
+  <div class="sec-head reveal"><svg class="rsvp-mark" viewBox="0 0 150 34" aria-hidden="true"><path pathLength="1" stroke="#9a7397" d="M4 8C40 8 48 30 75 17S112 6 146 26"/><path pathLength="1" stroke="#7f9a7a" d="M4 26C40 26 48 4 75 17s37 11 71-9"/></svg><div class="eyebrow" style="color:var(--gold)" data-t="rsvp.label"></div><h2 style="margin-top:8px" data-t="rsvp.title"></h2><p data-t="rsvp.line"></p></div>
+  <div class="reply" id="reply"></div>
+</section>
+
+<footer id="closing" class="night">
+  <div class="stars"></div>
+  <div class="inner">
+    <svg class="reveal" viewBox="0 0 24 40" width="22" style="margin:0 auto 26px;display:block" fill="none" stroke="#e6cf9c" stroke-width="1.5" aria-hidden="true"><path d="M12 2v36M4 12h16"/></svg>
+    <p class="big reveal" data-t="closing.text"></p>
+    <div class="thanks reveal d1" data-t="closing.thanks"></div>
+    <div class="from reveal d2" id="from"></div>
+    <div class="maker reveal d3"><img src="assets/twic-seal.webp" alt="" width="36" height="36"><span>Made with love by The Wedding Invite Co.</span></div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/reply.js"></script>
+<script src="js/content.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -5,18 +5,21 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { SETTING_FIELDS, getSettings } from "@/lib/settings";
+import { replyReady } from "@/lib/whatsapp-reply";
 import { saveSettings } from "@/app/admin/settings-actions";
 
 export const dynamic = "force-dynamic";
 
 const GROUPS: [string, string[]][] = [
   ["Support (shown in the builder)", ["support_phone", "support_hours", "support_email", "call_link"]],
-  ["Builder payments", ["builder_price", "builder_price_story", "builder_price_was", "addon_b_links", "addon_b_domain", "addon_b_year", "upi_id", "upi_name"]],
-  ["Prices", ["addon_year", "addon_links", "addon_domain", "addon_language", "addon_pages", "bundle_price", "bundle_note"]],
+  ["Builder payments", ["builder_price", "builder_price_story", "builder_price_was", "addon_b_links", "addon_b_domain", "addon_b_year", "addon_b_language", "addon_b_colours", "addon_b_seal", "addon_b_custom", "addon_b_custom_simple", "intl_prices", "first_offer", "upi_id", "upi_name"]],
+  ["Gift boxes and gift codes", ["gift_boxes", "gift_days", "business_tiers"]],
+  ["Logging in", ["google_client_id"]],
+  ["Prices", ["addon_year", "addon_round", "addon_links", "addon_domain", "addon_language", "addon_pages", "bundle_price", "bundle_note"]],
   ["Good to know (shown under the packages)", ["turnaround", "payment_terms", "refund_policy"]],
-  ["Numbers", ["stats_invites", "stats_guests"]],
+  ["Numbers", ["stats_pages", "stats_invites", "stats_guests"]],
   ["Founder and social", ["founder_name", "founder_story", "instagram_url"]],
-  ["Enquiries", ["autoreply"]],
+  ["Enquiries and WhatsApp", ["autoreply", "wa_reply", "wa_reply_design", "wa_reply_hello"]],
 ];
 
 export default async function SettingsPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
@@ -35,6 +38,11 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
         {GROUPS.map(([title, keys]) => (
           <Card key={title} className="gap-5 p-5">
             <h2 className="text-lg font-semibold">{title}</h2>
+            {title.startsWith("Enquiries") ? (
+              <p className={`rounded-lg px-4 py-3 text-sm ${replyReady() ? "bg-emerald-50 text-emerald-800" : "bg-amber-50 text-amber-900"}`}>
+                {replyReady() ? "WhatsApp is connected. New messages are answered by name." : "WhatsApp isn't connected yet, so nobody gets an automatic answer by name."}
+              </p>
+            ) : null}
             {keys.map((k) => {
               const f = byKey[k];
               const id = `s-${k}`;
@@ -42,6 +50,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
               if (f.type === "toggle")
                 return (
                   <label key={k} className="flex items-start gap-3 text-sm">
+                    <input type="hidden" name="_field" value={k} />
                     <input type="checkbox" name={k} defaultChecked={s[f.key] !== "off"} className="accent-primary mt-0.5 size-4" />
                     <span>
                       <span className="font-medium">{f.label}</span>
@@ -51,6 +60,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
                 );
               return (
                 <div key={k} className="grid gap-2">
+                  <input type="hidden" name="_field" value={k} />
                   <Label htmlFor={id}>{f.label}</Label>
                   {f.type === "textarea" ? (
                     <Textarea id={id} name={k} rows={3} defaultValue={s[f.key] ?? ""} />
