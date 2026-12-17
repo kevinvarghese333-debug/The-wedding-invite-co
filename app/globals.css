@@ -648,7 +648,9 @@
 .gc-copy h1 em { color: #efcf93; font-weight: 400; }
 .gc-lead { margin-top: 22px; max-width: 34em; font-size: 18px; line-height: 1.55; color: #f1dccb; }
 .gc-today { display: grid; justify-items: center; }
-.gc-big { position: relative; display: block; width: min(100%, 520px); perspective: 1400px; cursor: pointer; }
+.gc-big { --r: 1.333; --off: 290px; --min: 300px; position: relative; display: block; width: min(100%, 520px, max(var(--min), calc((100svh - var(--off)) * var(--r)))); perspective: 1400px; cursor: pointer; }
+.gc-big:has(.gb-tall) { --r: .75; }
+.gc-big:has(.gb-round) { --r: 1; }
 .gc-big:disabled { cursor: default; }
 .gc-big .gb { transform-style: preserve-3d; }
 .gc-big[data-stage="closed"] .gb { animation: gc-float 5s ease-in-out infinite; }
@@ -725,7 +727,7 @@
   .gc-copy { text-align: center; }
   .gc-copy h1 { margin-top: 12px; }
   .gc-lead { margin: 14px auto 0; font-size: 16px; }
-  .gc-big { width: min(100%, 420px); }
+  .gc-big { --off: 430px; --min: 280px; max-width: 420px; }
   .gc-under { margin-top: 24px; }
   .gc-grid { grid-template-columns: repeat(2, 1fr); border-left: 0; }
   .gc-grid > li { min-height: 258px; padding: 14px 10px 16px; }
