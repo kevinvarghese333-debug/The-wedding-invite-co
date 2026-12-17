@@ -71,7 +71,7 @@ One Next.js app serves **two sites** from one Docker container on Kev's Hostinge
   ("Check my date" vs "Start my invitation", `components/landing/cta.tsx`). Meta Pixel events in `lib/track.ts`.
 - No "free preview" from the team any more: the site sends couples who want a preview to the builder, where every
   unpaid draft (editor, preview link, thumbnails) carries a watermark (`lib/builder/watermark.ts`) until it's paid.
-- WhatsApp numbers live in the VPS `.env`: `PUBLIC_WHATSAPP` (919526287359) is the number couples chat with;
+- WhatsApp numbers live in the VPS `.env`: `PUBLIC_WHATSAPP` (919744351013) is the number couples chat with;
   `NOTIFY_WHATSAPP` (919747351013) gets new-lead alerts. Admin → Settings support phone overrides the builder's.
 
 ## Data

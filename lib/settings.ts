@@ -59,6 +59,7 @@ const DEFAULTS: Settings = {
   wa_reply: "on",
   first_offer: "on",
   gift_boxes: "on",
+  stats_pages: "693",
   stats_invites: "250+",
   stats_guests: "50K+",
   addon_year: "₹399",
