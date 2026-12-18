@@ -750,6 +750,7 @@ export default function Home() {
             ))}
             <a href="/blog" className="hover:text-foreground underline-offset-4 hover:underline">Blog</a>
             <a href="/privacy" className="hover:text-foreground underline-offset-4 hover:underline">Privacy</a>
+            <a href="/terms" className="hover:text-foreground underline-offset-4 hover:underline">Terms</a>
           </nav>
           <p className="text-muted-foreground w-full text-center text-[13px]">© {new Date().getFullYear()} {STUDIO} · Wedding invitation websites, made in Kerala.</p>
         </div>

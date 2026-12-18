@@ -61,6 +61,7 @@ export function BlogFooter() {
           <a key={x.slug} href={`/${x.slug}`} className="hover:text-foreground">{x.nav}</a>
         ))}
         <a href="/privacy" className="hover:text-foreground">Privacy</a>
+        <a href="/terms" className="hover:text-foreground">Terms</a>
       </nav>
       <p className="text-muted-foreground mt-4 text-center text-[13px]">© {new Date().getFullYear()} {STUDIO} · Wedding invitation websites, made in Kerala.</p>
     </footer>

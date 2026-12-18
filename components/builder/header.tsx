@@ -75,7 +75,8 @@ export async function BuilderFooter() {
     <footer className="text-muted-foreground border-t border-[#e9dfd3] bg-[#fbf8f3] py-10 text-center text-sm">
       <p>
         {STUDIO} · <a href={siteUrl()} className="underline underline-offset-4">theweddinginviteco.xyz</a> ·{" "}
-        <a href={`${siteUrl()}/privacy`} className="underline underline-offset-4">{t("privacy")}</a>
+        <a href={`${siteUrl()}/privacy`} className="underline underline-offset-4">{t("privacy")}</a> ·{" "}
+        <a href={`${siteUrl()}/terms`} className="underline underline-offset-4">{t("terms")}</a>
       </p>
       <p className="mt-3 text-xs opacity-80">
         <a href="https://db-ip.com" className="underline underline-offset-4" rel="noopener">IP Geolocation by DB-IP</a>

@@ -162,6 +162,7 @@ export default async function AudiencePage({ params }: { params: Promise<{ audie
           ))}
           <a href="/blog" className="hover:text-foreground">Blog</a>
           <a href="/privacy" className="hover:text-foreground">Privacy</a>
+          <a href="/terms" className="hover:text-foreground">Terms</a>
         </nav>
         <p className="text-muted-foreground mt-4 text-center text-[13px]">© {new Date().getFullYear()} {STUDIO} · Wedding invitation websites, made in Kerala.</p>
       </footer>

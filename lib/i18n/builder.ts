@@ -27,6 +27,7 @@ const S = {
   nav_custom: ["Have us design it", "Von uns gestalten lassen", "Que lo diseñemos nosotros", "Le faire créer par nous", "Deixe que a gente crie", "Fallo creare a noi", "हमसे बनवाएँ", "ഞങ്ങൾ ഒരുക്കിത്തരാം"],
   currency: ["Currency", "Währung", "Moneda", "Devise", "Moeda", "Valuta", "मुद्रा", "കറൻസി"],
   language: ["Language", "Sprache", "Idioma", "Langue", "Idioma", "Lingua", "भाषा", "ഭാഷ"],
+  terms: ["Terms", "AGB", "Términos", "Conditions", "Termos", "Termini", "नियम और शर्तें", "നിബന്ധനകൾ"],
   privacy: ["Privacy", "Datenschutz", "Privacidad", "Confidentialité", "Privacidade", "Privacy", "गोपनीयता", "സ്വകാര്യത"],
 
   nav_login: ["Log in", "Anmelden", "Entrar", "Se connecter", "Entrar", "Accedi", "लॉग इन", "ലോഗിൻ"],
