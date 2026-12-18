@@ -31,6 +31,8 @@ import { whatsappHref } from "@/lib/whatsapp";
 import { PaperHero, PaperOrigin, PaperSamples } from "@/components/landing/paper";
 import { StickyCta, TrustStrip, InlineCta } from "@/components/landing/funnel";
 import { WhatsAppMoment } from "@/components/landing/whatsapp-chat";
+import { searchConsoleCode } from "@/lib/google-analytics";
+import { JsonLd, faqNode, graph, orgNode, reviewsFor, websiteNode } from "@/lib/schema";
 import { CoupleWords } from "@/components/landing/couple-words";
 import { ReviewLine } from "@/components/landing/review-line";
 import { giftSeason } from "@/lib/builder/gifts";
@@ -53,7 +55,8 @@ import { AUDIENCES } from "@/lib/audiences";
 
 // The home page names itself as the canonical address (other pages set their own).
 export function generateMetadata() {
-  return { alternates: { canonical: `${(process.env.SITE_URL || "http://localhost:3000").replace(/\/$/, "")}/` } };
+  const gsc = searchConsoleCode();
+  return { alternates: { canonical: `${(process.env.SITE_URL || "http://localhost:3000").replace(/\/$/, "")}/` }, ...(gsc ? { verification: { google: gsc } } : {}) };
 }
 
 const rupeesPlain = (n: number) => `₹${n.toLocaleString("en-IN")}`;
@@ -211,33 +214,23 @@ export default function Home() {
   const packages = packageList(st, prices(), storyPrice(), designCount, DESIGNS.length);
   const founderLabel = /&| and /i.test(st.founder_name || "") ? "Founders" : "Founder";
   const goodToKnow = ([["Turnaround", st.turnaround], ["Payment", st.payment_terms], ["If it's not right", st.refund_policy]] as [string, string | undefined][]).filter(([, v]) => v);
-  const faqLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
-  };
-  const orgLd = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: STUDIO,
-    url: siteUrl(),
-    logo: `${siteUrl()}/media/seal.webp`,
-    image: `${siteUrl()}/og.jpg`,
-    description: "Custom wedding invitation websites from Kerala, sent on WhatsApp, with RSVP for every function.",
-    areaServed: ["Kerala", "India", "United Arab Emirates", "United Kingdom"],
-    priceRange: `${rupeesPlain(prices().base)} to ₹8,490+`,
-    sameAs: st.instagram_url ? [st.instagram_url] : undefined,
-    makesOffer: [
-      { "@type": "Offer", name: "The Collection", price: String(prices().base), priceCurrency: "INR" },
-      { "@type": "Offer", name: "The Studio", price: "4999", priceCurrency: "INR" },
-      { "@type": "Offer", name: "The Signature", priceSpecification: { "@type": "PriceSpecification", minPrice: "8490", priceCurrency: "INR" } },
-    ],
-  };
+  // What Google reads about this page: the business (with its offers and the couples' words shown below), the site name and the FAQ.
+  const ld = graph(
+    orgNode({
+      makesOffer: [
+        { "@type": "Offer", name: "The Collection", description: "Design your own invitation website in our builder", price: String(prices().base), priceCurrency: "INR", url: `${builderUrl()}/` },
+        { "@type": "Offer", name: "The Studio", description: "An invitation website designed for you by our team", price: "4999", priceCurrency: "INR" },
+        { "@type": "Offer", name: "The Signature", description: "A fully custom invitation website with your story", priceCurrency: "INR", priceSpecification: { "@type": "PriceSpecification", minPrice: "8490", priceCurrency: "INR" } },
+      ],
+      ...reviewsFor(24),
+    }),
+    websiteNode(siteUrl()),
+    faqNode(FAQ),
+  );
 
   return (
     <EnquiryProvider whatsapp={wa} builder={builderUrl()}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
+      <JsonLd data={ld} />
       {/* Announcement */}
       <div className="bg-primary text-primary-foreground px-4 py-2.5 text-center text-[13px]">
         {giftSeason() ? (

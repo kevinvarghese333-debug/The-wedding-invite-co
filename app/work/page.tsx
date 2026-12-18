@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { Gallery } from "@/components/work/gallery";
 import { STUDIO, builderUrl, publicWhatsApp, siteUrl } from "@/lib/config";
+import { JsonLd, abs, breadcrumbNode, graph, orgRef } from "@/lib/schema";
 import { listWorks, workCard } from "@/lib/works";
 
 /* Our work: the page we share with new couples. Laid out like the Notion page it replaces: a wide photo, the church,
@@ -25,8 +26,27 @@ const COVER = "h-[24vh] max-h-[300px] min-h-[170px] w-full bg-[#dcdae0] object-c
 export default function WorkPage() {
   const works = listWorks("published").map(workCard).filter((w) => w !== null);
   const chat = `https://wa.me/${publicWhatsApp()}?text=`;
+  const url = `${siteUrl()}/work`;
+  const ld = graph(
+    {
+      "@type": "CollectionPage",
+      "@id": url,
+      url,
+      name: `Our work · ${STUDIO}`,
+      description: DESCRIPTION,
+      isPartOf: { "@id": `${siteUrl()}/#website` },
+      about: orgRef(),
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: works.length,
+        itemListElement: works.map((w, i) => ({ "@type": "ListItem", position: i + 1, name: w.designName ? `${w.names} · ${w.designName}` : w.names, url: abs(w.src) })),
+      },
+    },
+    breadcrumbNode([["Home", `${siteUrl()}/`], ["Our work", url]]),
+  );
   return (
     <div className="min-h-dvh bg-white text-[#201a17]">
+      <JsonLd data={ld} />
       <picture>
         <source media="(min-width: 640px)" srcSet="/work/cover.webp" />
         <img src="/work/cover-phone.webp" alt="" fetchPriority="high" className={COVER} />

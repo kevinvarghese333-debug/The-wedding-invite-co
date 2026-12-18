@@ -21,6 +21,8 @@ import { GiftBand } from "@/components/landing/gift-band";
 import { CoupleWords } from "@/components/landing/couple-words";
 import { ReviewLine } from "@/components/landing/review-line";
 import { TeamFaces } from "@/components/landing/team";
+import { searchConsoleCode } from "@/lib/google-analytics";
+import { JsonLd, graph, orgNode, orgRef, reviewsFor, websiteNode } from "@/lib/schema";
 import { getSettings } from "@/lib/settings";
 import { money, type Occasion } from "@/lib/money";
 import { builderUrl, siteUrl } from "@/lib/config";
@@ -28,7 +30,9 @@ import { builderUrl, siteUrl } from "@/lib/config";
 export async function generateMetadata() {
   const t = await getT();
   const home = builderUrl();
+  const gsc = searchConsoleCode();
   return {
+    ...(gsc ? { verification: { google: gsc } } : {}),
     title: { absolute: `${t("meta_title")} · The Wedding Invite Co.` },
     description: t("hero_text"),
     alternates: {
@@ -73,8 +77,38 @@ export default async function BuilderHome({ searchParams }: { searchParams: Prom
     })),
   ];
 
+  // What Google reads: the business, this site's name, the builder as a web app with its prices, and the designs in it.
+  const home = builderUrl();
+  const here = t.lang === "en" ? home : `${home}/${t.lang}`;
+  const designUrl = (id: string) => `${home}${t.lang === "en" ? "" : `/${t.lang}`}/d/${id}`;
+  const ld = graph(
+    orgNode(reviewsFor(24)),
+    websiteNode(home, t.lang === "en" ? "en-IN" : t.lang),
+    {
+      "@type": "WebApplication",
+      "@id": `${here}#app`,
+      name: t("meta_title"),
+      url: here,
+      description: t("hero_text"),
+      applicationCategory: "DesignApplication",
+      operatingSystem: "Any (web browser)",
+      browserRequirements: "Requires JavaScript",
+      inLanguage: t.lang === "en" ? "en-IN" : t.lang,
+      isAccessibleForFree: true,
+      publisher: orgRef(),
+      offers: { "@type": "AggregateOffer", lowPrice: String(simple.base), highPrice: String(priceBy.story), priceCurrency: cur, offerCount: 2 },
+    },
+    {
+      "@type": "ItemList",
+      name: "Wedding invitation designs",
+      numberOfItems: items.length,
+      itemListElement: items.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, url: designUrl(x.id) })),
+    },
+  );
+
   return (
     <div className="atelier min-h-dvh">
+      <JsonLd data={ld} />
       <OfferBar on={offerOn()} saved={saved} />
       <BuilderHeader base={base} active="designs" />
       {google ? <OneTap clientId={google} /> : null}

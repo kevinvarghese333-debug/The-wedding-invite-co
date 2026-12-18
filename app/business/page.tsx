@@ -10,6 +10,7 @@ import { DESIGNS } from "@/lib/builder/designs";
 import { TEMPLATES } from "@/lib/builder/templates";
 import { publicWhatsApp, siteUrl, STUDIO } from "@/lib/config";
 import { money } from "@/lib/money";
+import { JsonLd, breadcrumbNode, faqNode, graph, orgRef } from "@/lib/schema";
 import { whatsappHref } from "@/lib/whatsapp";
 
 /* For wedding businesses (and families): buy gift codes, give them to couples. Orders go to Admin → Gifts. */
@@ -58,8 +59,28 @@ export default async function BusinessPage() {
     ["Can I use one code twice?", "No, each code works for one invitation. It can't be added to a first-timer code or a gift box code."],
     ["Can you put our logo on it, or make the invitation for the couple?", "Message us on WhatsApp and tell us what you have in mind. We also design invitations from scratch."],
   ];
+  const url = `${siteUrl()}/business`;
+  const ld = graph(
+    {
+      "@type": "Service",
+      "@id": `${url}#service`,
+      name: title,
+      serviceType: "Gift codes for wedding invitation websites",
+      description,
+      url,
+      provider: orgRef(),
+      audience: { "@type": "BusinessAudience", audienceType: "Wedding planners, photographers, venues, jewellers and families" },
+      offers: [
+        { "@type": "Offer", name: "Simple design code", price: String(unit.simple), priceCurrency: cur, url },
+        { "@type": "Offer", name: "Studio design code", price: String(unit.studio), priceCurrency: cur, url },
+      ],
+    },
+    breadcrumbNode([["Home", `${siteUrl()}/`], ["For business", url]]),
+    faqNode(faq),
+  );
   return (
     <div className="bz min-h-dvh bg-[#F8F1EA]">
+      <JsonLd data={ld} />
       {(await pickedCurrency()) ? null : <script dangerouslySetInnerHTML={{ __html: indianTimeScript(cur) }} />}
       <BlogHeader origin="business" at="/business" />
       <main>

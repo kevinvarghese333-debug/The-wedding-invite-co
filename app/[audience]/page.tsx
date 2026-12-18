@@ -15,6 +15,7 @@ import { builderUrl, publicWhatsApp, siteUrl, STUDIO } from "@/lib/config";
 import { whatsappHref } from "@/lib/whatsapp";
 
 // Rendered per request so canonical and share links use the live SITE_URL.
+import { JsonLd, breadcrumbNode, faqNode, graph, orgRef } from "@/lib/schema";
 export const dynamic = "force-dynamic";
 
 export const dynamicParams = false;
@@ -40,11 +41,16 @@ export default async function AudiencePage({ params }: { params: Promise<{ audie
   const chat = whatsappHref(wa, "Hi! We said yes. Now we need an invitation that says it beautifully. Our names are ");
   const samples = SAMPLES.filter((s) => s.tags.includes(a.tag)).slice(0, 6);
   const wrap = "mx-auto w-full max-w-[1100px] px-[clamp(16px,5vw,40px)]";
-  const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: a.faq.map(([q, ans]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: ans } })) };
+  const url = `${siteUrl()}/${a.slug}`;
+  const ld = graph(
+    { "@type": "Service", "@id": `${url}#service`, name: a.nav, serviceType: "Wedding invitation website", description: a.description, url, provider: orgRef(), areaServed: ["Kerala", "India"] },
+    breadcrumbNode([["Home", `${siteUrl()}/`], [a.nav, url]]),
+    faqNode(a.faq),
+  );
 
   return (
     <EnquiryProvider whatsapp={wa} builder={builderUrl()}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      <JsonLd data={ld} />
       <header className="sticky top-0 z-40 border-b bg-[#F8F1EA]/90 backdrop-blur-md">
         <nav aria-label="Main" className={`${wrap} flex h-16 items-center justify-between gap-4`}>
           <a href="/" aria-label={`${STUDIO} home`}>

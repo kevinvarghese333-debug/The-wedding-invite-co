@@ -1,4 +1,5 @@
 import { Logo } from "@/components/landing/art";
+import { gaId } from "@/lib/google-analytics";
 import { STUDIO } from "@/lib/config";
 
 // Rendered per request so canonical and share links use the live SITE_URL.
@@ -13,6 +14,15 @@ export default function Privacy() {
     ["If you log in", ["An account is optional. With Google we receive your name, email address and profile picture, and nothing else: we can't see your Gmail, contacts or files. With an emailed code we keep only your email address.", "We use these to log you in and keep your designs together, never for marketing. You can delete the account yourself at the foot of My designs."]],
     ["Gift boxes and gift codes", ["When you open a gift box we store the code, the date and the internet address it was opened from, so nobody can collect them in bulk.", "When you order gift codes we keep your name, WhatsApp number, email and order, to send the codes and help you with them. The couple sees only the name you asked us to show."]],
     ["Where it is stored", ["On our own server, in a private database. It is not kept in public spreadsheets or shared documents.", "Only the two of you and our small team can see your guest list and replies."]],
+    [
+      "Counting visits",
+      [
+        "We count visits to this website and the builder to see which pages help couples. Our own counter sets no cookies and keeps no names.",
+        ...(gaId()
+          ? ["We also use Google Analytics. Google sets a cookie to tell new visits from repeat ones and sees roughly where you are and what device you use, never your name, number or what you type into a form. In Europe and the UK it counts visits without cookies. We have switched off advertising features."]
+          : []),
+      ],
+    ],
     ["What we never do", ["We never sell, rent or share your details or your guests' details.", "We don't add guests to mailing lists or message them for marketing."]],
     ["Deleting it", ["Ask us on WhatsApp after the wedding and we delete the guest list and replies for good.", "You can also download everything to Excel before you ask."]],
     ["Photos and words you share", ["Photos and words from couples appear on this website only with their permission, and come down when they ask."]],

@@ -32,8 +32,8 @@ export default async function BlogIndex() {
     name: `${STUDIO} Blog`,
     url: `${base}/blog`,
     description: DESCRIPTION,
-    publisher: { "@type": "Organization", name: STUDIO, url: `${base}/`, logo: { "@type": "ImageObject", url: `${base}/icon.png` } },
-    blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `${base}/blog/${p.slug}`, datePublished: p.date })),
+    publisher: { "@type": "Organization", "@id": `${base}/#org`, name: STUDIO, url: `${base}/`, logo: { "@type": "ImageObject", url: `${base}/media/seal.webp`, width: 480, height: 480 } },
+    blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `${base}/blog/${p.slug}`, datePublished: p.date, author: { "@type": "Person", name: p.author }, image: p.cover ? `${base}${blogImageUrl(p.slug, p.cover)}` : `${base}/og.jpg` })),
   };
 
   return (

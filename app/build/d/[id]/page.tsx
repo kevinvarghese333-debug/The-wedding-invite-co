@@ -15,6 +15,8 @@ import { razorpayReady } from "@/lib/builder/razorpay";
 import { getSettings } from "@/lib/settings";
 import { startDesign } from "@/app/build/actions";
 import { builderUrl } from "@/lib/config";
+import { JsonLd, abs, breadcrumbNode, graph, orgRef } from "@/lib/schema";
+import { STUDIO } from "@/lib/config";
 import { LANGS, type Key } from "@/lib/i18n/builder";
 import { applyCode, money } from "@/lib/money";
 import { MotionGate } from "@/components/landing/motion-gate";
@@ -81,8 +83,28 @@ export default async function DesignPage({ params, searchParams }: Props) {
   const payLine = gifted ? t("pay_gift") : razorpayReady() ? t("pay_rzp") : cur === "INR" && getSettings().upi_id ? t("pay_upi") : t("pay_manual");
   const preview = `${root}/thumb/${d.id}?full=1${palette ? `&p=${encodeURIComponent(palette)}` : ""}`;
   const share = `https://wa.me/?text=${encodeURIComponent(`${d.name}\n${builderUrl()}/d/${d.id}`)}`;
+  // What Google reads: this design as something you can buy, at the price shown, and where it sits in the builder.
+  const home = `${builderUrl()}${t.lang === "en" ? "" : `/${t.lang}`}`;
+  const url = `${home}/d/${d.id}`;
+  const ld = graph(
+    {
+      "@type": "Product",
+      "@id": `${url}#product`,
+      name: `${d.name} wedding invitation website`,
+      description: d.blurb,
+      image: [abs(design ? designThumb(design.id) : `/builder/og/${d.id}.jpg`)],
+      url,
+      category: "Wedding invitation website",
+      keywords: d.tags.join(", "),
+      brand: { "@type": "Brand", name: STUDIO },
+      inLanguage: t.lang === "en" ? "en-IN" : t.lang,
+      offers: { "@type": "Offer", price: String(pr.base), priceCurrency: cur, availability: "https://schema.org/InStock", itemCondition: "https://schema.org/NewCondition", url, seller: orgRef() },
+    },
+    breadcrumbNode([[t("nav_designs"), `${home}/`], [d.name, url]]),
+  );
   return (
     <div className="atelier min-h-dvh">
+      <JsonLd data={ld} />
       <OfferBar on={offerOn()} saved={saved} />
       <BuilderHeader base={base} active="designs" />
       {google ? <OneTap clientId={google} /> : null}
