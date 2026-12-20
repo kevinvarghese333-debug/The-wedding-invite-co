@@ -314,9 +314,6 @@ export default function Home() {
               <h2 id="team-h" className="heading mt-4 text-[clamp(40px,5vw,64px)] leading-[1.02] text-balance">
                 We are a team <em className="text-clay-ink font-normal">of six.</em>
               </h2>
-              <p className="text-muted-foreground mt-4 text-[17px] leading-relaxed">
-                A real person reads your message, checks every date and answers you on WhatsApp. These are our six stand-ins, and what each of us looks after.
-              </p>
             </div>
             <TeamFaces className="mt-[clamp(36px,4.6vw,60px)]" jobs={["Draws the scenes", "Picks paper and colour", "Writes the words", "Finds the music", "Answers your messages", "Checks every name and date"]} />
           </div>

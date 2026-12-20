@@ -327,7 +327,6 @@ export default async function BuilderHome({ searchParams }: { searchParams: Prom
               <h2 id="team-h" className="heading mt-3 text-[clamp(34px,4.4vw,54px)] leading-[1.04]">
                 {t("team_h")}
               </h2>
-              <p className="text-muted-foreground mt-4 text-[17px] text-balance">{t("team_text")}</p>
             </div>
             <TeamFaces className="mt-12" jobs={([1, 2, 3, 4, 5, 6] as const).map((i) => t(`team_${i}`))} />
           </div>

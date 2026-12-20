@@ -200,7 +200,6 @@ export default async function DesignPage({ params, searchParams }: Props) {
 
           <section aria-labelledby="team-h" className="border-t border-[#e2d6c8] pt-12">
             <h2 id="team-h" className="heading text-[clamp(32px,4vw,46px)] leading-[1.05]">{t("team_h")}</h2>
-            <p className="text-muted-foreground mt-3 max-w-xl text-[17px]">{t("team_text")}</p>
             <TeamFaces className="tm-small mt-8" jobs={([1, 2, 3, 4, 5, 6] as const).map((i) => t(`team_${i}`))} />
             <dl className="mt-10 border-b border-[#e2d6c8]">
               {FACTS.map(([k, kd]) => (
