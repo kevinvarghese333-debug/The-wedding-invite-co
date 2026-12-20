@@ -110,7 +110,7 @@ Not for an invitation website. The link opens in the phone's browser, the same w
 Yes. Some designs, like Lotus Pond, already have Malayalam in them, and our team can add Malayalam to any design as a second language, with a switch for guests.
 
 **Can different guests see different functions?**
-Yes. With personal links, each family gets its own link that opens with their name and shows only the functions they're invited to. Close family can see the Madhuram Vaipu or the Nischayam while office friends see only the reception.
+Yes. With personal links, each family gets its own link that opens with their name and shows only the functions they're invited to. Close family can see the Madhuram Vepp or the Nischayam while office friends see only the reception.
 
 **What happens to the website after the wedding?**
 It stays live for a year from when you publish, with your photos and replies. You can keep it up for a second year if you want to share wedding photos on the same link.

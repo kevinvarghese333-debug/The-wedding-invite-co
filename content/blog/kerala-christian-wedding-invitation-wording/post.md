@@ -39,7 +39,7 @@ A South Indian wedding has 380 guests on average, and one in six has more than 7
 Names change between churches and families. A Syro-Malabar Catholic family, an Orthodox family and a Marthoma family will each call the betrothal something slightly different, and not every family holds every function. Use the words your own parish uses. These are the ones we are asked to put on invitations most often:
 
 - **Manasammatham (betrothal):** held in the church, where the priest asks the couple and their families for consent in front of witnesses. Some families call it the engagement or Othukalyanam.
-- **Madhuram Vaipu:** elders share sweets with the couple. Families differ on when: many hold it at home the evening before the wedding, with close relatives only.
+- **Madhuram Vepp:** elders share sweets with the couple. Families differ on when: many hold it at home the evening before the wedding, with close relatives only.
 - **The wedding (Holy Mass or Holy Qurbana):** the Minnukettu and the Manthrakodi happen here, so this is the time that matters most to elders.
 - **Reception:** often the same day, sometimes at a different venue, and the function office friends are most likely to attend.
 
@@ -147,7 +147,7 @@ The wording gets easier once you decide which guests get which functions. Most f
 
 ![Which guests are invited to which function at a Kerala Christian wedding](guest-groups.png)
 
-- **Close family** gets every function, including the Madhuram Vaipu.
+- **Close family** gets every function, including the Madhuram Vepp.
 - **Parish, neighbours and family friends** get the Manasammatham, the wedding Mass and the reception.
 - **Office and college friends** get the reception, and sometimes the Mass.
 
