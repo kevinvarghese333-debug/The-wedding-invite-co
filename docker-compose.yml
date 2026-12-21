@@ -38,6 +38,16 @@ services:
       - traefik.http.middlewares.weddinginviteco-moved.redirectregex.regex=^https?://[^/]+/?(.*)
       - traefik.http.middlewares.weddinginviteco-moved.redirectregex.replacement=https://${DOMAIN}/$${1}
       - traefik.http.middlewares.weddinginviteco-moved.redirectregex.permanent=true
+      # www → the main address, same page, permanent. Its own router so Let's Encrypt issues a certificate for www too.
+      - traefik.http.routers.weddinginviteco-www.rule=Host(`www.${DOMAIN}`)
+      - traefik.http.routers.weddinginviteco-www.entrypoints=websecure
+      - traefik.http.routers.weddinginviteco-www.tls=true
+      - traefik.http.routers.weddinginviteco-www.tls.certresolver=letsencrypt
+      - traefik.http.routers.weddinginviteco-www.service=weddinginviteco
+      - traefik.http.routers.weddinginviteco-www.middlewares=weddinginviteco-www
+      - traefik.http.middlewares.weddinginviteco-www.redirectregex.regex=^https?://www\.[^/]+/?(.*)
+      - traefik.http.middlewares.weddinginviteco-www.redirectregex.replacement=https://${DOMAIN}/$${1}
+      - traefik.http.middlewares.weddinginviteco-www.redirectregex.permanent=true
 
   # Optional: send WhatsApp alerts from your own number instead of CallMeBot.
   # Start it with:  docker compose --profile whatsapp up -d
