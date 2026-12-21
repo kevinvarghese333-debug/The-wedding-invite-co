@@ -40,7 +40,6 @@ export function orgNode(extra: Node = {}): Node {
     description: "Wedding invitation websites from Kerala, sent on WhatsApp: every function, maps, RSVP and your story in one link. Made by our team, or by the couple in our builder.",
     telephone: phone,
     email: s.support_email || undefined,
-    address: { "@type": "PostalAddress", addressRegion: "Kerala", addressCountry: "IN" },
     areaServed: AREAS,
     founder: founders.length ? founders : undefined,
     sameAs: s.instagram_url ? [s.instagram_url] : undefined,

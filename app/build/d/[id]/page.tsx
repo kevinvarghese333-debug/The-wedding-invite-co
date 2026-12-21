@@ -36,9 +36,14 @@ export async function generateMetadata({ params }: Props) {
   let description = d.blurb.length > 155 ? d.blurb.slice(0, 152).replace(/\s+\S*$/, "") + "…" : d.blurb;
   if (description.length < 70) description += " Design it yourself for free, pay only to publish.";
   const url = (l: string) => `${builderUrl()}${l === "en" ? "" : `/${l}`}/d/${d.id}`;
+  // Its own link preview (the design's picture and words), so a shared design doesn't show the main site's preview.
+  const image = `${builderUrl()}${findDesign(id) ? designThumb(d.id).replace(".jpg", "-og.jpg") : `/builder/og/${d.id}.jpg`}`;
+  const title = `${d.name} wedding invitation · The Wedding Invite Co.`;
   return {
     title: `${d.name} wedding invitation`,
     description,
+    openGraph: { title, description, url: url(t.lang), siteName: "The Wedding Invite Co.", type: "website", images: [{ url: image, width: 1200, height: 630, alt: `${d.name} wedding invitation website` }] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
     alternates: { canonical: url(t.lang), languages: { ...Object.fromEntries(LANGS.map((l) => [l, url(l)])), "x-default": url("en") } },
   };
 }

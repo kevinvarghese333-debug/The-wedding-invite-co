@@ -35,6 +35,16 @@ export async function generateMetadata() {
     ...(gsc ? { verification: { google: gsc } } : {}),
     title: { absolute: `${t("meta_title")} · The Wedding Invite Co.` },
     description: t("hero_text"),
+    // Its own link preview: without these, WhatsApp shows the main site's preview and its ₹4,999 price.
+    openGraph: {
+      title: `${t("meta_title")} · The Wedding Invite Co.`,
+      description: t("hero_text"),
+      url: t.lang === "en" ? home : `${home}/${t.lang}`,
+      siteName: "The Wedding Invite Co.",
+      type: "website",
+      images: [{ url: `${home}/og.jpg`, width: 1200, height: 630, alt: "The Wedding Invite Co. wedding invitation website on a phone, sealed with the TWIC wax seal" }],
+    },
+    twitter: { card: "summary_large_image", title: `${t("meta_title")} · The Wedding Invite Co.`, description: t("hero_text"), images: [`${home}/og.jpg`] },
     alternates: {
       canonical: t.lang === "en" ? home : `${home}/${t.lang}`,
       languages: { ...Object.fromEntries(LANGS.map((l) => [l, l === "en" ? home : `${home}/${l}`])), "x-default": home },
