@@ -244,6 +244,20 @@ docker compose up -d --build
 
 ## Backing up leads
 
+**Every night** at 2:15 am IST the server copies leads, drafts, orders, RSVPs, photos and songs to
+`/opt/backups/wedding-invite-co/nightly/<date>` and keeps the newest 14 (`scripts/backup.sh`, started by
+`/etc/cron.d/wedding-invite-co-backup`, log in `/var/log/wedding-invite-co-backup.log`). To put one back:
+
+```bash
+cd /opt/wedding-invite-co && docker compose stop web
+D=/var/lib/docker/volumes/wedding-invite-co_leads-data/_data; B=/opt/backups/wedding-invite-co/nightly/<date>
+mv $D/leads.db $D/leads.db.old; rm -f $D/leads.db-wal $D/leads.db-shm
+install -o 1000 -g 1000 -m 644 $B/leads.db $D/leads.db && tar -xzf $B/files.tar.gz -C $D
+docker compose start web
+```
+
+A copy by hand:
+
 ```bash
 docker exec wedding-invite-co node -e "require('better-sqlite3')('/app/data/leads.db').backup('/app/data/backup.db').then(()=>console.log('ok'))"
 docker cp wedding-invite-co:/app/data/backup.db ./leads-$(date +%F).db
