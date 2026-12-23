@@ -3,11 +3,10 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowRight, Check } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Logo } from "@/components/landing/art";
-import { EnquiryForm, EnquiryProvider, EnquireButton } from "@/components/landing/enquiry";
-import { CtaText, WhatsAppButton } from "@/components/landing/cta";
+import { EnquiryForm, EnquiryProvider, PreviewButton } from "@/components/landing/enquiry";
+import { WhatsAppButton } from "@/components/landing/cta";
 import { StickyCta } from "@/components/landing/funnel";
 import { AUDIENCES, findAudience } from "@/lib/audiences";
 import { SAMPLES, sampleHref } from "@/lib/samples";
@@ -57,7 +56,7 @@ export default async function AudiencePage({ params }: { params: Promise<{ audie
             <Logo name={STUDIO} />
           </a>
           <WhatsAppButton href={chat} origin={`${a.slug}-header`} size="sm">
-            WhatsApp
+            <span><span className="max-sm:hidden">Chat on </span>WhatsApp</span>
           </WhatsAppButton>
         </nav>
       </header>
@@ -71,14 +70,8 @@ export default async function AudiencePage({ params }: { params: Promise<{ audie
             {a.malayalam ? <p className="mt-5 text-lg text-[#F4D9C8]" lang="ml">{a.malayalam}</p> : null}
             <p className="mx-auto mt-5 max-w-[640px] text-[17px] leading-relaxed text-[#F7E6DC]/85">{a.intro}</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Button asChild size="lg" variant="clay" className="h-auto min-h-10 rounded-full py-2.5 whitespace-normal">
-                <a href={`${builderUrl()}/?from=${a.slug}-hero`}>
-                  Get a free preview <ArrowRight />
-                </a>
-              </Button>
-              <EnquireButton origin={`${a.slug}-hero`} variant="link" className="h-auto p-0 whitespace-normal text-[#F4D9C8] underline underline-offset-4">
-                Contact us to build your dream invite
-              </EnquireButton>
+              <PreviewButton origin={`${a.slug}-hero`} size="lg" variant="clay" className="min-h-11 rounded-full" />
+              <WhatsAppButton href={chat} origin={`${a.slug}-hero`} variant="link" className="min-h-11 p-0 text-[#F4D9C8] underline underline-offset-4" />
             </div>
             <p className="mt-6 text-sm text-[#F7E6DC]/70">The Studio ₹4,999 · The Signature from ₹8,490 · one-time</p>
           </div>
@@ -148,9 +141,7 @@ export default async function AudiencePage({ params }: { params: Promise<{ audie
             <p className="text-muted-foreground mt-6 text-center text-sm">
               <a href="/" className="underline underline-offset-4">See all our invitations</a>
               {" · "}
-              <EnquireButton origin={`${a.slug}-bottom`} variant="link" className="h-auto p-0 text-sm">
-                <CtaText />
-              </EnquireButton>
+              <PreviewButton origin={`${a.slug}-bottom`} variant="link" className="h-auto p-0 text-sm" />
             </p>
           </div>
         </section>

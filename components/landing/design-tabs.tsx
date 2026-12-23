@@ -1,14 +1,13 @@
 "use client";
-import { CtaText } from "@/components/landing/cta";
 
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AutoVideo } from "@/components/landing/auto-video";
-import { EnquireButton } from "@/components/landing/enquiry";
+import { PreviewButton } from "@/components/landing/enquiry";
 
 const DESIGNS = [
   {
@@ -69,9 +68,7 @@ export function DesignTabs() {
                 ))}
               </ul>
               <div className="mt-6 flex flex-wrap gap-2.5">
-                <EnquireButton pkg={d.id} origin={`designs-${d.id}`}>
-                  <CtaText /> <ArrowRight />
-                </EnquireButton>
+                <PreviewButton origin={`designs-${d.id}`} />
                 <Button variant="outline" asChild>
                   <a href={d.secondary.href}>{d.secondary.text}</a>
                 </Button>

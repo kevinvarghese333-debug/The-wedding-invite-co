@@ -2,186 +2,13 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef } from "react";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Ticks } from "@/components/landing/occasions";
-import { EnquireButton } from "@/components/landing/enquiry";
+import { PreviewButton } from "@/components/landing/enquiry";
+import { WhatsAppButton } from "@/components/landing/cta";
 import { afterLoadOrScroll } from "@/components/landing/motion-gate";
 
 /** a 1×1 transparent image: what phones get instead of decorations they don't show */
 const NO_IMAGE = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
-
-const HEADLINE = "People don't remember boring invitation cards. They remember experiences.";
-const LINES_WIDE = ["PEOPLE DON'T REMEMBER", "BORING INVITATION CARDS.", "THEY REMEMBER", "EXPERIENCES."];
-const LINES_NARROW = ["PEOPLE DON'T", "REMEMBER BORING", "INVITATION CARDS.", "THEY REMEMBER", "EXPERIENCES."];
-
-/* ---------- dot-matrix headline that lights up around the cursor ---------- */
-
-function DotHeadline() {
-  const wrap = useRef<HTMLDivElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const el = wrap.current!;
-    const cv = canvas.current!;
-    const ctx = cv.getContext("2d")!;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let dots: { x: number; y: number }[] = [];
-    let rows: number[][] = []; // dot x positions per row, left to right, so a frame only visits dots near the glow
-    let base: HTMLCanvasElement | null = null;
-    let W = 0, H = 0, gap = 6, r = 1.7, R = 150;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const target = { x: -999, y: -999 };
-    const pos = { x: -999, y: -999 };
-    let hovering = false;
-    let raf = 0;
-    let t0 = performance.now();
-    let visible = true;
-    let live = false; // the wandering glow starts once the page has loaded (or on the first scroll or touch)
-    let lastFrame = 0;
-    let liveAt = 0;
-    const coarse = window.matchMedia("(pointer: coarse)").matches; // phones: 30 frames a second is plenty
-
-    const build = () => {
-      W = el.clientWidth;
-      const narrow = W < 640;
-      const lines = narrow ? LINES_NARROW : LINES_WIDE;
-      gap = narrow ? 4 : W < 1000 ? 5 : 6;
-      r = gap * 0.34;
-      R = narrow ? 95 : 160;
-      const probe = document.createElement("canvas").getContext("2d")!;
-      const family = "Anton, Impact, 'Arial Narrow', sans-serif";
-      probe.font = `100px ${family}`;
-      const widest = Math.max(...lines.map((l) => probe.measureText(l).width));
-      const size = Math.min(Math.floor((100 * W * 0.98) / widest), narrow ? 64 : 112);
-      const lh = size * 1.04;
-      H = Math.ceil(lh * lines.length);
-      el.style.height = `${H}px`;
-      cv.width = W * dpr; cv.height = H * dpr;
-      cv.style.width = `${W}px`; cv.style.height = `${H}px`;
-
-      const off = document.createElement("canvas");
-      off.width = W; off.height = H;
-      const o = off.getContext("2d")!;
-      o.fillStyle = "#000";
-      o.font = `${size}px ${family}`;
-      o.textAlign = "center";
-      o.textBaseline = "alphabetic";
-      lines.forEach((l, i) => o.fillText(l, W / 2, size * 0.9 + i * lh));
-      const data = o.getImageData(0, 0, W, H).data;
-      dots = [];
-      rows = [];
-      for (let y = gap / 2; y < H; y += gap) {
-        const xs: number[] = [];
-        for (let x = gap / 2; x < W; x += gap) if (data[((y | 0) * W + (x | 0)) * 4 + 3] > 120) { dots.push({ x, y }); xs.push(x); }
-        rows.push(xs);
-      }
-
-      base = document.createElement("canvas");
-      base.width = W * dpr; base.height = H * dpr;
-      const b = base.getContext("2d")!;
-      b.scale(dpr, dpr);
-      b.fillStyle = `rgba(247, 214, 196, ${narrow ? 0.5 : 0.38})`;
-      for (const d of dots) { b.beginPath(); b.arc(d.x, d.y, r, 0, 6.2832); b.fill(); }
-    };
-
-    const draw = (now: number) => {
-      raf = 0;
-      if (!base) return;
-      if (coarse && now - lastFrame < 33) {
-        if (visible && !reduce) raf = requestAnimationFrame(draw);
-        return;
-      }
-      lastFrame = now;
-      if (!hovering) {
-        const t = (now - t0) / 1000;
-        target.x = W * (0.5 + 0.38 * Math.sin(t * 0.45));
-        target.y = H * (0.5 + 0.32 * Math.sin(t * 0.83 + 1.2));
-        if (pos.x < -900) { pos.x = target.x; pos.y = target.y; }
-      }
-      pos.x += (target.x - pos.x) * 0.12;
-      pos.y += (target.y - pos.y) * 0.12;
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, cv.width, cv.height);
-      ctx.drawImage(base, 0, 0);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const t = now / 1000;
-      const r0 = Math.max(0, Math.floor((pos.y - R - gap / 2) / gap));
-      const r1 = Math.min(rows.length - 1, Math.ceil((pos.y + R - gap / 2) / gap));
-      for (let ri = r0; ri <= r1; ri++) {
-        const y = gap / 2 + ri * gap, xs = rows[ri];
-        for (let j = 0; j < xs.length; j++) {
-        const x = xs[j];
-        if (x < pos.x - R) continue;
-        if (x > pos.x + R) break;
-        const d = { x, y };
-        const dx = d.x - pos.x, dy = d.y - pos.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist > R) continue;
-        const k = 1 - dist / R;
-        const ring = Math.max(0, 1 - Math.abs(dist / R - (0.55 + 0.12 * Math.sin(t * 2.2))) * 3.2);
-        const glow = Math.min(1, k * 0.55 + ring * 0.85);
-        const ang = Math.atan2(dy, dx);
-        const mix = (Math.sin(ang * 2 + t * 1.3) + 1) / 2;
-        const cr = Math.round(242 - 2 * mix);
-        const cg = Math.round(196 - 58 * mix);
-        const cb = Math.round(109 + 51 * mix);
-        ctx.fillStyle = `rgba(${cr},${cg},${cb},${0.25 + glow * 0.75})`;
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, r * (1 + glow * 0.7), 0, 6.2832);
-        ctx.fill();
-        }
-      }
-      // phones: the glow makes one pass after the page loads, then rests until a finger touches the headline
-      if (coarse && !hovering && (!live || now - liveAt > 6000)) { live = false; return; }
-      if (visible && !reduce) raf = requestAnimationFrame(draw);
-    };
-
-    const kick = () => { if (!raf && visible && !reduce && (live || hovering)) raf = requestAnimationFrame(draw); };
-    const onMove = (e: PointerEvent) => {
-      const b = cv.getBoundingClientRect();
-      target.x = e.clientX - b.left; target.y = e.clientY - b.top;
-      if (!hovering) { hovering = true; if (pos.x < -900) { pos.x = target.x; pos.y = target.y; } }
-      kick();
-    };
-    const onLeave = () => { hovering = false; t0 = performance.now() - 2000; };
-
-    let ro: ResizeObserver | undefined;
-    let stopWaiting = () => {};
-    const start = () => {
-      build();
-      // the still dots straight away; the moving glow once the page has loaded
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.drawImage(base!, 0, 0);
-      if (reduce) return;
-      stopWaiting = afterLoadOrScroll(() => { live = true; liveAt = performance.now(); kick(); });
-      let lastW = W;
-      ro = new ResizeObserver(() => { if (el.clientWidth !== lastW) { lastW = el.clientWidth; build(); kick(); } });
-      ro.observe(el);
-    };
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); });
-    io.observe(el);
-    const host = el.closest("section") ?? el;
-    host.addEventListener("pointermove", onMove as EventListener);
-    host.addEventListener("pointerleave", onLeave);
-    document.fonts.load("100px Anton").then(start, start);
-
-    return () => {
-      cancelAnimationFrame(raf);
-      stopWaiting();
-      ro?.disconnect();
-      io.disconnect();
-      host.removeEventListener("pointermove", onMove as EventListener);
-      host.removeEventListener("pointerleave", onLeave);
-    };
-  }, []);
-
-  return (
-    <div ref={wrap} className="pc-dots" aria-hidden>
-      <canvas ref={canvas} />
-    </div>
-  );
-}
 
 /* ---------- simple fairy lights: a thin wire with small warm bulbs ---------- */
 
@@ -215,7 +42,8 @@ function FairyLights({ className }: { className: string }) {
 
 /* ---------- hero: maroon stage, cutouts in the corners, envelope opens on scroll ---------- */
 
-export function PaperHero({ builder, ticks, reviews }: { builder: string; ticks: string[]; reviews?: React.ReactNode }) {
+export function PaperHero({ chat, ticks, reviews }: { chat: string; ticks: string[]; reviews?: React.ReactNode }) {
+  const hold = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -231,9 +59,11 @@ export function PaperHero({ builder, ticks, reviews }: { builder: string; ticks:
       ctx = gsap.context(() => {
         const vw = (n: number) => () => (n * window.innerWidth) / 100;
         const vh = (n: number) => () => (n * window.innerHeight) / 100;
+        // CSS holds the stage while it plays (.pc-hold in globals.css). A GSAP pin switches it between fixed and
+        // relative instead, which Google counts as the page jumping (0.85, where 0.1 is the limit).
         const tl = gsap.timeline({
           defaults: { ease: "none" },
-          scrollTrigger: { trigger: stage.current, start: "top 64px", end: "+=150%", pin: true, scrub: 0.7, anticipatePin: 1 },
+          scrollTrigger: { trigger: hold.current, start: "top 64px", end: () => `+=${hold.current!.offsetHeight - stage.current!.offsetHeight}`, scrub: 0.7, invalidateOnRefresh: true },
         });
         tl.to(".pc-copy", { y: vh(-25), opacity: 0, duration: 0.32 }, 0)
           .to(".pc-hint", { opacity: 0, duration: 0.08 }, 0)
@@ -287,7 +117,8 @@ export function PaperHero({ builder, ticks, reviews }: { builder: string; ticks:
   }, []);
 
   return (
-    <section id="top" ref={stage} aria-labelledby="hero-h" className="pc-stage" data-motion="off">
+    <div id="top" ref={hold} className="pc-hold">
+    <section ref={stage} aria-labelledby="hero-h" className="pc-stage" data-motion="off">
       <div className="pc-velvet" aria-hidden />
 
       <FairyLights className="pc-cut pc-lights l" />
@@ -306,19 +137,11 @@ export function PaperHero({ builder, ticks, reviews }: { builder: string; ticks:
 
       <div className="pc-copy">
         {reviews}
-        <h1 id="hero-h" className="pc-eyebrow"><span className="sr-only">Wedding invitation websites in Kerala: </span>The future of wedding invitations</h1>
-        <p className="sr-only">{HEADLINE}</p>
-        <DotHeadline />
+        <h1 id="hero-h" className="pc-h1"><span className="sr-only">Wedding invitation websites in Kerala: </span>Your wedding <span className="pc-h1-i">invitation,</span> <span className="pc-h1-b">as a website</span></h1>
         <p className="pc-lede">One link that invites, informs and counts your guests. Designed for the two of you, sent on WhatsApp.</p>
         <div className="pc-cta">
-          <Button asChild size="lg" variant="clay" className="h-auto min-h-10 rounded-full py-2.5 whitespace-normal">
-            <a href={`${builder}/?from=site-hero`}>
-              Get a free preview <ArrowRight />
-            </a>
-          </Button>
-          <EnquireButton origin="hero" variant="link" className="pc-ghost h-auto p-0 whitespace-normal">
-            Contact us to build your dream invite
-          </EnquireButton>
+          <PreviewButton origin="site-hero" size="lg" variant="clay" className="min-h-11 rounded-full" />
+          <WhatsAppButton href={chat} origin="hero" variant="link" className="pc-ghost min-h-11 p-0" />
         </div>
         <Ticks items={ticks} />
       </div>
@@ -337,6 +160,7 @@ export function PaperHero({ builder, ticks, reviews }: { builder: string; ticks:
       </div>
       <div className="pc-dawn" aria-hidden />
     </section>
+    </div>
   );
 }
 

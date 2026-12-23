@@ -1,7 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
-import { ArrowRight, CheckCheck } from "lucide-react";
-import { EnquireButton } from "@/components/landing/enquiry";
-import { CtaText } from "@/components/landing/cta";
+import { CheckCheck } from "lucide-react";
+import { PreviewButton } from "@/components/landing/enquiry";
 
 type Msg =
   | { from: "in" | "out"; text: string; time: string; react?: string }
@@ -107,9 +106,7 @@ export function WhatsAppMoment() {
           </div>
         </div>
         <div className="mt-12 flex justify-center">
-          <EnquireButton size="lg" origin="whatsapp-moment" className="rounded-full">
-            <CtaText /> <ArrowRight />
-          </EnquireButton>
+          <PreviewButton size="lg" origin="whatsapp-moment" className="rounded-full" />
         </div>
       </div>
     </section>

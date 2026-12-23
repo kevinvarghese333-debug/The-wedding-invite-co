@@ -36,7 +36,7 @@ export function Logo({ name }: { name: string }) {
     <span className="flex items-center gap-2.5 max-[374px]:gap-2">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/media/opt/seal-96.webp" alt="" aria-hidden width={40} height={40} className="size-10 flex-none max-[374px]:size-8 drop-shadow-[0_2px_3px_rgba(74,15,22,0.25)]" />
-      <span className="heading text-[19px] font-semibold tracking-normal whitespace-nowrap max-[374px]:text-[16px] sm:text-[22px]">{name}</span>
+      <span className="heading text-[19px] font-semibold tracking-normal whitespace-nowrap max-[374px]:text-[16px] max-[339px]:text-[14px] sm:text-[22px]">{name}</span>
     </span>
   );
 }

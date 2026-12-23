@@ -11,7 +11,6 @@ import "@fontsource/dm-sans/500.css";
 import "@fontsource/dm-sans/600.css";
 import "@fontsource/dm-sans/400-italic.css";
 import "@fontsource/mrs-saint-delafield/400.css";
-import "@fontsource/anton/400.css";
 import "@fontsource/dm-serif-display/400.css";
 import "@fontsource/bodoni-moda/400.css";
 import "@fontsource/pinyon-script/400.css";

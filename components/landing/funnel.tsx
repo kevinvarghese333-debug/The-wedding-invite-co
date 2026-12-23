@@ -1,9 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { ArrowRight, MessageCircle } from "lucide-react";
-import { EnquireButton } from "@/components/landing/enquiry";
-import { CtaText, WhatsAppButton } from "@/components/landing/cta";
+import { MessageCircle } from "lucide-react";
+import { PreviewButton } from "@/components/landing/enquiry";
+import { WhatsAppButton } from "@/components/landing/cta";
 import { track } from "@/lib/track";
 
 /* Short reasons to trust us, right after the live samples. */
@@ -29,12 +29,8 @@ export function InlineCta({ text, origin, chat }: { text: string; origin: string
     <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center gap-4 px-4 py-12 text-center sm:flex-row sm:justify-center sm:gap-6">
       <p className="heading text-[clamp(24px,2.6vw,32px)] leading-tight">{text}</p>
       <div className="flex flex-wrap items-center justify-center gap-3">
-        <WhatsAppButton href={chat} origin={origin} size="lg" className="rounded-full">
-          Chat on WhatsApp
-        </WhatsAppButton>
-        <EnquireButton size="lg" variant="outline" origin={origin} className="rounded-full">
-          <CtaText /> <ArrowRight />
-        </EnquireButton>
+        <PreviewButton size="lg" origin={origin} className="rounded-full" />
+        <WhatsAppButton href={chat} origin={origin} size="lg" variant="outline" className="rounded-full" />
       </div>
     </div>
   );
@@ -69,13 +65,11 @@ export function StickyCta({ whatsapp }: { whatsapp: string }) {
             rel="noopener"
             tabIndex={show ? 0 : -1}
             onClick={() => track("Contact", { method: "whatsapp", origin: "sticky-bar" })}
-            className="flex h-12 flex-[1.5] items-center justify-center gap-2 rounded-full bg-[#6B1420] text-[15px] font-semibold text-[#FBEFE6]"
+            className="flex h-12 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#6B1420] text-[13px] font-semibold whitespace-nowrap min-[360px]:text-[14px] text-[#FBEFE6]"
           >
             <MessageCircle className="size-[18px]" aria-hidden /> Chat on WhatsApp
           </a>
-          <EnquireButton origin="sticky-bar" variant="outline" tabIndex={show ? 0 : -1} className="h-12 flex-1 rounded-full border-[#6B1420]/30 text-[14px]">
-            <CtaText />
-          </EnquireButton>
+          <PreviewButton origin="sticky-bar" variant="outline" tabIndex={show ? 0 : -1} className="h-12 flex-1 rounded-full border-[#6B1420]/30 px-2 text-[13px] min-[360px]:text-[14px] [&_svg]:hidden" />
         </div>
       </div>
 
@@ -83,12 +77,11 @@ export function StickyCta({ whatsapp }: { whatsapp: string }) {
         href={whatsapp}
         target="_blank"
         rel="noopener"
-        aria-label="Chat with us on WhatsApp"
         onClick={() => track("Contact", { method: "whatsapp", origin: "floating" })}
         className={`group fixed right-6 bottom-6 z-50 hidden items-center gap-2 rounded-full bg-[#6B1420] py-3 pr-5 pl-4 text-[15px] font-medium text-[#FBEFE6] shadow-[0_14px_30px_rgba(74,15,22,0.35)] transition-all duration-300 hover:bg-[#55101A] md:flex ${show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"}`}
       >
         <MessageCircle className="size-5" aria-hidden />
-        <span>Questions? Chat with us</span>
+        <span>Chat on WhatsApp</span>
       </a>
     </>
   );

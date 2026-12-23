@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CheckCircle2, Loader2, MessageCircle } from "lucide-react";
+import { ArrowRight, CheckCircle2, Loader2, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -11,13 +11,12 @@ import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { whatsappHref } from "@/lib/whatsapp";
 import { track } from "@/lib/track";
-import { CtaText, getCtaVariant } from "@/components/landing/cta";
 
 type Pkg = "classic" | "story" | "unsure";
 /* preview: the general contact form (couples who want a preview first are sent to the builder). setup: The Studio, for a chosen design. brief: The Signature's creative brief. */
 export type EnquiryVariant = "preview" | "setup" | "brief";
 type Opts = { variant?: EnquiryVariant; design?: string };
-type Ctx = { open: (pkg?: Pkg, origin?: string, opts?: Opts) => void; whatsapp: string };
+type Ctx = { open: (pkg?: Pkg, origin?: string, opts?: Opts) => void; whatsapp: string; builder: string };
 
 const HEAD: Record<EnquiryVariant, (design?: string) => [string, string]> = {
   preview: () => ["Let's build your invite", "Your names and WhatsApp number are enough to start. We reply on WhatsApp and plan your invitation with you. No payment, no obligation."],
@@ -27,7 +26,7 @@ const HEAD: Record<EnquiryVariant, (design?: string) => [string, string]> = {
   ],
   brief: () => ["Start your creative brief", "Tell us a little about the two of you. We reply on WhatsApp with ideas and a first preview. No payment, no obligation."],
 };
-const EnquiryContext = React.createContext<Ctx>({ open: () => {}, whatsapp: "" });
+const EnquiryContext = React.createContext<Ctx>({ open: () => {}, whatsapp: "", builder: "" });
 export const useEnquiry = () => React.useContext(EnquiryContext);
 
 export function EnquiryProvider({ whatsapp, builder, children }: { whatsapp: string; builder?: string; children: React.ReactNode }) {
@@ -38,7 +37,7 @@ export function EnquiryProvider({ whatsapp, builder, children }: { whatsapp: str
   }, []);
   const [title, description] = HEAD[state.variant](state.design);
   return (
-    <EnquiryContext.Provider value={{ open, whatsapp }}>
+    <EnquiryContext.Provider value={{ open, whatsapp, builder: builder || "" }}>
       {children}
       <Dialog open={state.open} onOpenChange={(o) => setState((s) => ({ ...s, open: o }))}>
         <DialogContent className="sm:max-w-xl">
@@ -70,20 +69,17 @@ export function EnquiryProvider({ whatsapp, builder, children }: { whatsapp: str
   );
 }
 
-export function EnquireButton({
-  pkg = "unsure",
-  origin,
-  children,
-  ...props
-}: React.ComponentProps<typeof Button> & { pkg?: Pkg; origin: string }) {
-  const { open } = useEnquiry();
+/** "Get a free preview": opens the builder, where couples try any design with their own names. */
+export function PreviewButton({ origin, ...props }: Omit<React.ComponentProps<typeof Button>, "children" | "asChild"> & { origin: string }) {
+  const { builder } = useEnquiry();
   return (
-    <Button type="button" onClick={() => open(pkg, origin)} {...props}>
-      {children}
+    <Button asChild {...props}>
+      <a href={`${builder}/?from=${origin}`} onClick={() => track("ViewContent", { content_name: "builder", origin })}>
+        Get a free preview <ArrowRight aria-hidden />
+      </a>
     </Button>
   );
 }
-
 
 type Errors = Partial<Record<"name" | "phone" | "email" | "wedding_date" | "form", string>>;
 
@@ -116,7 +112,7 @@ export function EnquiryForm({
     const utm = ["utm_source", "utm_medium", "utm_campaign"].map((k) => params.get(k)).filter(Boolean).join(" / ");
     // Where this couple first found us (set by the visitor beacon), so the scorecard can count referral orders.
     const first = document.cookie.split("; ").find((c) => c.startsWith("twic_src="))?.slice(9) || "";
-    data.source = [origin, variant === "preview" ? `cta-${getCtaVariant()}` : `form-${variant}`, first ? `first ${decodeURIComponent(first)}` : "", utm, document.referrer ? `from ${document.referrer}` : ""].filter(Boolean).join(" · ");
+    data.source = [origin, `form-${variant}`, first ? `first ${decodeURIComponent(first)}` : "", utm, document.referrer ? `from ${document.referrer}` : ""].filter(Boolean).join(" · ");
     if (design) data.message = [`Design: ${design}`, data.message].filter(Boolean).join("\n\n");
     setStatus("sending");
     setErrors({});
@@ -258,7 +254,7 @@ export function EnquiryForm({
       <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
         <Button type="submit" size="lg" disabled={status === "sending"} className="sm:min-w-48">
           {status === "sending" ? <Loader2 className="animate-spin" /> : null}
-          {status === "sending" ? "Sending" : variant === "setup" ? "Request my preview" : variant === "brief" ? "Send my brief" : <CtaText />}
+          {status === "sending" ? "Sending" : variant === "setup" ? "Request my preview" : variant === "brief" ? "Send my brief" : "Send my details"}
         </Button>
         <p className="text-muted-foreground text-xs leading-relaxed">No payment, no obligation. We only use your details to reply about your invitation. <a href="/privacy" className="underline underline-offset-2">Privacy</a></p>
       </div>

@@ -111,7 +111,7 @@ export function Packages({
           Set it up with our team <ArrowRight />
         </Button>
         <a href={studioChat} target="_blank" rel="noopener" onClick={() => track("Contact", { method: "whatsapp", origin: "packages-studio" })} className="text-primary inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline">
-          <MessageCircle className="size-4" aria-hidden /> Or message us on WhatsApp
+          <MessageCircle className="size-4" aria-hidden /> Or chat on WhatsApp
         </a>
       </>
     ),
@@ -121,7 +121,7 @@ export function Packages({
           Start your creative brief <ArrowRight />
         </Button>
         <a href={briefChat} target="_blank" rel="noopener" onClick={() => track("Contact", { method: "whatsapp", origin: "packages-signature" })} className="text-primary inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline">
-          <MessageCircle className="size-4" aria-hidden /> Or talk it through on WhatsApp
+          <MessageCircle className="size-4" aria-hidden /> Or chat on WhatsApp
         </a>
       </>
     ),

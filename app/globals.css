@@ -157,9 +157,17 @@
 .pc-section { background: #F8F1EA; }
 .pc-cut { position: absolute; will-change: transform; }
 
-.pc-stage { --pc-top: 106px; height: calc(100svh - var(--pc-top)); min-height: 600px; overflow: hidden;
+/* The stage fills the screen under the header (64px). --pc-low is how much of it sits below the fold until the
+   announcement bar has scrolled away, so whatever hugs the bottom edge is lifted by that much. */
+.pc-stage { --pc-top: 106px; --pc-low: calc(var(--pc-top) - 64px); height: calc(100svh - 64px); min-height: 642px; overflow: hidden;
   background: radial-gradient(ellipse 70% 60% at 50% 42%, #7C1A24 0%, #5C1018 55%, #3F0A10 100%); color: #F7E6DC; }
-@media (max-width: 640px) { .pc-stage { --pc-top: 134px; min-height: 640px; } }
+@media (max-width: 640px) { .pc-stage { --pc-top: 134px; min-height: 710px; } }
+/* The stage stays put under the header for one and a half screens while the envelope opens. */
+@media (prefers-reduced-motion: no-preference) {
+  .pc-hold { background: #F8F1EA; }
+  .pc-hold::after { content: ""; display: block; height: 150svh; }
+  .pc-hold > .pc-stage { position: sticky; top: 64px; }
+}
 .pc-velvet { position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .85  0 0 0 .35 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>"); }
 .pc-dawn { position: absolute; inset: 0; background: #F8F1EA; opacity: 0; z-index: 30; pointer-events: none; }
@@ -167,9 +175,9 @@
 .pc-copy { position: absolute; z-index: 20; left: 50%; top: 8%; transform: translateX(-50%); width: min(880px, 58vw, max(660px, 90svh)); text-align: center; }
 .pc-eyebrow { margin: 0; font-size: 12px; letter-spacing: .26em; text-transform: uppercase; color: var(--pc-ink); }
 .pc-stage .pc-eyebrow { color: rgba(247,214,196,.72); }
-.pc-dots { position: relative; width: 100%; margin-top: 18px; min-height: 120px; }
-.pc-dots canvas { display: block; }
-.pc-lede { margin: 20px auto 0; max-width: 480px; font-size: 17px; line-height: 1.6; color: rgba(247,230,220,.8); }
+.pc-h1 { margin: 0; font-family: var(--font-heading); font-size: clamp(54px, min(6.4vw, 12svh), 104px); font-weight: 500; line-height: .98; letter-spacing: -.02em; text-wrap: balance; color: #FBEFE6; }
+.pc-h1-b { display: block; }
+.pc-lede { margin: 20px auto 0; max-width: 480px; text-wrap: balance; font-size: 17px; line-height: 1.6; color: rgba(247,230,220,.8); }
 .pc-cta { margin-top: 24px; display: flex; gap: 20px; align-items: center; justify-content: center; flex-wrap: wrap; }
 .pc-ghost { font-size: 15px; font-weight: 500; color: #F4D9C8; text-decoration: underline; text-underline-offset: 5px; }
 
@@ -184,15 +192,15 @@
 .pc-lights.r { animation-delay: -3s; }
 #pc-couple { left: 4%; top: 30%; width: clamp(150px, 14vw, 230px); }
 #pc-lotus { right: 6%; top: 30%; width: clamp(120px, 12vw, 190px); }
-#pc-camera { left: 6%; bottom: 8%; width: clamp(120px, 11.5vw, 180px); rotate: -8deg; }
-#pc-ringbox { right: 6.5%; bottom: 7%; width: clamp(108px, 10vw, 160px); rotate: 7deg; }
+#pc-camera { left: 6%; bottom: calc(8% + var(--pc-low)); width: clamp(120px, 11.5vw, 180px); rotate: -8deg; }
+#pc-ringbox { right: 6.5%; bottom: calc(7% + var(--pc-low)); width: clamp(108px, 10vw, 160px); rotate: 7deg; }
 .pc-float { animation: pc-bob 6s ease-in-out infinite; }
 .pc-float.d2 { animation-delay: -1.5s; } .pc-float.d3 { animation-delay: -3s; } .pc-float.d4 { animation-delay: -4.5s; }
 @keyframes pc-bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 @keyframes pc-sway { 0%,100% { translate: 0 0; } 50% { translate: 0 6px; } }
 
 /* envelope, peeking from the bottom */
-.pc-env-wrap { --peek: 92px; position: absolute; z-index: 35; left: 0; right: 0; margin: 0 auto; width: max-content; bottom: calc(-1 * var(--peek)); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.pc-env-wrap { --peek: 92px; position: absolute; z-index: 35; left: 0; right: 0; margin: 0 auto; width: max-content; bottom: calc(var(--pc-low) - var(--peek)); display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .pc-env { position: relative; width: clamp(200px, 17vw, 250px); aspect-ratio: 3/2; filter: drop-shadow(0 18px 26px rgba(20,0,4,.45)); perspective: 900px; }
 .pc-env-back, .pc-env-front, .pc-flap { position: absolute; inset: 0; border-radius: 4px; }
 .pc-env-back { background: #E6DAC4; }
@@ -207,14 +215,15 @@
 
 @media (max-width: 640px) {
   .pc-copy { top: 14%; width: calc(100% - 32px); }
-  .pc-dots { margin-top: 14px; }
+  .pc-h1 { font-size: clamp(44px, 14.4vw, 62px); white-space: nowrap; }
+  .pc-h1-i { display: block; }
   .pc-lede { font-size: 15px; margin-top: 14px; }
   .pc-cta { margin-top: 18px; gap: 16px; }
   .pc-lights { width: 52vw; top: -1%; }
   .pc-lights.l { left: -2%; } .pc-lights.r { right: -2%; }
   #pc-lotus { right: 3%; top: auto; bottom: 21%; width: 104px; }
-  #pc-camera { left: 2%; bottom: 2%; width: 82px; }
-  #pc-ringbox { right: 3%; bottom: 2%; width: 70px; }
+  #pc-camera { left: 2%; bottom: calc(2% + var(--pc-low)); width: 82px; }
+  #pc-ringbox { right: 3%; bottom: calc(2% + var(--pc-low)); width: 70px; }
   .pc-env-wrap { --peek: 52px; }
   .pc-env { width: 168px; }
 }
@@ -555,10 +564,12 @@
   .rv-stars svg { width: 14px; height: 14px; }
   .pc-stage .rv-line { margin-bottom: 4px; }
 }
-/* Short phones: the small line above the headline gives its place to the stars (it's the h1, so it stays for screen readers). */
+/* One line from the start, so the headline doesn't move up when the typeface arrives. */
+@media (min-width: 384px) and (max-width: 640px) {
+  .pc-stage .rv-line { flex-wrap: nowrap; white-space: nowrap; }
+}
 @media (max-width: 640px) and (max-height: 780px) {
   .pc-stage .pc-copy { top: 7%; }
-  .pc-stage .pc-copy > .pc-eyebrow { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
 .oc-band { padding: clamp(34px, 4.4vw, 60px) 0 0; overflow: hidden; }

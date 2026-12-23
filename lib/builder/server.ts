@@ -207,7 +207,8 @@ export type Support = { phone: string; hours: string; email: string; call: strin
 export function support(): Support {
   const s = getSettings();
   const phone = (s.support_phone || "").replace(/\D/g, "") || publicWhatsApp();
-  const email = (s.support_email || "").trim() || (process.env.NOTIFY_EMAIL || "").split(",")[0].trim();
+  // Never falls back to the alert address (NOTIFY_EMAIL): that one is somebody's own inbox.
+  const email = (s.support_email || "").trim();
   return { phone, hours: s.support_hours?.trim() || "Mon to Sat, 10:00 AM to 7:00 PM IST", email, call: callLink(phone) };
 }
 

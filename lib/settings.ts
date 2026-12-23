@@ -23,7 +23,7 @@ export const SETTING_FIELDS = [
   { key: "builder_price_was", label: "Do-it-yourself builder: original price, shown struck through", type: "text", help: "Only for a real earlier price. Shows it crossed out next to the price, with the discount. Empty or 0 hides it." },
   { key: "support_phone", label: "Support: phone number for calls and WhatsApp", type: "text", help: "Digits with country code. Empty uses the WhatsApp number from the server settings." },
   { key: "support_hours", label: "Support: hours", type: "text", help: "Shown under the number. Empty means: Mon to Sat, 10:00 AM to 7:00 PM IST." },
-  { key: "support_email", label: "Support: email address", type: "text", help: "Empty uses the alert email from the server settings." },
+  { key: "support_email", label: "Support: email address", type: "text", help: "Shown to couples in the builder. Empty shows WhatsApp only, no email address." },
   { key: "addon_b_links", label: "Builder add-on: a personal link for every guest (up to 50), in rupees", type: "text", help: "Empty means ₹999." },
   { key: "addon_b_domain", label: "Builder add-on: their own web address, in rupees", type: "text", help: "Empty means ₹1,599. You set the domain up for them; you get an alert when someone buys it." },
   { key: "addon_b_year", label: "Builder add-on: one more year live, in rupees", type: "text", help: "Every plan stays live for a year; this makes it two. Empty means ₹499." },

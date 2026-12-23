@@ -26,7 +26,7 @@ import { Logo, RouteMap, Sprig } from "@/components/landing/art";
 import { CountdownTiles } from "@/components/landing/countdown";
 import { DesignPicker, GuestLinksDemo, RsvpDemo } from "@/components/landing/demos";
 import { DesignTabs } from "@/components/landing/design-tabs";
-import { EnquireButton, EnquiryForm, EnquiryProvider } from "@/components/landing/enquiry";
+import { EnquiryForm, EnquiryProvider, PreviewButton } from "@/components/landing/enquiry";
 import { whatsappHref } from "@/lib/whatsapp";
 import { PaperHero, PaperOrigin, PaperSamples } from "@/components/landing/paper";
 import { StickyCta, TrustStrip, InlineCta } from "@/components/landing/funnel";
@@ -50,7 +50,7 @@ import { TeamFaces } from "@/components/landing/team";
 import { eventNames } from "@/lib/i18n/builder";
 import { LivePreview } from "@/components/landing/live-preview";
 import { MotionGate } from "@/components/landing/motion-gate";
-import { CtaText, WhatsAppButton } from "@/components/landing/cta";
+import { WhatsAppButton } from "@/components/landing/cta";
 import { AUDIENCES } from "@/lib/audiences";
 
 // The home page names itself as the canonical address (other pages set their own).
@@ -283,18 +283,16 @@ export default function Home() {
             <Button variant="ghost" size="sm" asChild className="text-muted-foreground px-2.5 max-sm:hidden">
               <a href={`${builderUrl()}/login`}>Log in</a>
             </Button>
-            <EnquireButton size="sm" variant="outline" origin="header" className="max-xl:hidden">
-              <CtaText />
-            </EnquireButton>
-            <WhatsAppButton href={chat} origin="header" size="sm">
-              WhatsApp
+            <PreviewButton size="sm" variant="outline" origin="header" className="max-xl:hidden" />
+            <WhatsAppButton href={chat} origin="header" size="sm" className="max-[359px]:px-2">
+              <span><span className="max-sm:hidden">Chat on </span>WhatsApp</span>
             </WhatsAppButton>
           </div>
         </nav>
       </header>
 
       <main>
-        <PaperHero builder={builderUrl()} ticks={TICKS} reviews={<ReviewLine />} />
+        <PaperHero chat={chat} ticks={TICKS} reviews={<ReviewLine />} />
         <MotionGate />
         <section aria-label="What we make" className="oc-band" data-motion="off">
           <Ticks items={TICKS} />
@@ -333,7 +331,7 @@ export default function Home() {
             </div>
           }
         />
-        <InlineCta origin="after-origin" chat={chat} text="Send us your names. We'll plan it with you." />
+        <InlineCta origin="after-origin" chat={chat} text="See it with your own names." />
 
         {/* Designs */}
         <section id="designs" aria-labelledby="designs-h" className="py-[clamp(72px,9vw,120px)]">
@@ -403,9 +401,7 @@ export default function Home() {
                 <IconBox><Images /></IconBox>
                 <h3 className="heading mt-4 text-[clamp(30px,3vw,40px)] leading-[1.08]">Share your love story in a photo gallery</h3>
                 <p className="text-muted-foreground mt-3.5 leading-[1.7]">Your photos and video in a gallery made for phones, with the song you pick playing softly as guests open it.</p>
-                <EnquireButton variant="outline" origin="gallery" className="mt-6">
-                  <CtaText /> <ArrowRight />
-                </EnquireButton>
+                <PreviewButton variant="outline" origin="gallery" className="mt-6" />
               </div>
             </div>
 
@@ -621,12 +617,8 @@ export default function Home() {
                   <a href={builderUrl()} className="font-medium text-[#FBEFE6] underline underline-offset-4">Try it yourself in our builder.</a>
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <WhatsAppButton href={chat} origin="journey" variant="clay" size="lg">
-                    Chat on WhatsApp
-                  </WhatsAppButton>
-                  <EnquireButton variant="outline" size="lg" origin="journey" className="border-[#E9C29A]/50 bg-transparent text-[#FBEFE6] hover:bg-white/10 hover:text-white">
-                    <CtaText />
-                  </EnquireButton>
+                  <PreviewButton origin="journey" variant="clay" size="lg" />
+                  <WhatsAppButton href={chat} variant="outline" size="lg" origin="journey" className="border-[#E9C29A]/50 bg-transparent text-[#FBEFE6] hover:bg-white/10 hover:text-white" />
                 </div>
               </div>
               <Card className="relative max-w-[380px] min-w-0 flex-[1_1_300px] gap-0 p-6">
@@ -655,7 +647,7 @@ export default function Home() {
               <p className="text-muted-foreground mt-4">Something else on your mind?</p>
               <Button variant="outline" asChild className="mt-4">
                 <a href={chat} target="_blank" rel="noopener">
-                  <MessageCircle /> Ask us on WhatsApp
+                  <MessageCircle /> Chat on WhatsApp
                 </a>
               </Button>
             </div>
@@ -693,7 +685,7 @@ export default function Home() {
             <p className="text-muted-foreground mt-5 text-center text-sm">
               Prefer to chat?{" "}
               <a href={chat} target="_blank" rel="noopener" className="text-foreground font-medium underline underline-offset-4">
-                Message us on WhatsApp
+                Chat on WhatsApp
               </a>
             </p>
           </div>
