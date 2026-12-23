@@ -61,6 +61,8 @@ export type Design = {
   demo?: string;
   /** the music file setting */
   music?: string;
+  /** a song only the public sample plays. Couples' own drafts still start on our music */
+  sampleSong?: string;
   /** where the list of functions lives, for guest links that show only some of them (default "events") */
   events?: string;
   /** settings couples shouldn't see or change */
@@ -616,6 +618,7 @@ export const DESIGNS: Design[] = [
       place: "city",
       endpoint: "rsvp.endpoint",
       music: "music",
+      sampleSong: "/builder/designs/thousand-lamps/audio/sita-kalyana.mp3",
       tip: "Your names, date and place update throughout. Two to six story photos hang in the courtyard, and upright ones (3:4) fit the brass frames best. Dress colours are written as colour codes with commas between them. The feast serves up to eleven dishes in the order you list them.",
     },
     thousandLamps
