@@ -24,7 +24,7 @@ One Next.js app serves **two sites** from one Docker container on Kev's Hostinge
   Admin → Our work, seeded once from `SEED` in `lib/works.ts`. Each card plays the live invitation and points at its
   builder design; the heart, or 20 seconds of watching, asks if they'd like to try building it for free
   (`components/work/gallery.tsx`). Pictures: `public/work/<slug>*.webp`, or one uploaded in Admin.
-- Builder: 33 studio designs (`lib/builder/designs/*.json`, list in `lib/builder/designs.ts`) plus 5 simpler
+- Builder: 34 studio designs (`lib/builder/designs/*.json`, list in `lib/builder/designs.ts`) plus 5 simpler
   templates (Thamara, Verse, Peony, Midnight, Edition in `lib/builder/templates.ts`). Free to design, no account;
   pay to publish via Razorpay or UPI QR. Add-ons (`lib/builder/addons.ts`): guest links ₹999, own domain ₹1,599,
   extra year ₹499, second language ₹799, matched colours ₹699, initials wax seal ₹499, customised entirely by our

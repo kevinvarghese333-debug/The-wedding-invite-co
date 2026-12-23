@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kathir & Yazhini · 16 April 2027 · Thanjavur</title>
+<meta name="description" content="Kathir and Yazhini invite you to their wedding in Thanjavur. Walk through the temple, meet the families, and light a lamp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c6 8 7 11 7 15a7 7 0 0 1-14 0c0-4 1-7 7-15z' fill='%23e9a23a'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1b0f0d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Mukta+Malar:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
+<div id="load"><p><span id="loadName"></span><i></i></p></div>
+<div id="ring" aria-hidden="true"></div>
+
+<header id="bar">
+  <button id="mono" type="button" aria-haspopup="dialog" aria-label="Open chapters"></button>
+  <button id="sound" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>Sound</button>
+</header>
+<nav id="rail" aria-label="Chapters"></nav>
+
+<main>
+  <section id="sky" data-ch="The lanterns" style="--h:190">
+    <div class="pin mid"><div class="cue names" data-cue="-1,.62">
+      <p class="small" data-t="opening.above"></p>
+      <h1 class="couple" data-couple></h1>
+      <p class="say" data-t="opening.line"></p>
+      <p class="small" data-dateline></p>
+    </div><p class="cue small foot" data-cue="-1,.3">Best with sound on</p></div>
+  </section>
+
+  <section id="arrival" data-ch="The temple tower" style="--h:380">
+    <div class="pin">
+      <div class="cue top names" data-cue="0,.3"><p class="small" data-t="arrival.above"></p><p class="couple two" data-couple aria-hidden="true"></p></div>
+      <div class="cue foot plate" data-cue="0,.3"><p class="say" data-t="arrival.line"></p><p class="small" data-dateline="day"></p></div>
+      <p class="cue left say big" data-cue=".42,.66" data-t="ascent.first"></p>
+      <p class="cue right say big" data-cue=".7,.96" data-t="ascent.second"></p>
+    </div>
+  </section>
+
+  <section id="threshold" data-ch="The threshold" style="--h:330">
+    <div class="pin"><div class="cue foot plate" data-cue="0,.55"><p class="small" data-t="threshold.above"></p><p class="say" data-t="threshold.line"></p></div></div>
+  </section>
+
+  <section id="hall" data-ch="The pillared hall" style="--h:240">
+    <div class="pin mid"><p class="cue say big" data-cue=".18,.85" data-t="hall.line"></p></div>
+  </section>
+
+  <section id="olai" style="--h:330">
+    <div class="pin mid"><div class="cue stack" data-cue=".02,1.04"><h2 data-t="letter.title"></h2><p class="say" data-t="letter.line"></p><div id="leaves"></div></div></div>
+  </section>
+
+  <section id="families" data-ch="The two families" style="--h:270">
+    <div class="pin mid"><div class="cue stack" data-cue=".02,1.04"><h2 data-t="families.title"></h2><div id="scrolls"></div></div></div>
+  </section>
+
+  <section id="story" data-ch="Our story">
+    <div class="pin"><div class="cue top story-title" data-cue="0,.13"><h2>Our Story</h2></div><div id="moments" class="cue foot" data-cue=".1,.98"></div></div>
+  </section>
+
+  <section id="muhurtham" data-ch="The muhurtham" style="--h:390">
+    <div class="pin"><div id="medals"></div>
+      <div class="cue foot" data-cue=".66,2"><div class="slab" id="count"><div class="clock" role="timer" aria-label="Time until the wedding"></div><div class="row"><a class="btn gold" id="gcal" target="_blank" rel="noopener">Google Calendar</a><button class="btn" id="ics" type="button">Download .ics</button></div></div></div>
+    </div>
+  </section>
+
+  <section id="celebrations" data-ch="The celebrations" style="--h:230">
+    <div class="pin mid"><div class="cue stack wide" data-cue="0,1.04"><h2>The Celebrations</h2><p class="say">Turn a card for the venue and dress code.</p><div id="cards"></div></div></div>
+  </section>
+
+  <section id="venue" data-ch="The venue" style="--h:210">
+    <div class="pin"><div class="cue card" data-cue=".02,1.04" id="venueCard"></div>
+    <div class="cue turner" data-cue=".02,1.04"><button type="button" data-turn="-1" aria-label="Turn the model left">↶</button><span>Drag to turn</span><button type="button" data-turn="1" aria-label="Turn the model right">↷</button></div></div>
+  </section>
+
+  <section id="feast" data-ch="The feast" style="--h:330">
+    <div class="pin"><div class="cue top stack" data-cue=".02,1.04"><h2 data-t="feast.title"></h2><p class="say" id="feastLine"></p></div>
+    <div class="cue foot plate" data-cue=".02,1.04"><div aria-live="polite" id="dish"></div><button class="btn gold" id="serve" type="button">Serve the leaf</button></div></div>
+  </section>
+
+  <section id="reply" data-ch="Your reply" class="flow">
+    <form id="form" class="shrine" novalidate></form>
+  </section>
+
+  <section id="blessings" data-ch="Blessings" style="--h:250">
+    <div class="pin"><div class="cue top stack" data-cue=".02,1.04"><h2 data-t="blessings.title"></h2><p class="say" data-t="blessings.line"></p></div>
+    <div class="cue foot" data-cue=".02,1.04"><p id="wish" class="say" aria-live="polite"></p><form id="bless" class="slab"><label class="sr" for="bName">Your name</label><input id="bName" name="name" autocomplete="name" maxlength="60" placeholder="Your name"><label class="sr" for="bText">Your blessing</label><input id="bText" name="message" maxlength="240" required placeholder="Write a blessing"><button class="btn gold" type="submit">Float a lamp</button></form></div></div>
+  </section>
+
+  <section id="lamps" data-ch="A thousand lamps" style="--h:360">
+    <div class="pin mid"><div class="cue foot" data-cue=".02,.4" id="lightBox"><p class="say" data-t="closing.line"></p><button class="btn gold" id="light" type="button">Light the first lamp</button></div>
+    <div class="cue names end" data-cue=".6,3"><p class="couple" data-couple aria-hidden="true"></p><p class="say" data-t="closing.sign"></p><p class="small" data-dateline></p><p class="small" data-t="closing.hashtag"></p><button class="btn" id="again" type="button">Return to the lanterns</button><p class="credits">Photographs from Unsplash. Stone and sky from Poly Haven.<br>Made by The Wedding Invite Co.</p></div></div>
+  </section>
+</main>
+
+<dialog id="menu" aria-label="Chapters"><button class="x" type="button" data-close aria-label="Close">×</button><ol></ol></dialog>
+<dialog id="gallery" aria-label="Photographs"><button class="x" type="button" data-close aria-label="Close">×</button><figure><img alt=""><figcaption></figcaption></figure><div class="row"><button class="btn" type="button" data-step="-1">Previous</button><button class="btn" type="button" data-step="1">Next</button></div></dialog>
+<noscript><p style="padding:20vh 8vw;text-align:center">__WIC_ONE__ and __WIC_TWO__, __WIC_DATE_LONG__. Please turn on JavaScript to walk through the invitation.</p></noscript>
+<script src="js/config.js"></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>

@@ -35,6 +35,7 @@ import churchBells from "@/lib/builder/designs/church-bells.json";
 import templeBell from "@/lib/builder/designs/temple-bell.json";
 import blueEnvelope from "@/lib/builder/designs/blue-envelope.json";
 import parentsStory from "@/lib/builder/designs/parents-story.json";
+import thousandLamps from "@/lib/builder/designs/thousand-lamps.json";
 
 export type Json = string | number | boolean | null | Json[] | { [k: string]: Json };
 export type Config = { [k: string]: Json };
@@ -602,6 +603,22 @@ export const DESIGNS: Design[] = [
       tip: "Write each couple as two names with an & between them. A chapter that names one couple takes that couple's colour and side by itself, and you can swap the painted church for a picture of yours.",
     },
     parentsStory
+  ),
+  D(
+    {
+      id: "thousand-lamps",
+      name: "A Thousand Lamps",
+      blurb: "A walk through a temple in 3D. Lanterns rise, a painted gopuram fills the sky, a kolam draws itself at the door, and at the end your guest lights one lamp that spreads across the whole courtyard.",
+      tags: ["Tamil", "Hindu", "South Indian", "3D"],
+      one: "couple.one",
+      two: "couple.two",
+      date: "date",
+      place: "city",
+      endpoint: "rsvp.endpoint",
+      music: "music",
+      tip: "Your names, date and place update throughout. Two to six story photos hang in the courtyard, and upright ones (3:4) fit the brass frames best. Dress colours are written as colour codes with commas between them. The feast serves up to eleven dishes in the order you list them.",
+    },
+    thousandLamps
   ),
 ];
 
