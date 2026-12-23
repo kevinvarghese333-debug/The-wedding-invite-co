@@ -1,7 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Ticks } from "@/components/landing/occasions";
 import { PreviewButton } from "@/components/landing/enquiry";
 import { WhatsAppButton } from "@/components/landing/cta";
@@ -40,16 +40,40 @@ function FairyLights({ className }: { className: string }) {
   );
 }
 
-/* ---------- hero: maroon stage, cutouts in the corners, envelope opens on scroll ---------- */
+/* ---------- hero: the headline is pressed into the stage, and the wax seal lands as its full stop ---------- */
+
+const WORD = [..."unforgettable"];
+// the gold flecks that fly out from under the seal: angle, distance and size (both in the word's own em), and a small delay
+const FLECKS = Array.from({ length: 22 }, (_, i) => ({
+  a: Math.round(i * (360 / 22) + ((i * 37) % 13) - 6),
+  d: (0.8 + ((i * 53) % 100) / 85).toFixed(2),
+  s: (0.036 + ((i * 29) % 10) / 190).toFixed(3),
+  t: ((i * 17) % 8) * 12,
+}));
+
+function Seal() {
+  const [again, setAgain] = useState(0);
+  return (
+    // a tap stamps it again
+    <span key={again} className={`pc-stop${again ? " again" : ""}`} aria-hidden onClick={() => setAgain((n) => n + 1)}>
+      <span className="pc-ring" />
+      <span className="pc-ring b" />
+      {FLECKS.map((f, i) => (
+        <i key={i} style={{ "--a": `${f.a}deg`, "--d": `${f.d}em`, "--s": `${f.s}em`, "--t": `${f.t}ms` } as React.CSSProperties} />
+      ))}
+      <img src="/media/opt/seal-300.webp" srcSet="/media/opt/seal-160.webp 160w, /media/opt/seal-300.webp 300w" sizes="(max-width: 640px) 48px, 100px" alt="" width={300} height={300} fetchPriority="high" />
+    </span>
+  );
+}
 
 export function PaperHero({ chat, ticks, reviews }: { chat: string; ticks: string[]; reviews?: React.ReactNode }) {
-  const hold = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let ctx: { revert: () => void } | undefined;
     let cancelled = false;
+    let stopPointer = () => {};
     // the scroll animations load after the page has (or on the first scroll), so they don't delay the first paint
     const stopWaiting = afterLoadOrScroll(() => void (async () => {
       const { gsap } = await import("gsap");
@@ -57,41 +81,29 @@ export function PaperHero({ chat, ticks, reviews }: { chat: string; ticks: strin
       if (cancelled || !stage.current) return;
       gsap.registerPlugin(ScrollTrigger);
       ctx = gsap.context(() => {
-        const vw = (n: number) => () => (n * window.innerWidth) / 100;
-        const vh = (n: number) => () => (n * window.innerHeight) / 100;
-        // CSS holds the stage while it plays (.pc-hold in globals.css). A GSAP pin switches it between fixed and
-        // relative instead, which Google counts as the page jumping (0.85, where 0.1 is the limit).
-        const tl = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: { trigger: hold.current, start: "top 64px", end: () => `+=${hold.current!.offsetHeight - stage.current!.offsetHeight}`, scrub: 0.7, invalidateOnRefresh: true },
-        });
-        tl.to(".pc-copy", { y: vh(-25), opacity: 0, duration: 0.32 }, 0)
-          .to(".pc-hint", { opacity: 0, duration: 0.08 }, 0)
-          .to(".pc-lights.l", { y: vh(-40), rotation: -10, duration: 0.4 }, 0)
-          .to(".pc-lights.r", { y: vh(-40), rotation: 10, duration: 0.4 }, 0)
-          .to("#pc-couple", { x: vw(-55), y: vh(-20), rotation: -18, duration: 0.5 }, 0.03)
-          .to("#pc-lotus", { x: vw(50), y: vh(-35), rotation: 30, duration: 0.5 }, 0.03)
-          .to("#pc-camera", { x: vw(-55), y: vh(30), rotation: -30, duration: 0.5 }, 0.07)
-          .to("#pc-ringbox", { x: vw(55), y: vh(30), rotation: 25, duration: 0.5 }, 0.07)
-          .to(
-            ".pc-env-wrap",
-            {
-              y: () => {
-                const s = stage.current!.getBoundingClientRect();
-                const r = stage.current!.querySelector(".pc-env")!.getBoundingClientRect();
-                return s.top + s.height / 2 - (r.top + r.height / 2);
-              },
-              scale: 1.3,
-              duration: 0.4,
-            },
-            0.08,
-          )
-          .to(".pc-seal", { scale: 1.25, opacity: 0, duration: 0.1 }, 0.4)
-          .to(".pc-flap", { rotationX: 180, duration: 0.14 }, 0.44)
-          .set(".pc-flap", { zIndex: 1 }, 0.51)
-          .to(".pc-letter", { yPercent: -62, duration: 0.2 }, 0.54)
-          .to(".pc-dawn", { opacity: 1, duration: 0.3 }, 0.62)
-          .to({}, { duration: 0.12 });
+        const phone = window.innerWidth <= 640;
+        // Scrolling away: the nearer a thing is, the faster it leaves. The words are furthest back, so they lag behind.
+        const leave = (sel: string, vars: gsap.TweenVars) =>
+          gsap.to(sel, { ...vars, ease: "none", scrollTrigger: { trigger: stage.current, start: "top 64px", end: "bottom top", scrub: 0.5 } });
+        if (!phone) leave(".pc-copy", { y: 120, opacity: 0.55 });
+        leave(".pc-lights.l", { y: -40, rotation: -6 });
+        leave(".pc-lights.r", { y: -40, rotation: 6 });
+        leave("#pc-couple", { y: phone ? -30 : -110, rotation: phone ? 0 : -5 });
+        leave("#pc-lotus", { y: -210, rotation: 16 });
+        leave("#pc-camera", { y: phone ? -55 : -170, rotation: -14 });
+        leave("#pc-ringbox", { y: phone ? -80 : -250, rotation: 12 });
+        // With a mouse, the cut-outs shift a little against each other as it moves.
+        if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+          const el = stage.current!;
+          const depth: [string, number][] = [["#pc-couple", 16], ["#pc-lotus", -30], ["#pc-camera", 26], ["#pc-ringbox", -40], [".pc-lights.l", 6], [".pc-lights.r", -6]];
+          const to = depth.map(([sel, k]) => [gsap.quickTo(sel, "x", { duration: 0.9, ease: "power3.out" }), k] as const);
+          const move = (e: PointerEvent) => {
+            const nx = e.clientX / window.innerWidth - 0.5;
+            for (const [fn, k] of to) fn(nx * k * 2);
+          };
+          el.addEventListener("pointermove", move, { passive: true });
+          stopPointer = () => el.removeEventListener("pointermove", move);
+        }
 
         const st = (start: string, end: string) => ({ trigger: "#origin", start, end, scrub: 0.6 });
         gsap.from("#pc-s-photo", { x: -160, rotation: -14, opacity: 0, scrollTrigger: st("top 90%", "top 35%") });
@@ -112,55 +124,53 @@ export function PaperHero({ chat, ticks, reviews }: { chat: string; ticks: strin
     return () => {
       cancelled = true;
       stopWaiting();
+      stopPointer();
       ctx?.revert();
     };
   }, []);
 
   return (
-    <div id="top" ref={hold} className="pc-hold">
-    <section ref={stage} aria-labelledby="hero-h" className="pc-stage" data-motion="off">
+    <section id="top" ref={stage} aria-labelledby="hero-h" className="pc-stage" data-motion="off">
       <div className="pc-velvet" aria-hidden />
+      <div className="pc-flash" aria-hidden />
 
       <FairyLights className="pc-cut pc-lights l" />
       <FairyLights className="pc-cut pc-lights r" />
-      {/* hidden on phones, so phones don't download them */}
+      <img className="pc-cut pc-float" id="pc-couple" src="/media/opt/couple-460.webp" alt="" aria-hidden />
+      {/* hidden on phones, so phones don't download it */}
       <picture>
         <source media="(max-width: 640px)" srcSet={NO_IMAGE} />
-        <img className="pc-cut pc-float" id="pc-couple" src="/media/opt/couple-460.webp" alt="" aria-hidden />
+        <img className="pc-cut pc-float d2" id="pc-lotus" src="/media/opt/lotus-380.webp" srcSet="/media/opt/lotus-200.webp 200w, /media/opt/lotus-380.webp 380w" sizes="200px" alt="" aria-hidden />
       </picture>
-      <picture>
-        <source media="(max-width: 640px)" srcSet={NO_IMAGE} />
-        <img className="pc-cut pc-float d2" id="pc-lotus" src="/media/opt/lotus-380.webp" srcSet="/media/opt/lotus-200.webp 200w, /media/opt/lotus-380.webp 380w" sizes="(max-width: 640px) 90px, 180px" alt="" aria-hidden />
-      </picture>
-      <img className="pc-cut pc-float d3" id="pc-camera" src="/media/opt/camera-360.webp" srcSet="/media/opt/camera-240.webp 240w, /media/opt/camera-360.webp 360w" sizes="(max-width: 640px) 82px, 180px" alt="" aria-hidden />
-      <img className="pc-cut pc-float d4" id="pc-ringbox" src="/media/opt/ringbox-320.webp" srcSet="/media/opt/ringbox-210.webp 210w, /media/opt/ringbox-320.webp 320w" sizes="(max-width: 640px) 70px, 160px" alt="" aria-hidden />
+      <img className="pc-cut pc-float d3" id="pc-camera" src="/media/opt/camera-cut-360.webp" srcSet="/media/opt/camera-cut-240.webp 240w, /media/opt/camera-cut-360.webp 360w" sizes="(max-width: 640px) 90px, 190px" alt="" aria-hidden />
+      <img className="pc-cut pc-float d4" id="pc-ringbox" src="/media/opt/ringbox-320.webp" srcSet="/media/opt/ringbox-210.webp 210w, /media/opt/ringbox-320.webp 320w" sizes="(max-width: 640px) 76px, 170px" alt="" aria-hidden />
 
       <div className="pc-copy">
         {reviews}
-        <h1 id="hero-h" className="pc-h1"><span className="sr-only">Wedding invitation websites in Kerala: </span>Your wedding <span className="pc-h1-i">invitation,</span> <span className="pc-h1-b">as a website</span></h1>
-        <p className="pc-lede">One link that invites, informs and counts your guests. Designed for the two of you, sent on WhatsApp.</p>
+        <h1 id="hero-h" className="pc-h1">
+          <span className="sr-only">Wedding invitation websites in Kerala: </span>
+          Make your first <span className="pc-h1-i">impression </span>
+          <span className="pc-word">
+            <span className="sr-only">unforgettable.</span>
+            <span className="pc-press" aria-hidden>
+              {WORD.map((c, i) => (
+                <span key={i} style={{ "--i": i } as React.CSSProperties}>{c}</span>
+              ))}
+            </span>
+            <Seal />
+          </span>
+        </h1>
+        <p className="pc-lede">
+          <span className="sm:block">A wedding invitation website, designed for the two of you. </span>
+          <span className="sm:block">One link invites, informs and counts your guests, sent on WhatsApp.</span>
+        </p>
         <div className="pc-cta">
           <PreviewButton origin="site-hero" size="lg" variant="clay" className="min-h-11 rounded-full" />
           <WhatsAppButton href={chat} origin="hero" variant="link" className="pc-ghost min-h-11 p-0" />
         </div>
         <Ticks items={ticks} />
       </div>
-
-      <div className="pc-env-wrap">
-        <p className="pc-hint">Scroll to open</p>
-        <div className="pc-env" aria-hidden>
-          <div className="pc-env-back" />
-          <div className="pc-letter">
-            <span className="s">Tap. Open. Celebrate.</span>
-          </div>
-          <div className="pc-env-front" />
-          <div className="pc-flap" />
-          <div className="pc-seal"><img src="/media/opt/seal-300.webp" srcSet="/media/opt/seal-160.webp 160w, /media/opt/seal-300.webp 300w" sizes="(max-width: 640px) 80px, 110px" alt="" width={300} height={300} /></div>
-        </div>
-      </div>
-      <div className="pc-dawn" aria-hidden />
     </section>
-    </div>
   );
 }
 

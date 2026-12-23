@@ -18,6 +18,11 @@ export type CollectionItem = {
 
 type PriceBy = { story: number; simple: number };
 
+// Phones show the designs in one long column, so they start with 12 and add 12 more at a time. A short last batch
+// joins the one before it. Every design stays in the page, for search engines and for wider screens, which show them all.
+const STEP = 12;
+const MORE_KEY = "twic_designs_shown";
+
 /* The gallery: style filters with counts, and tall phones that play the real opening when you hover.
    Filters combine: "Christian" + "Floral" shows designs with both. One price covers every function. */
 export function Collection({ items, priceBy, was }: { items: CollectionItem[]; priceBy: PriceBy; was: number }) {
@@ -33,7 +38,33 @@ export function Collection({ items, priceBy, was }: { items: CollectionItem[]; p
     return [...n.entries()].filter(([, c]) => c >= 2).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([x]) => x);
   }, [items]);
   const countWith = (x: string) => (picked.includes(x) ? shown.length : shown.filter((d) => d.tags.includes(x)).length);
-  const toggle = (x: string) => setPicked((p) => (p.includes(x) ? p.filter((y) => y !== x) : [...p, x]));
+  const [limit, setLimit] = React.useState(STEP);
+  const grid = React.useRef<HTMLDivElement>(null);
+  // Coming back from a design: show as many as before, so the visitor lands where they left.
+  React.useLayoutEffect(() => {
+    try {
+      const n = Number(sessionStorage.getItem(MORE_KEY));
+      if (n > STEP) setLimit(n);
+    } catch {}
+  }, []);
+  const upTo = (n: number) => (shown.length - n < 6 ? shown.length : n);
+  const visible = upTo(limit);
+  const more = () => {
+    const next = upTo(limit + STEP);
+    const first = visible;
+    setLimit(next);
+    try {
+      sessionStorage.setItem(MORE_KEY, String(next));
+    } catch {}
+    requestAnimationFrame(() => grid.current?.children[first]?.querySelector("a")?.focus({ preventScroll: true }));
+  };
+  const reset = () => {
+    setLimit(STEP);
+    try {
+      sessionStorage.removeItem(MORE_KEY);
+    } catch {}
+  };
+  const toggle = (x: string) => (reset(), setPicked((p) => (p.includes(x) ? p.filter((y) => y !== x) : [...p, x])));
 
   return (
     <div>
@@ -41,7 +72,7 @@ export function Collection({ items, priceBy, was }: { items: CollectionItem[]; p
         <div>
           <p className="at-label">{t("style")}</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <Chip on={picked.length === 0} onClick={() => setPicked([])}>
+            <Chip on={picked.length === 0} onClick={() => (reset(), setPicked([]))}>
               {t("all")} <span className="opacity-60">({items.length})</span>
             </Chip>
             {styles.map((x) => {
@@ -62,11 +93,20 @@ export function Collection({ items, priceBy, was }: { items: CollectionItem[]; p
       {shown.length === 0 ? (
         <p className="border-[#e9dfd3] mt-6 border border-dashed px-6 py-10 text-center">{t("none_match")}</p>
       ) : (
-        <div className="mt-5 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {shown.map((d) => (
-            <Card key={d.id} d={d} price={d.kind === "studio" ? priceBy.story : priceBy.simple} was={was} />
-          ))}
-        </div>
+        <>
+          <div ref={grid} className="mt-5 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {shown.map((d, i) => (
+              <Card key={d.id} d={d} price={d.kind === "studio" ? priceBy.story : priceBy.simple} was={was} className={i >= visible ? "max-sm:hidden" : undefined} />
+            ))}
+          </div>
+          {shown.length > visible ? (
+            <div className="mt-12 sm:hidden">
+              <button type="button" onClick={more} className="at-btn-line w-full">
+                {t("more_designs", { n: shown.length - visible })}
+              </button>
+            </div>
+          ) : null}
+        </>
       )}
     </div>
   );
@@ -92,7 +132,7 @@ function Chip({ on, onClick, disabled, children }: { on: boolean; onClick: () =>
 // The phone's screen is 228×470; the invitation renders at 390 wide and is scaled down to fit.
 const SCALE = 228 / 390;
 
-function Card({ d, price, was }: { d: CollectionItem; price: number; was: number }) {
+function Card({ d, price, was, className }: { d: CollectionItem; price: number; was: number; className?: string }) {
   const t = useT();
   const m = useMoney();
   const base = useBase();
@@ -109,7 +149,7 @@ function Card({ d, price, was }: { d: CollectionItem; price: number; was: number
   const badges = [d.photos ? t("badge_photos") : null, d.kind === "simple" ? t("badge_colours") : null, d.tags.includes("Story") ? t("badge_story") : null].filter(Boolean);
 
   return (
-    <article className="group flex flex-col">
+    <article className={cn("group flex flex-col", className)}>
       <Link
         href={href}
         aria-label={d.name}

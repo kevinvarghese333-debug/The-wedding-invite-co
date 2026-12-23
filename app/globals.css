@@ -147,7 +147,7 @@
   html { scroll-behavior: auto; }
 }
 
-/* ===================== Opening: maroon hero, cutouts, envelope ===================== */
+/* ===================== Opening: maroon hero, cutouts, the headline and its wax-seal full stop ===================== */
 .pc-stage, .pc-section {
   --pc-paper: #FBF8F2; --pc-ink: #6E4A47;
   --pc-lift: drop-shadow(0 1px 0 rgba(60,10,16,.10)) drop-shadow(0 8px 12px rgba(60,10,16,.20));
@@ -157,27 +157,53 @@
 .pc-section { background: #F8F1EA; }
 .pc-cut { position: absolute; will-change: transform; }
 
-/* The stage fills the screen under the header (64px). --pc-low is how much of it sits below the fold until the
-   announcement bar has scrolled away, so whatever hugs the bottom edge is lifted by that much. */
-.pc-stage { --pc-top: 106px; --pc-low: calc(var(--pc-top) - 64px); height: calc(100svh - 64px); min-height: 642px; overflow: hidden;
-  background: radial-gradient(ellipse 70% 60% at 50% 42%, #7C1A24 0%, #5C1018 55%, #3F0A10 100%); color: #F7E6DC; }
-@media (max-width: 640px) { .pc-stage { --pc-top: 134px; min-height: 710px; } }
-/* The stage stays put under the header for one and a half screens while the envelope opens. */
-@media (prefers-reduced-motion: no-preference) {
-  .pc-hold { background: #F8F1EA; }
-  .pc-hold::after { content: ""; display: block; height: 150svh; }
-  .pc-hold > .pc-stage { position: sticky; top: 64px; }
-}
+/* The stage fills the first screen: what's left under the header (64px) and the announcement bar. */
+.pc-stage { --pc-top: 106px; height: calc(100svh - var(--pc-top)); min-height: 560px; overflow: hidden;
+  background: radial-gradient(ellipse 70% 60% at 50% 46%, #7C1A24 0%, #5C1018 55%, #3F0A10 100%); color: #F7E6DC; }
 .pc-velvet { position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .85  0 0 0 .35 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>"); }
-.pc-dawn { position: absolute; inset: 0; background: #F8F1EA; opacity: 0; z-index: 30; pointer-events: none; }
+/* a warm glow that flares as the seal lands, and stays on faintly */
+.pc-flash { position: absolute; inset: 0; pointer-events: none; opacity: .16; background: radial-gradient(ellipse 46% 40% at 50% 44%, rgba(255,205,130,.55), rgba(255,180,92,0) 70%); }
 
-.pc-copy { position: absolute; z-index: 20; left: 50%; top: 8%; transform: translateX(-50%); width: min(880px, 58vw, max(660px, 90svh)); text-align: center; }
+.pc-copy { position: absolute; z-index: 20; inset: 0; margin: 0 auto; width: min(1000px, 66vw); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-bottom: 2svh; pointer-events: none; }
+.pc-copy > * { pointer-events: auto; }
 .pc-eyebrow { margin: 0; font-size: 12px; letter-spacing: .26em; text-transform: uppercase; color: var(--pc-ink); }
 .pc-stage .pc-eyebrow { color: rgba(247,214,196,.72); }
-.pc-h1 { margin: 0; font-family: var(--font-heading); font-size: clamp(54px, min(6.4vw, 12svh), 104px); font-weight: 500; line-height: .98; letter-spacing: -.02em; text-wrap: balance; color: #FBEFE6; }
-.pc-h1-b { display: block; }
-.pc-lede { margin: 20px auto 0; max-width: 480px; text-wrap: balance; font-size: 17px; line-height: 1.6; color: rgba(247,230,220,.8); }
+.pc-h1 { --h: clamp(44px, min(5.2vw, 9.4svh), 104px); margin: 0; font-family: var(--font-heading); font-size: var(--h); font-weight: 500; line-height: 1; letter-spacing: -.02em; white-space: nowrap; color: #FBEFE6; }
+/* The word is pressed in letter by letter, then the seal comes down as the full stop. --hit is the moment it lands;
+   these few animations run from the first paint, so the words never wait for the page to finish loading. */
+.pc-stage { --hit: 1.62s; }
+.pc-word { display: flex; align-items: baseline; justify-content: center; margin-top: .01em; font-size: 1.72em; font-style: italic; line-height: 1; letter-spacing: -.025em; color: #EBC07C; }
+.pc-press { display: inline-block; }
+.pc-press > span { display: inline-block; text-shadow: 0 .012em 0 #8A5520, 0 .05em .1em rgba(20,0,4,.45); transform-origin: 50% 70%; }
+.pc-stop { position: relative; flex: none; width: .62em; height: .62em; margin: 0 0 -.06em .05em; cursor: pointer; }
+.pc-stop img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 .03em .03em rgba(20,0,4,.5)); }
+.pc-ring { position: absolute; inset: 8%; border: 1.5px solid #F2CD8C; border-radius: 50%; opacity: 0; }
+.pc-stop i { position: absolute; left: 50%; top: 50%; width: var(--s); height: var(--s); margin: calc(var(--s) / -2); background: #F6D79C; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .pc-press > span { animation: pc-press .5s cubic-bezier(.2,.9,.3,1) calc(.3s + var(--i) * 62ms) both; }
+  .pc-stop img { animation: pc-stamp .62s calc(var(--hit) - .4s) both; }
+  .pc-ring { animation: pc-ring .95s cubic-bezier(.1,.7,.3,1) var(--hit) forwards; }
+  .pc-ring.b { animation-duration: 1.4s; animation-delay: calc(var(--hit) + .09s); }
+  .pc-stop i { animation: pc-fleck 1.35s cubic-bezier(.12,.75,.3,1) calc(var(--hit) + var(--t)) forwards; }
+  .pc-h1 { animation: pc-jolt .42s ease-out var(--hit) both; }
+  .pc-flash { animation: pc-flash 1.6s ease-out var(--hit) both; }
+  .pc-stop.again { --hit: .4s; }
+  .pc-stage[data-motion] :is(.pc-press > span, .pc-stop, .pc-stop *, .pc-h1, .pc-flash) { animation-play-state: running !important; }
+}
+@keyframes pc-press { 0% { opacity: 0; transform: translateY(-.1em) scale(1.5); } 55% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes pc-stamp {
+  0% { opacity: 0; transform: translateY(-.7em) scale(3.6) rotate(-34deg); animation-timing-function: cubic-bezier(.55,0,.95,.45); }
+  30% { opacity: 1; }
+  64.5% { opacity: 1; transform: scale(.88) rotate(5deg); animation-timing-function: ease-out; }
+  82% { transform: scale(1.06) rotate(-1deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes pc-ring { 0% { opacity: .85; transform: scale(.8); } 100% { opacity: 0; transform: scale(3.4); } }
+@keyframes pc-fleck { 0% { opacity: 1; transform: rotate(var(--a)) translateX(.2em) rotate(45deg); } 60% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--a)) translateX(var(--d)) rotate(220deg) scale(.4); } }
+@keyframes pc-jolt { 0%, 100% { translate: 0 0; } 25% { translate: 0 .05em; } 60% { translate: 0 -.02em; } }
+@keyframes pc-flash { 0% { opacity: 0; } 14% { opacity: 1; } 100% { opacity: .16; } }
+.pc-lede { margin: 30px auto 0; max-width: 580px; text-wrap: balance; font-size: 17px; line-height: 1.6; color: rgba(247,230,220,.8); }
 .pc-cta { margin-top: 24px; display: flex; gap: 20px; align-items: center; justify-content: center; flex-wrap: wrap; }
 .pc-ghost { font-size: 15px; font-weight: 500; color: #F4D9C8; text-decoration: underline; text-underline-offset: 5px; }
 
@@ -190,44 +216,42 @@
 .pc-bulb { animation: pc-twinkle 2.6s ease-in-out infinite; }
 @keyframes pc-twinkle { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
 .pc-lights.r { animation-delay: -3s; }
-#pc-couple { left: 4%; top: 30%; width: clamp(150px, 14vw, 230px); }
-#pc-lotus { right: 6%; top: 30%; width: clamp(120px, 12vw, 190px); }
-#pc-camera { left: 6%; bottom: calc(8% + var(--pc-low)); width: clamp(120px, 11.5vw, 180px); rotate: -8deg; }
-#pc-ringbox { right: 6.5%; bottom: calc(7% + var(--pc-low)); width: clamp(108px, 10vw, 160px); rotate: 7deg; }
+#pc-couple { left: 3%; top: 23%; width: clamp(150px, 16.5vw, 290px); }
+#pc-lotus { right: 4%; top: 24%; width: clamp(120px, 14vw, 240px); }
+#pc-camera { left: 7%; bottom: 8%; width: clamp(110px, 12vw, 200px); rotate: -8deg; }
+#pc-ringbox { right: 7.5%; bottom: 8%; width: clamp(100px, 11vw, 185px); rotate: 7deg; }
 .pc-float { animation: pc-bob 6s ease-in-out infinite; }
 .pc-float.d2 { animation-delay: -1.5s; } .pc-float.d3 { animation-delay: -3s; } .pc-float.d4 { animation-delay: -4.5s; }
 @keyframes pc-bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 @keyframes pc-sway { 0%,100% { translate: 0 0; } 50% { translate: 0 6px; } }
 
-/* envelope, peeking from the bottom */
-.pc-env-wrap { --peek: 92px; position: absolute; z-index: 35; left: 0; right: 0; margin: 0 auto; width: max-content; bottom: calc(var(--pc-low) - var(--peek)); display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.pc-env { position: relative; width: clamp(200px, 17vw, 250px); aspect-ratio: 3/2; filter: drop-shadow(0 18px 26px rgba(20,0,4,.45)); perspective: 900px; }
-.pc-env-back, .pc-env-front, .pc-flap { position: absolute; inset: 0; border-radius: 4px; }
-.pc-env-back { background: #E6DAC4; }
-.pc-env-front { background: #EFE5D3; clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); z-index: 3; }
-.pc-flap { background: #E2D3B9; clip-path: polygon(0 0, 100% 0, 50% 60%); transform-origin: 50% 0; z-index: 4; }
-.pc-letter { position: absolute; left: 7%; right: 7%; top: 8%; height: 86%; background: var(--pc-paper); border-radius: 3px; z-index: 2; display: flex; flex-direction: column; align-items: center; padding-top: 10%; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
-.pc-letter .s { font-family: var(--pc-script); font-size: clamp(26px, 2.4vw, 34px); color: #4A0F16; line-height: 1; }
-.pc-letter .t { margin-top: 8px; font-size: 9px; white-space: nowrap; letter-spacing: .14em; text-transform: uppercase; color: var(--pc-ink); }
-.pc-seal { position: absolute; z-index: 5; left: 28%; top: 27%; width: 44%; filter: drop-shadow(0 3px 4px rgba(80,40,30,.3)); }
-.pc-seal img { display: block; width: 100%; height: auto; }
-.pc-hint { margin: 0; font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: rgba(247,214,196,.75); }
-
+/* Phones: the words at the top, and the cut-outs stand together along the bottom edge. */
 @media (max-width: 640px) {
-  .pc-copy { top: 14%; width: calc(100% - 32px); }
-  .pc-h1 { font-size: clamp(44px, 14.4vw, 62px); white-space: nowrap; }
+  .pc-stage { --pc-top: 107px; min-height: 575px; }
+  .pc-copy { width: calc(100% - 32px); justify-content: flex-start; padding: clamp(54px, 9.5svh, 92px) 0 0; }
+  .pc-h1 { --h: clamp(38px, 12vw, 52px); }
   .pc-h1-i { display: block; }
-  .pc-lede { font-size: 15px; margin-top: 14px; }
-  .pc-cta { margin-top: 18px; gap: 16px; }
+  .pc-word { font-size: 1.24em; margin-top: 0; }
+  .pc-lede { font-size: 15px; margin-top: 18px; max-width: 330px; }
+  .pc-cta { margin-top: 16px; gap: 4px 18px; }
   .pc-lights { width: 52vw; top: -1%; }
   .pc-lights.l { left: -2%; } .pc-lights.r { right: -2%; }
-  #pc-lotus { right: 3%; top: auto; bottom: 21%; width: 104px; }
-  #pc-camera { left: 2%; bottom: calc(2% + var(--pc-low)); width: 82px; }
-  #pc-ringbox { right: 3%; bottom: calc(2% + var(--pc-low)); width: 70px; }
-  .pc-env-wrap { --peek: 52px; }
-  .pc-env { width: 168px; }
+  #pc-lotus { display: none; }
+  #pc-couple { left: 50%; top: auto; bottom: 2%; width: min(43vw, 24svh); margin-left: calc(min(43vw, 24svh) / -2); }
+  #pc-camera { left: 3%; bottom: 3%; width: 23vw; }
+  #pc-ringbox { right: 4%; bottom: 3%; width: 19vw; }
 }
-@media (max-width: 640px) { #pc-couple, #pc-lotus { display: none; } }
+/* iPhones with the browser's bars showing: less air above the words, and a smaller couple, clear of the buttons */
+@media (max-width: 640px) and (max-height: 790px) {
+  .pc-copy { padding-top: 42px; }
+  #pc-couple { width: 25vw; margin-left: -12.5vw; }
+  #pc-camera { width: 20vw; } #pc-ringbox { width: 16vw; }
+}
+@media (min-width: 641px) and (max-width: 1024px) and (orientation: portrait) {
+  .pc-h1 { --h: 7vw; }
+  #pc-couple { top: 12%; width: 23vw; } #pc-lotus { top: 14%; width: 20vw; }
+  #pc-camera { width: 21vw; } #pc-ringbox { width: 18vw; }
+}
 
 /* ---------- where it started ---------- */
 .pc-polaroid { margin: 0; background: var(--pc-paper); padding: 9px 9px 34px; border-radius: 2px; }
@@ -555,11 +579,9 @@
 .pc-stage .rv-line a:hover { color: #efcf93; }
 .atelier .rv-line { margin-bottom: 26px; }
 @media (max-height: 770px) and (min-width: 641px) {
-  .pc-stage .pc-copy { top: 2.5%; }
-  .pc-stage .rv-line { margin-bottom: 6px; font-size: 14px; }
+  .pc-stage .rv-line { margin-bottom: 8px; font-size: 14px; }
 }
 @media (max-width: 640px) {
-  .pc-stage .pc-copy { top: 8.5%; }
   .rv-line { gap: 0 8px; font-size: 13px; letter-spacing: -.01em; }
   .rv-stars { gap: 1px; }
   .rv-stars svg { width: 14px; height: 14px; }
@@ -568,9 +590,6 @@
 /* One line from the start, so the headline doesn't move up when the typeface arrives. */
 @media (min-width: 384px) and (max-width: 640px) {
   .pc-stage .rv-line { flex-wrap: nowrap; white-space: nowrap; }
-}
-@media (max-width: 640px) and (max-height: 780px) {
-  .pc-stage .pc-copy { top: 7%; }
 }
 
 .oc-band { padding: clamp(34px, 4.4vw, 60px) 0 0; overflow: hidden; }
@@ -592,7 +611,7 @@
   .oc-numbers { padding-inline: 8px; }
   .oc-numbers dt { letter-spacing: .1em; }
 }
-/* Phones and short laptop screens have no room for the ticks above the envelope, so they open the next section instead. */
+/* Phones and short laptop screens have no room for the ticks in the hero, so they open the next section instead. */
 .oc-band > .oc-ticks { display: none; justify-content: center; margin: 0 16px clamp(26px, 3vw, 38px); }
 @media (max-width: 640px), (max-height: 770px) {
   .pc-stage .oc-ticks { display: none; }
@@ -951,11 +970,6 @@
 @media (prefers-reduced-motion: reduce) {
   .bz-facts dl > div, .bz-prices tbody tr { animation: none; }
   .bz-screen, .bz-inline { transition: none; }
-}
-
-/* Very short phones: the hero's words and the cut-outs need the room more than the "Scroll to open" line does. */
-@media (max-width: 640px) and (max-height: 700px) {
-  .pc-hint { display: none; }
 }
 
 /* Phones: these three facts repeat the ticks, the package details and the team section. */
