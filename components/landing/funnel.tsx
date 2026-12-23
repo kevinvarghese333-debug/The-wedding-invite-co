@@ -6,28 +6,11 @@ import { PreviewButton } from "@/components/landing/enquiry";
 import { WhatsAppButton } from "@/components/landing/cta";
 import { track } from "@/lib/track";
 
-/* Short reasons to trust us, right after the live samples. */
-export function TrustStrip() {
-  const items = ["Custom designed, not a drag-and-drop template", "One link for every function", "Opens on any phone, nothing to install", "Every RSVP in one list"];
-  return (
-    <div className="border-y bg-[#FFFAF5]">
-      <ul className="mx-auto flex w-full max-w-[1200px] flex-wrap items-center justify-center gap-x-8 gap-y-2 px-4 py-4 text-[13px] font-medium text-[#6E4A47]">
-        {items.map((t) => (
-          <li key={t} className="flex items-center gap-2">
-            <span aria-hidden className="size-1.5 rounded-full bg-[#B8893A]" />
-            {t}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 /* A soft call to action between sections. */
 export function InlineCta({ text, origin, chat }: { text: string; origin: string; chat: string }) {
   return (
     <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center gap-4 px-4 py-12 text-center sm:flex-row sm:justify-center sm:gap-6">
-      <p className="heading text-[clamp(24px,2.6vw,32px)] leading-tight">{text}</p>
+      <p className="heading max-w-[24ch] text-[clamp(26px,2.8vw,36px)] leading-tight text-balance">{text}</p>
       <div className="flex flex-wrap items-center justify-center gap-3">
         <PreviewButton size="lg" origin={origin} className="rounded-full" />
         <WhatsAppButton href={chat} origin={origin} size="lg" variant="outline" className="rounded-full" />

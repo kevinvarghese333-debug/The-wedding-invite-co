@@ -1,15 +1,12 @@
 /* eslint-disable @next/next/no-img-element */
 import { CheckCheck } from "lucide-react";
-import { PreviewButton } from "@/components/landing/enquiry";
 
 type Msg =
   | { from: "in" | "out"; text: string; time: string; react?: string }
-  | { from: "out"; link: "malavika" | "ishani" | "nila"; time: string };
+  | { from: "out"; link: "malavika"; time: string };
 
 const LINKS = {
   malavika: { title: "Malavika & Hari", sub: "21 · 02 · 2027 · Guruvayur", url: "theweddinginviteco.xyz", art: "pc-lotus-art", img: "/media/opt/lotus-200.webp" },
-  ishani: { title: "Ishani & Rudra", sub: "24 · 04 · 2027 · Rudraprayag", url: "theweddinginviteco.xyz", art: "pc-temple-art", img: "" },
-  nila: { title: "Nila & Aaron", sub: "New Year's Eve · Kochi", url: "theweddinginviteco.xyz", art: "pc-night", img: "" },
 };
 
 const CHATS: { name: string; status: string; msgs: Msg[] }[] = [
@@ -24,16 +21,6 @@ const CHATS: { name: string; status: string; msgs: Msg[] }[] = [
       { from: "out", text: "The Wedding Invite Co. made it for us", time: "7:05 pm", react: "❤️" },
     ],
   },
-  {
-    name: "Family 🏡",
-    status: "Amma, Achan, Chechi, +14",
-    msgs: [
-      { from: "in", text: "What time is the muhurtham? And how do we reach the temple?", time: "9:14 am" },
-      { from: "out", link: "ishani", time: "9:15 am" },
-      { from: "in", text: "Got it, the map opened right there 🙏 RSVP done for the 4 of us", time: "9:21 am", react: "🙏" },
-      { from: "out", text: "Perfect, see you there 😊", time: "9:22 am" },
-    ],
-  },
 ];
 
 function LinkCard({ k }: { k: keyof typeof LINKS }) {
@@ -42,8 +29,8 @@ function LinkCard({ k }: { k: keyof typeof LINKS }) {
     <div className="overflow-hidden rounded-md bg-[#cfeec7]">
       <div className={`art relative aspect-[16/9] overflow-hidden ${l.art}`}>
         {l.img ? <img src={l.img} alt="" loading="lazy" decoding="async" className="absolute bottom-[4%] left-[36%] w-[28%]" /> : null}
-        <div className="lbl !top-[18%]">
-          <b className="!text-[22px]">{l.title}</b>
+        <div className="lbl !top-[14%]">
+          <b className="heading !text-[19px] whitespace-nowrap">{l.title}</b>
         </div>
       </div>
       <div className="px-2.5 py-2">
@@ -88,27 +75,7 @@ function Chat({ chat }: { chat: (typeof CHATS)[number] }) {
   );
 }
 
-export function WhatsAppMoment() {
-  return (
-    <section aria-labelledby="moment-h" className="pc-section py-[clamp(64px,8vw,110px)]">
-      <div className="pc-wrap">
-        <div className="pc-head">
-          <p className="pc-eyebrow">The moment it lands</p>
-          <h2 id="moment-h">
-            Shared on WhatsApp. <em>Talked about for weeks.</em>
-          </h2>
-          <p>One link in the chat. Guests open it, find the venue, reply in a tap, and ask who made it.</p>
-        </div>
-        <div className="mt-12 flex flex-wrap items-start justify-center gap-8 md:gap-12">
-          <Chat chat={CHATS[0]} />
-          <div className="hidden md:block md:pt-16">
-            <Chat chat={CHATS[1]} />
-          </div>
-        </div>
-        <div className="mt-12 flex justify-center">
-          <PreviewButton size="lg" origin="whatsapp-moment" className="rounded-full" />
-        </div>
-      </div>
-    </section>
-  );
+/** One chat, as it looks on a phone: the link lands, and the friend asks who made it. */
+export function WhatsAppChat() {
+  return <Chat chat={CHATS[0]} />;
 }

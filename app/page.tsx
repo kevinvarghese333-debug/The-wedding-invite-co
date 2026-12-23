@@ -1,19 +1,15 @@
 import {
   ArrowRight,
   CalendarPlus,
-  Check,
-  ClipboardCheck,
   Clock,
   Globe,
   Images,
-  Link2,
   Lock,
   Mail,
   MapPin,
   MessageCircle,
   Palette,
   QrCode,
-  Sparkles,
   Timer,
   Instagram,
 } from "lucide-react";
@@ -23,14 +19,12 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Logo, RouteMap, Sprig } from "@/components/landing/art";
-import { CountdownTiles } from "@/components/landing/countdown";
-import { DesignPicker, GuestLinksDemo, RsvpDemo } from "@/components/landing/demos";
-import { DesignTabs } from "@/components/landing/design-tabs";
+import { GuestLinksDemo, RsvpDemo } from "@/components/landing/demos";
 import { EnquiryForm, EnquiryProvider, PreviewButton } from "@/components/landing/enquiry";
 import { whatsappHref } from "@/lib/whatsapp";
 import { PaperHero, PaperOrigin, PaperSamples } from "@/components/landing/paper";
-import { StickyCta, TrustStrip, InlineCta } from "@/components/landing/funnel";
-import { WhatsAppMoment } from "@/components/landing/whatsapp-chat";
+import { StickyCta, InlineCta } from "@/components/landing/funnel";
+import { WhatsAppChat } from "@/components/landing/whatsapp-chat";
 import { searchConsoleCode } from "@/lib/google-analytics";
 import { JsonLd, faqNode, graph, orgNode, reviewsFor, websiteNode } from "@/lib/schema";
 import { CoupleWords } from "@/components/landing/couple-words";
@@ -74,14 +68,6 @@ const CHAPTERS = [
   { img: "/media/sc-cafe.jpg", alt: "Wedding invitation story chapter: how the couple met over coffee", text: "Years later, over two coffees, their paths finally crossed." },
 ];
 
-const COLLAGE = [
-  [["sc-church", "aspect-[3/4]"], ["sc-cafe", "aspect-square"]],
-  [["ph-poster", "aspect-[3/4]"], ["sc-london", "aspect-square"]],
-  [["sc-choir", "aspect-[3/4]"], ["ph-g3", "aspect-[3/4]"]],
-  [["sc-ca", "aspect-square"], ["sc-altar", "aspect-[3/4]"]],
-  [["ph-p1", "aspect-[3/4]"], ["cover-floral", "aspect-[3/4]"]],
-];
-
 const FAQ = [
   ["Do we pay for each guest?", "No. You pay once for the invitation and invite as many guests as you like. There is no subscription and no price per guest."],
   ["Do our guests need to download anything?", "No. It opens in the browser on any phone, straight from WhatsApp. Grandparents included."],
@@ -94,22 +80,6 @@ const FAQ = [
   ["Where are our guests' names and replies stored?", "On our own server in a private database, never in a public spreadsheet. Only the two of you (and we, to help you) can see the guest list and RSVPs. We never sell or share them, and we delete them on request after the wedding."],
   ["How early should we start?", "As soon as your dates and venues are fixed. Message us your first function date and we'll tell you honestly what we can do in that time."],
 ];
-
-function SectionHead({ badge, title, accent, sub, center = true }: { badge: string; title: string; accent: string; sub?: string; center?: boolean }) {
-  return (
-    <div className={center ? "mx-auto max-w-[760px] text-center" : "max-w-[700px]"}>
-      <Badge variant="outline">{badge}</Badge>
-      <h2 className="heading mt-4 text-[clamp(40px,5vw,64px)] leading-[1.02] text-balance">
-        {title} <em className="text-clay-ink font-normal">{accent}</em>
-      </h2>
-      {sub ? <p className="text-muted-foreground mt-4 text-[17px] leading-relaxed">{sub}</p> : null}
-    </div>
-  );
-}
-
-function IconBox({ children }: { children: React.ReactNode }) {
-  return <span aria-hidden className="bg-card grid size-10 flex-none place-items-center rounded-md border [&_svg]:size-[18px]">{children}</span>;
-}
 
 /* The three packages. Prices and extras come from Admin → Settings; nothing here is promised that isn't delivered today. */
 const PICKER = ["hill-station", "lotus-pond", "floral-seal", "sea-lanterns"];
@@ -266,7 +236,7 @@ export default function Home() {
             <div className="hidden items-center gap-1 lg:flex">
               {[
                 ["#samples", "Samples"],
-                ["#designs", "Designs"],
+                [`${builderUrl()}/#designs`, "Designs"],
                 ["#pricing", "Packages"],
                 [builderUrl(), "Make it yourself"],
                 ["/business", "For business"],
@@ -301,51 +271,101 @@ export default function Home() {
         </section>
         <LivePreview />
         <PaperSamples />
-        <TrustStrip />
         <GiftBand href={`${builderUrl()}/gifts`} />
-        <WhatsAppMoment />
-        <CoupleWords />
-        <section id="team" aria-labelledby="team-h" className="border-y border-[#EAD9CD] bg-[#FFFAF5] py-[clamp(64px,8vw,108px)]">
+        {/* Features */}
+        <section id="features" aria-labelledby="features-h" className="py-[clamp(72px,9vw,120px)]">
           <div className={wrap}>
-            <div className="mx-auto max-w-[680px] text-center">
-              <Badge variant="outline">Who makes it</Badge>
-              <h2 id="team-h" className="heading mt-4 text-[clamp(40px,5vw,64px)] leading-[1.02] text-balance">
-                We are a team <em className="text-clay-ink font-normal">of six.</em>
+            <div className="mx-auto max-w-[780px] text-center">
+              <Badge variant="outline">In every invitation</Badge>
+              <h2 id="features-h" className="heading mt-4 text-[clamp(40px,5vw,64px)] leading-[1.02] text-balance">
+                Every question your guests ask, <em className="text-clay-ink font-normal">answered in one link.</em>
               </h2>
             </div>
-            <TeamFaces className="mt-[clamp(36px,4.6vw,60px)]" jobs={["Draws the scenes", "Picks paper and colour", "Writes the words", "Finds the music", "Answers your messages", "Checks every name and date"]} />
-          </div>
-        </section>
-        <PaperOrigin
-          studio={STUDIO}
-          founder={
-            <div className="mt-8 flex items-center gap-4 border-t border-[#EAD9CD] pt-5">
-              {st.founder_photo ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={`/api/photos/${st.founder_photo}`} alt={`${st.founder_name}, ${founderLabel.toLowerCase()} of ${STUDIO}`} className="size-14 flex-none rounded-full object-cover" />
-              ) : null}
-              <div>
-                <span className="heading block text-[22px] leading-tight font-normal text-[#4A0F16] italic">{st.founder_name}</span>
-                <span className="mt-1 block text-[10.5px] tracking-[0.28em] text-[#805622] uppercase">{founderLabel}</span>
+
+            {/* WhatsApp */}
+            <div className="mt-[clamp(44px,6vw,72px)] flex flex-wrap items-center gap-[clamp(28px,6vw,72px)]">
+              <div className="flex min-w-0 flex-[1_1_400px] justify-center max-sm:order-2">
+                <WhatsAppChat />
+              </div>
+              <div className="max-w-[440px] min-w-0 flex-[1_1_320px]">
+                <h3 className="heading text-[clamp(30px,3vw,40px)] leading-[1.08]">Shared on WhatsApp. Talked about for weeks.</h3>
+                <p className="text-muted-foreground mt-3.5 leading-[1.7]">Your names, date and cover show in the chat. Guests open it, find the venue, reply in a tap, and ask who made it.</p>
               </div>
             </div>
-          }
-        />
-        <InlineCta origin="after-origin" chat={chat} text="See it with your own names." />
 
-        {/* Designs */}
-        <section id="designs" aria-labelledby="designs-h" className="py-[clamp(72px,9vw,120px)]">
-          <div className={wrap}>
-            <div className="mx-auto max-w-[700px] text-center">
-              <Badge variant="outline">Two invitations</Badge>
-              <h2 id="designs-h" className="heading mt-4 text-[clamp(40px,5vw,64px)] leading-[1.02]">
-                Choose how it <em className="text-clay-ink font-normal">unfolds.</em>
-              </h2>
-              <p className="text-muted-foreground mt-4 text-[17px] leading-relaxed">Both are screen recordings of real invitations we made. Every detail, from the first tap to the last reply, is designed with care.</p>
+            {/* RSVP */}
+            <div className="mt-[clamp(52px,7vw,96px)] flex flex-wrap items-center gap-[clamp(32px,6vw,72px)]">
+              <div className="max-w-[440px] min-w-0 flex-[1_1_320px]">
+                <h3 className="heading text-[clamp(30px,3vw,40px)] leading-[1.08]">An RSVP for every function</h3>
+                <p className="text-muted-foreground mt-3.5 leading-[1.7]">
+                  Guests reply to each function, say how many are coming and answer your own questions. Every reply lands on a private page with headcounts, ready for Excel. Try the sample.
+                </p>
+              </div>
+              <div className="flex min-w-0 flex-[1_1_400px] justify-center">
+                <RsvpDemo />
+              </div>
             </div>
-            <DesignTabs />
+
+            {/* Guest links */}
+            <div className="mt-[clamp(52px,7vw,96px)] flex flex-wrap-reverse items-center gap-[clamp(32px,6vw,72px)]">
+              <div className="flex min-w-0 flex-[1_1_400px] justify-center">
+                <GuestLinksDemo />
+              </div>
+              <div className="max-w-[440px] min-w-0 flex-[1_1_320px]">
+                <h3 className="heading text-[clamp(30px,3vw,40px)] leading-[1.08]">Choose what each guest sees</h3>
+                <p className="text-muted-foreground mt-3.5 leading-[1.7]">
+                  A private engagement? A reception for the whole office? Each guest list gets its own link showing only their functions. Add a password if you want it fully private.
+                </p>
+              </div>
+            </div>
+
+            {/* Directions */}
+            <Card className="bg-muted mt-[clamp(52px,7vw,96px)] flex-row flex-wrap items-center gap-[clamp(28px,5vw,64px)] p-[clamp(24px,4vw,48px)]">
+              <div className="max-w-[440px] min-w-0 flex-[1_1_320px]">
+                <h3 className="heading text-[clamp(30px,3vw,40px)] leading-[1.08]">Show your guests the way</h3>
+                <p className="text-muted-foreground mt-3.5 leading-[1.7]">
+                  Every venue opens straight in Google Maps, and each function goes into their calendar with one tap. Nobody ends up at the wrong church.
+                </p>
+                <div className="mt-5 flex flex-wrap gap-2.5" aria-hidden>
+                  <span className="bg-card inline-flex h-10 items-center gap-2 rounded-md border px-3.5 text-sm font-medium shadow-xs">
+                    <MapPin className="size-4" /> Directions
+                  </span>
+                  <span className="bg-card inline-flex h-10 items-center gap-2 rounded-md border px-3.5 text-sm font-medium shadow-xs">
+                    <CalendarPlus className="size-4" /> Add to calendar
+                  </span>
+                </div>
+              </div>
+              <div className="flex min-w-0 flex-[1_1_360px] justify-center">
+                <RouteMap className="h-auto w-full max-w-[440px] rounded-xl border bg-[#F8F1EA]" />
+              </div>
+            </Card>
+
+            {/* Everything else, one line each */}
+            <div className="mt-[clamp(52px,7vw,96px)] border-t pt-8">
+              <h3 className="heading text-[clamp(26px,2.6vw,34px)] leading-tight">Also in your invitation</h3>
+              <ul className="mt-6 grid grid-cols-2 gap-x-5 gap-y-6 lg:grid-cols-4 lg:gap-x-8">
+                {[
+                  [<Images key="i" />, "Your photos and your song", "A gallery made for phones, with your music playing softly."],
+                  [<Palette key="i" />, "Your colours and lettering", "A design that feels like the two of you."],
+                  [<Timer key="i" />, "A countdown to the day", "Ticking live, on every visit."],
+                  [<Clock key="i" />, "The day, hour by hour", "From the Mass to the last dance."],
+                  [<Lock key="i" />, "Password protection", "Only the guests you choose can open it."],
+                  [<QrCode key="i" />, "A QR code for printed cards", "Guests scan straight into the invitation."],
+                  [<Globe key="i" />, "Your own web address", "annaandjoel.in, as an extra."],
+                  [<Mail key="i" />, "Save-the-dates and thank-yous", "A page before the invitation, and one after."],
+                ].map(([icon, t, d]) => (
+                  <li key={t as string} className="[&_svg]:text-clay-ink [&_svg]:size-5">
+                    {icon}
+                    <p className="mt-2.5 leading-snug font-semibold">{t}</p>
+                    <p className="text-muted-foreground mt-1 text-sm leading-relaxed">{d}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
+
+        <InlineCta origin="after-features" chat={chat} text="People don't remember boring invitation cards. They remember experiences." />
 
         {/* Story chapters */}
         <section id="story" aria-labelledby="story-h" className="bg-primary text-primary-foreground py-[clamp(72px,9vw,120px)]">
@@ -373,190 +393,6 @@ export default function Home() {
                 </figcaption>
               </figure>
             ))}
-          </div>
-        </section>
-
-        {/* Features */}
-        <section id="features" aria-labelledby="features-h" className="py-[clamp(72px,9vw,120px)]">
-          <div className={wrap}>
-            <div className="mx-auto max-w-[780px] text-center">
-              <Badge variant="outline">In every invitation</Badge>
-              <h2 id="features-h" className="heading mt-4 text-[clamp(40px,5vw,64px)] leading-[1.02] text-balance">
-                Every question your guests ask, <em className="text-clay-ink font-normal">answered in one link.</em>
-              </h2>
-            </div>
-
-            {/* Gallery */}
-            <div className="mt-[clamp(52px,7vw,80px)] flex flex-wrap items-center gap-[clamp(32px,6vw,72px)]">
-              <div className="grid min-w-0 flex-[1_1_520px] grid-cols-3 items-start gap-2.5 md:grid-cols-5">
-                {COLLAGE.map((col, i) => (
-                  <div key={i} className={`flex flex-col gap-2.5 ${i % 2 ? "mt-5 md:mt-10" : ""} ${i > 2 ? "max-md:hidden" : ""}`}>
-                    {col.map(([src, ratio]) => (
-                      <img key={src} src={`/media/${src}.jpg`} alt="Photo gallery in a Kerala wedding invitation website" loading="lazy" className={`${ratio} w-full rounded-[10px] border object-cover`} />
-                    ))}
-                  </div>
-                ))}
-              </div>
-              <div className="max-w-[440px] min-w-0 flex-[1_1_320px]">
-                <IconBox><Images /></IconBox>
-                <h3 className="heading mt-4 text-[clamp(30px,3vw,40px)] leading-[1.08]">Share your love story in a photo gallery</h3>
-                <p className="text-muted-foreground mt-3.5 leading-[1.7]">Your photos and video in a gallery made for phones, with the song you pick playing softly as guests open it.</p>
-                <PreviewButton variant="outline" origin="gallery" className="mt-6" />
-              </div>
-            </div>
-
-            {/* RSVP */}
-            <div className="mt-[clamp(72px,9vw,112px)] flex flex-wrap items-center gap-[clamp(32px,6vw,72px)]">
-              <div className="max-w-[440px] min-w-0 flex-[1_1_320px]">
-                <IconBox><ClipboardCheck /></IconBox>
-                <h3 className="heading mt-4 text-[clamp(30px,3vw,40px)] leading-[1.08]">An RSVP for every function</h3>
-                <p className="text-muted-foreground mt-3.5 leading-[1.7]">
-                  Guests reply to each function separately, tell you how many are coming and answer your own questions, from food preference to whether they need a place to stay. Try the sample.
-                </p>
-                <p className="text-muted-foreground mt-3 leading-[1.7]">Every reply lands on a private page with headcounts by function, ready to download to Excel.</p>
-              </div>
-              <div className="flex min-w-0 flex-[1_1_400px] justify-center">
-                <RsvpDemo />
-              </div>
-            </div>
-
-            {/* Guest links */}
-            <div className="mt-[clamp(72px,9vw,112px)] flex flex-wrap-reverse items-center gap-[clamp(32px,6vw,72px)]">
-              <div className="flex min-w-0 flex-[1_1_400px] justify-center">
-                <GuestLinksDemo />
-              </div>
-              <div className="max-w-[440px] min-w-0 flex-[1_1_320px]">
-                <IconBox><Lock /></IconBox>
-                <h3 className="heading mt-4 text-[clamp(30px,3vw,40px)] leading-[1.08]">Choose what each guest sees</h3>
-                <p className="text-muted-foreground mt-3.5 leading-[1.7]">
-                  A private engagement? A reception for the whole office? Each guest list gets its own link showing only their functions, with its own RSVP choices and WhatsApp preview.
-                </p>
-                <p className="text-muted-foreground mt-3 leading-[1.7]">Want it fully private? Turn on a password, so only the guests you share it with can open it.</p>
-              </div>
-            </div>
-
-            {/* Directions */}
-            <Card className="bg-muted mt-[clamp(72px,9vw,112px)] flex-row flex-wrap items-center gap-[clamp(28px,5vw,64px)] p-[clamp(24px,4vw,48px)]">
-              <div className="max-w-[440px] min-w-0 flex-[1_1_320px]">
-                <IconBox><MapPin /></IconBox>
-                <h3 className="heading mt-4 text-[clamp(30px,3vw,40px)] leading-[1.08]">Show your guests the way</h3>
-                <p className="text-muted-foreground mt-3.5 leading-[1.7]">
-                  Every venue opens straight in Google Maps, and each function goes into their calendar with one tap. Nobody ends up at the wrong church.
-                </p>
-                <div className="mt-5 flex flex-wrap gap-2.5" aria-hidden>
-                  <span className="bg-card inline-flex h-10 items-center gap-2 rounded-md border px-3.5 text-sm font-medium shadow-xs">
-                    <MapPin className="size-4" /> Directions
-                  </span>
-                  <span className="bg-card inline-flex h-10 items-center gap-2 rounded-md border px-3.5 text-sm font-medium shadow-xs">
-                    <CalendarPlus className="size-4" /> Add to calendar
-                  </span>
-                </div>
-              </div>
-              <div className="flex min-w-0 flex-[1_1_360px] justify-center">
-                <RouteMap className="h-auto w-full max-w-[440px] rounded-xl border bg-[#F8F1EA]" />
-              </div>
-            </Card>
-
-            {/* Bento */}
-            <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              <Card className="gap-0 p-[clamp(22px,3vw,30px)] md:col-span-2">
-                <div className="flex flex-wrap items-start gap-3.5">
-                  <IconBox><Palette /></IconBox>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-lg font-semibold">A design that feels like the two of you</h3>
-                    <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">Your colours, your lettering, your song. Pick a colour and a typeface to see the card change.</p>
-                  </div>
-                </div>
-                <div className="mt-5">
-                  <DesignPicker />
-                </div>
-              </Card>
-              <Card className="gap-0 p-[clamp(22px,3vw,30px)]">
-                <IconBox><Timer /></IconBox>
-                <h3 className="mt-4 text-lg font-semibold">A countdown to the day</h3>
-                <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">Ticking live, so every visit feels a little closer.</p>
-                <CountdownTiles />
-              </Card>
-              <Card className="gap-0 p-[clamp(22px,3vw,30px)]">
-                <IconBox><Clock /></IconBox>
-                <h3 className="mt-4 text-lg font-semibold">The day, hour by hour</h3>
-                <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">From the Mass to the last dance, so guests know when and where.</p>
-                <ol className="mt-5 grid gap-3.5 border-l pl-[18px] text-sm">
-                  {[
-                    ["3:00 PM", "Holy Mass", "bg-primary"],
-                    ["4:30 PM", "Photographs", "bg-sage"],
-                    ["6:30 PM", "Reception", "bg-sage"],
-                    ["8:30 PM", "Dinner and dancing", "bg-clay"],
-                  ].map(([t, w, dot]) => (
-                    <li key={t} className="relative">
-                      <span aria-hidden className={`absolute top-1 -left-6 size-[11px] rounded-full ${dot} shadow-[0_0_0_3px_var(--card)]`} />
-                      <strong className="font-semibold">{t}</strong> <span className="text-muted-foreground">{w}</span>
-                    </li>
-                  ))}
-                </ol>
-              </Card>
-              <Card className="flex-row flex-wrap items-center gap-7 p-[clamp(22px,3vw,30px)] md:col-span-2">
-                <div className="min-w-0 flex-[1_1_240px]">
-                  <IconBox><MessageCircle /></IconBox>
-                  <h3 className="mt-4 text-lg font-semibold">Sent on WhatsApp, looking like an invitation</h3>
-                  <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">Your names, date and cover show up in the chat preview, so guests see an invitation, not a bare link.</p>
-                </div>
-                <div className="bg-muted min-w-0 flex-[1_1_300px] rounded-xl border p-4">
-                  <div className="ml-auto max-w-[360px] rounded-[12px_4px_12px_12px] bg-[#FFFDF9] p-1.5 pb-2 shadow-[0_1px_2px_rgba(74,15,22,0.12)]">
-                    <div className="flex gap-2.5 rounded-lg bg-[#F2EFE7] p-1.5">
-                      <img src="/media/opt/cover-floral-160.webp" loading="lazy" decoding="async" alt="WhatsApp link preview of a wedding invitation website" className="size-[72px] flex-none rounded-md object-cover object-[center_30%]" />
-                      <div className="min-w-0">
-                        <p className="text-[13px] font-semibold">Anna &amp; Joel · 6 February 2027</p>
-                        <p className="text-muted-foreground mt-1 text-xs leading-snug">Together with their families, Anna and Joel invite you to their wedding. Tap to open your invitation.</p>
-                        <p className="text-muted-foreground mt-1 text-[11px]">annaandjoel.in</p>
-                      </div>
-                    </div>
-                    <p className="mx-1.5 mt-2 text-sm leading-snug">Here&apos;s our invitation with all the details. Please do come!</p>
-                    <p className="text-muted-foreground mx-1.5 mt-0.5 text-right text-[11px]">7:42 pm</p>
-                  </div>
-                </div>
-              </Card>
-            </div>
-
-            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                [<Lock key="i" />, "Password protected", "Keep it private with a password only your guests know."],
-                [<QrCode key="i" />, "QR code for printed cards", "Print it on your cards and guests scan straight into the invitation."],
-                [<Globe key="i" />, "Your own web address", "annaandjoel.in instead of a long link nobody remembers."],
-                [<Mail key="i" />, "Save-the-dates and thank-yous", "A save-the-date before the invitation, and a thank-you page with your photos after."],
-              ].map(([icon, t, d]) => (
-                <Card key={t as string} className="gap-0 p-5">
-                  <IconBox>{icon}</IconBox>
-                  <h3 className="mt-4 font-semibold">{t}</h3>
-                  <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">{d}</p>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <InlineCta origin="after-features" chat={chat} text="Imagine this with your names on it." />
-
-        {/* How it works */}
-        <section id="how" aria-labelledby="how-h" className="bg-muted border-y py-[clamp(72px,9vw,120px)]">
-          <div className={wrap}>
-            <SectionHead badge="How it works" title="You share the details." accent="We take care of the rest." />
-            <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                ["Message us", "Send your names, functions, venues and a few photos, plus how you met if you would like your story told."],
-                ["We design it", "We write the wording, build your invitation and send you a private preview to open on your phone."],
-                ["Make it yours", "Change the words, photos, music or colours until it feels like the two of you."],
-                ["Send and relax", "Share your links on WhatsApp or print the QR code, then watch replies come in."],
-              ].map(([t, d], i) => (
-                <li key={t} className="bg-card text-card-foreground flex flex-col rounded-xl border p-6 shadow-sm">
-                  <span aria-hidden className={`grid size-9 place-items-center rounded-full text-sm font-semibold ${i === 3 ? "bg-clay text-clay-foreground" : "bg-primary text-primary-foreground"}`}>
-                    {i + 1}
-                  </span>
-                  <h3 className="mt-4 font-semibold">{t}</h3>
-                  <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">{d}</p>
-                </li>
-              ))}
-            </ol>
           </div>
         </section>
 
@@ -601,40 +437,28 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Start your journey */}
-        <section id="journey" aria-labelledby="journey-h" className="pb-[clamp(72px,9vw,120px)]">
-          <div className={wrap}>
-            <Card className="bg-primary text-primary-foreground border-primary relative flex-row flex-wrap items-center gap-[clamp(28px,5vw,56px)] p-[clamp(26px,5vw,60px)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/media/opt/tulips-322.webp" srcSet="/media/opt/tulips-200.webp 200w, /media/opt/tulips-322.webp 322w" sizes="140px" loading="lazy" decoding="async" alt="" aria-hidden className="pointer-events-none absolute -top-14 right-[2%] w-[clamp(92px,11vw,140px)] rotate-[14deg] drop-shadow-[0_14px_18px_rgba(0,0,0,0.3)] max-sm:-top-10 max-sm:w-20" />
-              <div className="relative min-w-0 flex-[1_1_440px]">
-                <Badge className="bg-clay text-clay-foreground">Start here</Badge>
-                <h2 id="journey-h" className="heading mt-4 text-[clamp(38px,4.6vw,58px)] leading-[1.02]">
-                  Send us your names. <em className="font-normal text-[#E9C29A]">We&apos;ll plan it with you.</em>
-                </h2>
-                <p className="mt-4 max-w-[540px] text-[17px] leading-[1.7] text-[#EAD9CD]">
-                  Your names and WhatsApp number are enough to start. We plan the wording, functions, venues and photos with you on WhatsApp. Want to see a design with your names first?{" "}
-                  <a href={builderUrl()} className="font-medium text-[#FBEFE6] underline underline-offset-4">Try it yourself in our builder.</a>
-                </p>
-                <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <PreviewButton origin="journey" variant="clay" size="lg" />
-                  <WhatsAppButton href={chat} variant="outline" size="lg" origin="journey" className="border-[#E9C29A]/50 bg-transparent text-[#FBEFE6] hover:bg-white/10 hover:text-white" />
-                </div>
+        <CoupleWords />
+        <PaperOrigin
+          studio={STUDIO}
+          team={
+            <div className="mt-[clamp(44px,5vw,72px)]">
+              <h3 className="heading text-center text-[clamp(30px,3.4vw,44px)] leading-[1.05] text-[#4A0F16]">We are a team of six</h3>
+              <TeamFaces className="mt-8" jobs={["Draws the scenes", "Picks paper and colour", "Writes the words", "Finds the music", "Answers your messages", "Checks every name and date"]} />
+            </div>
+          }
+          founder={
+            <div className="mt-8 flex items-center gap-4 border-t border-[#EAD9CD] pt-5">
+              {st.founder_photo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={`/api/photos/${st.founder_photo}`} alt={`${st.founder_name}, ${founderLabel.toLowerCase()} of ${STUDIO}`} className="size-14 flex-none rounded-full object-cover" />
+              ) : null}
+              <div>
+                <span className="heading block text-[22px] leading-tight font-normal text-[#4A0F16] italic">{st.founder_name}</span>
+                <span className="mt-1 block text-[10.5px] tracking-[0.28em] text-[#805622] uppercase">{founderLabel}</span>
               </div>
-              <Card className="relative max-w-[380px] min-w-0 flex-[1_1_300px] gap-0 p-6">
-                <p className="text-muted-foreground text-sm">Every couple gets</p>
-                <ul className="mt-3 grid gap-0 text-sm">
-                  {["Planned with the founders, directly on WhatsApp", "Detail updates until the day, on the same link", "A private page with every RSVP and headcount"].map((p, i) => (
-                    <li key={p} className={`flex gap-2.5 py-2.5 ${i ? "border-t" : ""}`}>
-                      <Check className="text-sage mt-0.5 size-4 flex-none" strokeWidth={2.4} aria-hidden />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-              </Card>
-            </Card>
-          </div>
-        </section>
+            </div>
+          }
+        />
 
         {/* FAQ */}
         <section id="faq" aria-labelledby="faq-h" className="bg-muted border-t py-[clamp(72px,9vw,120px)]">
@@ -656,7 +480,7 @@ export default function Home() {
                 {FAQ.map(([q, a], i) => (
                   <AccordionItem key={q} value={`q${i}`}>
                     <AccordionTrigger className="min-h-14 text-base">{q}</AccordionTrigger>
-                    <AccordionContent forceMount className="text-muted-foreground text-[15px] leading-[1.7] data-[state=closed]:hidden">{a}</AccordionContent>
+                    <AccordionContent forceMount className="text-muted-foreground text-[15px] leading-[1.7] [[data-state=closed]>&]:hidden">{a}</AccordionContent>
                   </AccordionItem>
                 ))}
               </Accordion>
@@ -669,25 +493,39 @@ export default function Home() {
           <Sprig className="absolute top-1/2 left-[3%] h-[266px] w-40 -translate-y-1/2 -rotate-[14deg] opacity-45 max-lg:hidden" />
           <Sprig className="absolute top-1/2 right-[3%] h-[266px] w-40 -translate-y-1/2 -scale-x-100 -rotate-[14deg] opacity-45 max-lg:hidden" />
           <div className={`${wrap} relative`}>
-            <div className="mx-auto max-w-[620px] text-center">
-              <Badge variant="outline">Let&apos;s begin</Badge>
-              <h2 id="cta-h" className="heading mt-4 text-[clamp(48px,7vw,92px)] leading-[0.98] tracking-[-0.02em]">
-                Is your date <em className="text-clay-ink font-normal">free?</em>
-              </h2>
-              <p className="text-muted-foreground mt-4 text-[17px] leading-relaxed">
-                Just your names and WhatsApp number. We&apos;ll reply on WhatsApp and plan your invitation with you. No payment, no obligation. Want to see it first?{" "}
-                <a href={builderUrl()} className="text-foreground font-medium underline underline-offset-4">Try any design with your own names in our builder.</a>
-              </p>
+            <div className="mx-auto grid max-w-[1040px] items-start gap-x-[clamp(32px,6vw,80px)] gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+              <div>
+                <h2 id="cta-h" className="heading text-[clamp(44px,5.6vw,72px)] leading-[0.98] tracking-[-0.02em]">
+                  Is your date <em className="text-clay-ink font-normal">free?</em>
+                </h2>
+                <p className="text-muted-foreground mt-4 text-[17px] leading-relaxed">Your names and WhatsApp number are enough to start. No payment, no obligation.</p>
+                <ol className="mt-7 grid gap-5">
+                  {[
+                    ["Message us", "Your names, functions, venues and a few photos."],
+                    ["We design it", "You get a private preview to open on your phone."],
+                    ["Make it yours", "Change words, photos, music or colours."],
+                    ["Send it", "Share the link on WhatsApp and watch the replies come in."],
+                  ].map(([t, d], n) => (
+                    <li key={t} className="flex gap-4">
+                      <span aria-hidden className="heading text-clay-ink w-5 flex-none text-[28px] leading-none lining-nums">{n + 1}</span>
+                      <p className="leading-relaxed">
+                        <strong className="block font-semibold">{t}</strong>
+                        <span className="text-muted-foreground text-[15px]">{d}</span>
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <div>
+                <Card className="gap-0 p-[clamp(20px,4vw,36px)]">
+                  <EnquiryForm origin="enquire-section" whatsapp={wa} compact />
+                </Card>
+                <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
+                  <WhatsAppButton href={chat} origin="enquire-section" variant="link" className="text-foreground min-h-11 p-0" />
+                  <PreviewButton origin="enquire-section" variant="link" className="text-foreground min-h-11 p-0" />
+                </div>
+              </div>
             </div>
-            <Card className="mx-auto mt-10 max-w-[720px] gap-0 p-[clamp(20px,4vw,36px)]">
-              <EnquiryForm origin="enquire-section" whatsapp={wa} />
-            </Card>
-            <p className="text-muted-foreground mt-5 text-center text-sm">
-              Prefer to chat?{" "}
-              <a href={chat} target="_blank" rel="noopener" className="text-foreground font-medium underline underline-offset-4">
-                Chat on WhatsApp
-              </a>
-            </p>
           </div>
         </section>
       </main>
@@ -701,7 +539,7 @@ export default function Home() {
           <nav aria-label="Footer" className="flex flex-wrap gap-1">
             {[
               ["/work", "Our work"],
-              ["#designs", "Designs"],
+              [`${builderUrl()}/#designs`, "Designs"],
               ["#features", "Features"],
               ["#pricing", "Packages"],
               ["#faq", "FAQ"],

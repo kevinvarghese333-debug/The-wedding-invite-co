@@ -284,7 +284,8 @@
   .pc-collage { min-height: 440px; }
   .pc-origin { padding: 80px 0 60px; }
   .pc-note dl { grid-template-columns: repeat(2, auto); }
-  .pc-note dt, .pc-note dd { grid-row: auto; }
+  .pc-note dl { align-items: baseline; }
+  .pc-note dt, .pc-note dd { grid-row: auto; font-variant-numeric: lining-nums; }
   .pc-card h3 { font-size: 28px; }
 }
 @media (prefers-reduced-motion: reduce) { .pc-float, .pc-stage .pc-lights, .pc-bulb { animation: none; } }
@@ -956,3 +957,6 @@
 @media (max-width: 640px) and (max-height: 700px) {
   .pc-hint { display: none; }
 }
+
+/* Phones: these three facts repeat the ticks, the package details and the team section. */
+@media (max-width: 640px) { .rd-facts { display: none; } }
