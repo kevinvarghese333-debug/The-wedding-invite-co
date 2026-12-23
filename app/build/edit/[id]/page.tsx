@@ -64,7 +64,7 @@ export default async function EditPage({ params }: { params: Promise<{ id: strin
   const price = money(siteDue(site, { cur }).prices.base, cur, await getLang());
   const design = findDesign(site.template);
   if (design)
-    return <StudioEditor site={editorSite} design={design} initial={studioConfig(site) ?? design.sample} html={designHtml(design.id)} library={library()} price={price} />;
+    return <StudioEditor site={editorSite} design={design} initial={studioConfig(site) ?? design.sample} html={designHtml(design.id)} library={design.song ? [design.song, ...library()] : library()} price={price} />;
   return (
     <Editor
       site={{

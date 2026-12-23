@@ -109,10 +109,10 @@ export function cleanConfig(design: Design, input: unknown): Config {
   return out;
 }
 
-/** The settings a couple starts from: the sample, with our music in place of the original song. */
+/** The settings a couple starts from: the sample, with our music in place of the original song, unless the design has its own. */
 export function startingConfig(design: Design): Config {
   let c = design.sample;
-  if (design.music && getPath(c, design.music) !== undefined) c = setPath(c, design.music, "/builder/music/canon.mp3");
+  if (design.music && getPath(c, design.music) !== undefined) c = setPath(c, design.music, design.song?.src ?? "/builder/music/canon.mp3");
   return c;
 }
 

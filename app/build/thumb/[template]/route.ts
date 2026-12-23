@@ -2,7 +2,7 @@ import { findTemplate } from "@/lib/builder/templates";
 import { renderDocument } from "@/lib/builder/render";
 import { siteUrl } from "@/lib/config";
 import { findDesign } from "@/lib/builder/designs";
-import { renderStudio, setPath, startingConfig, studioSummary } from "@/lib/builder/studio";
+import { renderStudio, startingConfig, studioSummary } from "@/lib/builder/studio";
 import { designHtml } from "@/lib/builder/server";
 
 export const runtime = "nodejs";
@@ -14,8 +14,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ template
   const full = u.searchParams.get("full") === "1";
   const design = findDesign(template);
   if (design) {
-    const start = startingConfig(design);
-    const c = design.sampleSong && design.music ? setPath(start, design.music, design.sampleSong) : start;
+    const c = startingConfig(design);
     const x = studioSummary(design, c);
     const names = [x.one, x.two].filter(Boolean).join(" & ");
     const html = renderStudio(design, designHtml(design.id), c, { mode: full ? "preview" : "thumb", title: `${design.name} · sample invitation`, description: `${names}: a sample of the ${design.name} design.` }).replace(
