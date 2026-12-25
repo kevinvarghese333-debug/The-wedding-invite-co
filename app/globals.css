@@ -173,7 +173,7 @@
 /* The word is pressed in letter by letter, then the seal comes down as the full stop. --hit is the moment it lands;
    these few animations run from the first paint, so the words never wait for the page to finish loading. */
 .pc-stage { --hit: 1.62s; }
-.pc-word { display: flex; align-items: baseline; justify-content: center; margin-top: .01em; font-size: 1.72em; font-style: italic; line-height: 1; letter-spacing: -.025em; color: #EBC07C; }
+.pc-word { display: flex; align-items: baseline; justify-content: center; margin-top: .02em; font-size: 1.8em; font-weight: 600; line-height: 1; letter-spacing: -.03em; color: #EBC07C; }
 .pc-press { display: inline-block; }
 .pc-press > span { display: inline-block; text-shadow: 0 .012em 0 #8A5520, 0 .05em .1em rgba(20,0,4,.45); transform-origin: 50% 70%; }
 .pc-stop { position: relative; flex: none; width: .62em; height: .62em; margin: 0 0 -.06em .05em; cursor: pointer; }
