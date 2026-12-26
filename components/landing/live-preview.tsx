@@ -133,7 +133,7 @@ export function LivePreview() {
           <p>Custom designed, not a drag-and-drop template. Tap through a real invitation below, the way your guests will on WhatsApp.</p>
         </div>
         <div ref={ref} className="mt-12 flex flex-wrap items-start justify-center gap-10 md:gap-16">
-          <Phone index={0} initial="malavika-hari" label="first" near={near} paused={active === 1} onActivate={activate} />
+          <Phone index={0} initial="veer-naina" label="first" near={near} paused={active === 1} onActivate={activate} />
           {wide ? <Phone index={1} initial="ross-rachel" label="second" near={near} paused={active === 0} onActivate={activate} /> : null}
         </div>
       </div>

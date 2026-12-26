@@ -270,6 +270,9 @@
 #pc-s-player { left: 0; bottom: 0; width: 58%; transform: rotate(-4deg); }
 .pc-section h2 { margin: 14px 0 0; font-family: var(--pc-display); font-weight: 500; font-size: clamp(38px, 4.6vw, 60px); line-height: 1; letter-spacing: -.015em; color: #4A0F16; }
 .pc-section h2 em { font-weight: 400; color: #B07A3A; }
+/* The home page has no italic headings: the second half of a heading stands out by its colour alone. */
+.home-main h2 { text-wrap: balance; }
+.home-main h2 > em { display: inline-block; font-style: normal; font-weight: inherit; text-wrap: balance; }
 .pc-story p:not(.pc-eyebrow):not(.pc-sign) { margin-top: 16px; font-size: 17px; line-height: 1.7; color: var(--pc-ink); max-width: 540px; }
 .pc-note { margin-top: 24px; background: var(--pc-paper); padding: 18px 22px; display: inline-block; transform: rotate(-1deg); filter: var(--pc-lift); }
 .pc-note dl { margin: 0; display: grid; grid-template-columns: repeat(4, auto); gap: 4px 26px; }

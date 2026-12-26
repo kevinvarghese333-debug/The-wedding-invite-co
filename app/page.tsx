@@ -261,7 +261,7 @@ export default function Home() {
         </nav>
       </header>
 
-      <main>
+      <main className="home-main">
         <PaperHero chat={chat} ticks={TICKS} reviews={<ReviewLine />} />
         <MotionGate />
         <section aria-label="What we make" className="oc-band" data-motion="off">
