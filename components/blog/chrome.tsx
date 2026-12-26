@@ -47,7 +47,7 @@ export function BlogCta({ origin }: { origin: string }) {
       </p>
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
         <a href={`${builderUrl()}/?from=${origin}`} className="inline-flex min-h-11 items-center rounded-full bg-[#6b1420] px-6 text-[15px] font-medium text-white hover:bg-[#55101a]">
-          Get a free preview
+          Create your invitation
         </a>
         <WhatsAppButton href={blogChat()} origin={origin} variant="outline" className="min-h-11 rounded-full px-6" />
       </div>

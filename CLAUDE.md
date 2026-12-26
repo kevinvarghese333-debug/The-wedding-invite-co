@@ -49,7 +49,8 @@ One Next.js app serves **two sites** from one Docker container on Kev's Hostinge
   `builder-offer`. One code per phone, saved in cookie `twic_offer`, used up when an invitation is paid with it.
 - Gift boxes (`lib/builder/gifts.ts`, `/gifts` on the builder, `components/builder/gift-calendar.tsx`, `gift-box.tsx`): one velvet
   box a day from 16 Dec 2026 to 1 Jan 2027, opens only on its own day (Indian time), 5 to 10% off, never more than 10. They are
-  not a game of chance (prize draws are regulated). Everything about them disappears by itself after 1 January.
+  not a game of chance (prize draws are regulated). Since 26 Dec 2026 no page, menu or sitemap leads there; the page itself closes
+  after 1 January.
 - For business (`/business`, `lib/builder/business.ts`, Admin → Gifts): photographers, planners and friends buy gift codes; 5, 8 and
   10% off from 3, 5 and 10 invitations (setting `business_tiers`). Codes open at `/gift/<CODE>` on the builder. Paid by UPI, or on
   WhatsApp while no UPI ID is set.
@@ -65,10 +66,11 @@ One Next.js app serves **two sites** from one Docker container on Kev's Hostinge
   links the design they mention, saves them as a lead, and stays quiet for a day once one of us answers from the phone. Off until
   the `WHATSAPP_CLOUD_…` lines in `.env` are filled in; wording in Admin → Settings. To keep the WhatsApp Business app on the same
   number, Meta only allows connecting through one of its partners. Replies sent this way cost money since 1 Oct 2026.
-- Hero button "Contact us to build your dream invite" opens the names form (main page and audience pages).
-  WhatsApp buttons (header, sticky bar, sections) open a chat with "Hi! We said yes. Now we need an invitation
-  that says it beautifully. Our names are ". The form button is an A/B test
-  ("Check my date" vs "Start my invitation", `components/landing/cta.tsx`). Meta Pixel events in `lib/track.ts`.
+- Two buttons, each always doing the same thing: "Create your invitation" (`CreateButton`, opens the builder) and "Chat on
+  WhatsApp" (`WhatsAppButton`, opens a chat with "Hi! We said yes. Now we need an invitation that says it beautifully. Our
+  names are "). Meta Pixel events in `lib/track.ts`.
+- One top bar for every page of both sites, `components/site-header.tsx`: Designs, Build your own, Packages, For business, and
+  Log in or My designs last. Change the menu only there.
 - No "free preview" from the team any more: the site sends couples who want a preview to the builder, where every
   unpaid draft (editor, preview link, thumbnails) carries a watermark (`lib/builder/watermark.ts`) until it's paid.
 - WhatsApp numbers live in the VPS `.env`: `PUBLIC_WHATSAPP` (919744351013) is the number couples chat with;

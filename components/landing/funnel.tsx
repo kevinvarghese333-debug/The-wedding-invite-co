@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { MessageCircle } from "lucide-react";
-import { PreviewButton } from "@/components/landing/enquiry";
+import { CreateButton } from "@/components/landing/enquiry";
 import { WhatsAppButton } from "@/components/landing/cta";
 import { track } from "@/lib/track";
 
@@ -12,7 +12,7 @@ export function InlineCta({ text, origin, chat }: { text: string; origin: string
     <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center gap-4 px-4 py-12 text-center sm:flex-row sm:justify-center sm:gap-6">
       <p className="heading max-w-[24ch] text-[clamp(26px,2.8vw,36px)] leading-tight text-balance">{text}</p>
       <div className="flex flex-wrap items-center justify-center gap-3">
-        <PreviewButton size="lg" origin={origin} className="rounded-full" />
+        <CreateButton size="lg" origin={origin} className="rounded-full" />
         <WhatsAppButton href={chat} origin={origin} size="lg" variant="outline" className="rounded-full" />
       </div>
     </div>
@@ -48,11 +48,11 @@ export function StickyCta({ whatsapp }: { whatsapp: string }) {
             rel="noopener"
             tabIndex={show ? 0 : -1}
             onClick={() => track("Contact", { method: "whatsapp", origin: "sticky-bar" })}
-            className="flex h-12 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#6B1420] text-[13px] font-semibold whitespace-nowrap min-[360px]:text-[14px] text-[#FBEFE6]"
+            className="flex h-12 flex-1 items-center justify-center gap-1 rounded-full bg-[#6B1420] text-[12px] font-semibold whitespace-nowrap min-[360px]:gap-1.5 min-[360px]:text-[14px] text-[#FBEFE6]"
           >
-            <MessageCircle className="size-[18px]" aria-hidden /> Chat on WhatsApp
+            <MessageCircle className="size-4 min-[360px]:size-[18px]" aria-hidden /> Chat on WhatsApp
           </a>
-          <PreviewButton origin="sticky-bar" variant="outline" tabIndex={show ? 0 : -1} className="h-12 flex-1 rounded-full border-[#6B1420]/30 px-2 text-[13px] min-[360px]:text-[14px] [&_svg]:hidden" />
+          <CreateButton origin="sticky-bar" variant="outline" tabIndex={show ? 0 : -1} className="h-12 min-w-0 flex-1 rounded-full border-[#6B1420]/30 px-0 text-[12px] has-[>svg]:px-0 min-[360px]:text-[14px] [&_svg]:hidden" />
         </div>
       </div>
 

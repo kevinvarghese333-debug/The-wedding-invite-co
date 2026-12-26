@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState } from "react";
 import { Ticks } from "@/components/landing/occasions";
-import { PreviewButton } from "@/components/landing/enquiry";
+import { CreateButton } from "@/components/landing/enquiry";
 import { WhatsAppButton } from "@/components/landing/cta";
 import { afterLoadOrScroll } from "@/components/landing/motion-gate";
 
@@ -165,7 +165,7 @@ export function PaperHero({ chat, ticks, reviews }: { chat: string; ticks: strin
           <span className="sm:block">One link invites, informs and counts your guests, sent on WhatsApp.</span>
         </p>
         <div className="pc-cta">
-          <PreviewButton origin="site-hero" size="lg" variant="clay" className="min-h-11 rounded-full" />
+          <CreateButton origin="site-hero" size="lg" variant="clay" className="min-h-11 rounded-full" />
           <WhatsAppButton href={chat} origin="hero" variant="link" className="pc-ghost min-h-11 p-0" />
         </div>
         <Ticks items={ticks} />

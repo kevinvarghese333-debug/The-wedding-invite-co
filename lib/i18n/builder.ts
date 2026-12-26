@@ -23,6 +23,7 @@ const S = {
   /* ---------- header and footer ---------- */
   nav_designs: ["Designs", "Designs", "Diseños", "Modèles", "Designs", "Design", "डिज़ाइन", "ഡിസൈനുകൾ"],
   nav_work: ["Our work", "Unsere Arbeiten", "Nuestros trabajos", "Nos réalisations", "Nossos trabalhos", "I nostri lavori", "हमारा काम", "ഞങ്ങൾ ചെയ്തവ"],
+  nav_build: ["Build your own", "Selbst gestalten", "Hazlo tú", "Créer le vôtre", "Crie o seu", "Crea il tuo", "खुद बनाइए", "സ്വയം ഒരുക്കൂ"],
   nav_packages: ["Packages", "Pakete", "Paquetes", "Formules", "Pacotes", "Pacchetti", "पैकेज", "പാക്കേജുകൾ"],
   nav_menu: ["Menu", "Menü", "Menú", "Menu", "Menu", "Menu", "मेन्यू", "മെനു"],
   nav_mine: ["My designs", "Meine Designs", "Mis diseños", "Mes créations", "Meus designs", "I miei design", "मेरे डिज़ाइन", "എന്റെ ഡിസൈനുകൾ"],
@@ -130,10 +131,6 @@ const S = {
 
   /* ---------- gift boxes (the gifts page itself is in English) and business ---------- */
   nav_business: ["For business", "Für Unternehmen", "Para empresas", "Pour les pros", "Para empresas", "Per le aziende", "बिज़नेस के लिए", "ബിസിനസുകൾക്ക്"],
-  gift_label: ["Until 1 January", "Bis 1. Januar", "Hasta el 1 de enero", "Jusqu'au 1er janvier", "Até 1º de janeiro", "Fino al 1º gennaio", "1 जनवरी तक", "ജനുവരി 1 വരെ"],
-  gift_h: ["A new gift box opens every day.", "Jeden Tag öffnet sich eine neue Geschenkbox.", "Cada día se abre una nueva caja de regalo.", "Chaque jour, une nouvelle boîte cadeau s'ouvre.", "Todo dia uma nova caixa de presente se abre.", "Ogni giorno si apre una nuova scatola regalo.", "हर दिन एक नया गिफ़्ट बॉक्स खुलता है।", "ഓരോ ദിവസവും ഒരു പുതിയ ഗിഫ്റ്റ് ബോക്സ് തുറക്കുന്നു."],
-  gift_text: ["Each one holds a discount for your invitation, up to {n}% off. Each opens only on its own day.", "In jeder steckt ein Rabatt für deine Einladung, bis zu {n} %. Jede öffnet sich nur an ihrem Tag.", "Cada una guarda un descuento para tu invitación, de hasta un {n} %. Cada una se abre solo en su día.", "Chacune contient une remise sur votre faire-part, jusqu'à {n} %. Chacune ne s'ouvre que le jour prévu.", "Cada uma guarda um desconto no seu convite, de até {n}%. Cada uma só abre no seu dia.", "Ognuna contiene uno sconto sul tuo invito, fino al {n}%. Ognuna si apre solo nel suo giorno.", "हर बॉक्स में आपके निमंत्रण पर {n}% तक की छूट है। हर बॉक्स सिर्फ़ अपने दिन पर खुलता है।", "ഓരോന്നിലും നിങ്ങളുടെ ക്ഷണക്കത്തിന് {n}% വരെ കിഴിവുണ്ട്. ഓരോന്നും അതിന്റെ ദിവസം മാത്രമേ തുറക്കൂ."],
-  gift_cta: ["Open today's box", "Heutige Box öffnen", "Abrir la caja de hoy", "Ouvrir la boîte du jour", "Abrir a caixa de hoje", "Apri la scatola di oggi", "आज का बॉक्स खोलें", "ഇന്നത്തെ ബോക്സ് തുറക്കൂ"],
 
   coll_label: ["The collection", "Die Kollektion", "La colección", "La collection", "A coleção", "La collezione", "संग्रह", "ശേഖരം"],
   coll_h: ["Choose your design", "Wähle dein Design", "Elige tu diseño", "Choisissez votre modèle", "Escolha seu design", "Scegli il tuo design", "अपना डिज़ाइन चुनें", "നിങ്ങളുടെ ഡിസൈൻ തിരഞ്ഞെടുക്കൂ"],

@@ -783,26 +783,6 @@
   .gc-sparks { display: none; }
 }
 
-/* the gift boxes on the home pages */
-.gf { position: relative; overflow: clip; color: #f8ecdf; background: radial-gradient(60% 110% at 74% 50%, #7d1a2a 0%, #5c1018 50%, #3a0910 100%); }
-.gf-in { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: clamp(28px, 5vw, 80px); max-width: 1180px; margin: 0 auto; padding: clamp(52px, 6vw, 88px) clamp(16px, 4vw, 40px); }
-.gf h2 { margin-top: 14px; font-size: clamp(38px, 4.8vw, 64px); line-height: 1.02; text-wrap: balance; }
-.gf-text { margin: 16px 0 28px; max-width: 32em; font-size: 17px; line-height: 1.55; color: #f1dccb; }
-.gf-boxes { position: relative; display: block; aspect-ratio: 1.5; }
-.gf-boxes > span { position: absolute; display: block; animation: gf-in .9s cubic-bezier(.2, .9, .3, 1.1) both; }
-.gf-boxes > span:nth-child(1) { width: 38%; right: 1%; top: 2%; rotate: 7deg; }
-.gf-boxes > span:nth-child(2) { width: 38%; left: 0; top: 0; rotate: -8deg; animation-delay: .15s; }
-.gf-boxes > span:nth-child(3) { width: 58%; left: 22%; bottom: 2%; animation-delay: .3s; }
-.gf-boxes > span:nth-child(3) .gb { animation: gc-float 5s 1.3s ease-in-out infinite; }
-.gf-boxes:hover > span:nth-child(3) .gb-tie { animation: gc-tug .7s ease-in-out; }
-@keyframes gf-in { from { transform: translateY(40px) scale(.92); opacity: 0; } }
-@media (max-width: 800px) {
-  .gf-in { grid-template-columns: 1fr; gap: 34px; text-align: center; }
-  .gf-text { margin-inline: auto; }
-  .gf-boxes { width: min(100%, 420px); margin: 0 auto; }
-}
-@media (prefers-reduced-motion: reduce) { .gf-boxes > span, .gf-boxes .gb, .gf-boxes .gb-tie { animation: none !important; } }
-
 /* ---------- For business: gift codes ---------- */
 .bz-acts { justify-content: flex-start; margin-top: 30px; }
 .bz-giver { margin-top: 2px; font-size: clamp(24px, 8.5cqw, 46px); line-height: 1.04; text-wrap: balance; overflow-wrap: anywhere; }

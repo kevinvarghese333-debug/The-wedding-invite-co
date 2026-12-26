@@ -1,20 +1,20 @@
-import Link from "next/link";
 import { cookies } from "next/headers";
 import { AccountFace } from "@/components/builder/account-menu";
 import { Logo } from "@/components/landing/art";
 import { WhatsAppButton } from "@/components/landing/cta";
 import { LandOnHash } from "@/components/land-on-hash";
 import { PhoneMenu } from "@/components/phone-menu";
+import { SiteLinks, type SiteLink } from "@/components/site-links";
 import { me } from "@/lib/accounts";
 import { builderUrl, siteUrl, STUDIO } from "@/lib/config";
 import { translator } from "@/lib/i18n/builder";
 import { DRAFTS_COOKIE } from "@/lib/drafts-cookie";
 
 /* The bar at the top of every page, on the main site and in the builder: the same words, in the same order and the same
-   place, so nothing moves or changes its name on the way from one page to another. Four links are enough. The blog, the
-   questions, support and gift boxes have their place in the pages and the footers. */
+   place, so nothing moves or changes its name on the way from one page to another. Four links are enough. Our work, the
+   blog, the questions and support have their place in the pages and the footers. */
 
-export type At = "designs" | "work" | "packages" | "business";
+export type At = "designs" | "build" | "packages" | "business";
 type T = ReturnType<typeof translator>;
 
 const item =
@@ -48,17 +48,12 @@ export function SiteBar({
   /** languages with longer words change to the Menu button earlier */
   long?: boolean;
 }) {
-  const links: [At, string, string][] = [
-    ["designs", `${builder}/#designs`, t("nav_designs")],
-    ["work", `${main}/work`, t("nav_work")],
-    ["packages", `${main}/#pricing`, t("nav_packages")],
-    ["business", `${main}/business`, t("nav_business")],
+  const links: SiteLink[] = [
+    { id: "designs", href: `${builder}/#designs`, label: t("nav_designs"), soft: !!main },
+    { id: "build", href: `${builder}/`, label: t("nav_build"), soft: !!main },
+    { id: "packages", href: `${main}/#pricing`, label: t("nav_packages") },
+    { id: "business", href: `${main}/business`, label: t("nav_business") },
   ];
-  const each = (className: string) =>
-    links.map(([id, href, label]) => {
-      const p = { href, className, "aria-current": id === at ? ("page" as const) : undefined, children: label };
-      return main && id === "designs" ? <Link key={id} {...p} /> : <a key={id} {...p} />;
-    });
   const wide = long ? "hidden xl:flex" : "hidden lg:flex";
   return (
     <header className="site-bar sticky top-0 z-30 border-b bg-[#F8F1EA]/92 backdrop-blur-md backdrop-saturate-150">
@@ -68,7 +63,7 @@ export function SiteBar({
           <a href={home} aria-label={`${STUDIO} home`} className="flex-none">
             <Logo name={STUDIO} />
           </a>
-          <div className={`${wide} items-center gap-1`}>{each(item)}</div>
+          <div className={`${wide} items-center gap-1`}><SiteLinks links={links} at={at} className={item} /></div>
         </div>
         <div className="flex flex-none items-center gap-1 lg:gap-2.5">
           {tools}
@@ -80,7 +75,7 @@ export function SiteBar({
             )}
           </span>
           <PhoneMenu label={t("nav_menu")} className={long ? "-mr-2.5 xl:hidden" : "-mr-2.5 lg:hidden"}>
-            {each(row)}
+            <SiteLinks links={links} at={at} className={row} />
             <a href={account.href} aria-current={account.here ? "page" : undefined} className={row}>
               {account.label}
             </a>

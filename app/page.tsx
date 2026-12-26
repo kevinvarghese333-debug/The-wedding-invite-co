@@ -20,7 +20,7 @@ import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Logo, RouteMap, Sprig } from "@/components/landing/art";
 import { GuestLinksDemo, RsvpDemo } from "@/components/landing/demos";
-import { EnquiryForm, EnquiryProvider, PreviewButton } from "@/components/landing/enquiry";
+import { EnquiryForm, EnquiryProvider, CreateButton } from "@/components/landing/enquiry";
 import { whatsappHref } from "@/lib/whatsapp";
 import { PaperHero, PaperOrigin, PaperSamples } from "@/components/landing/paper";
 import { StickyCta, InlineCta } from "@/components/landing/funnel";
@@ -29,7 +29,6 @@ import { searchConsoleCode } from "@/lib/google-analytics";
 import { JsonLd, faqNode, graph, orgNode, reviewsFor, websiteNode } from "@/lib/schema";
 import { CoupleWords } from "@/components/landing/couple-words";
 import { ReviewLine } from "@/components/landing/review-line";
-import { giftSeason } from "@/lib/builder/gifts";
 import { builderUrl, publicWhatsApp, siteUrl, STUDIO } from "@/lib/config";
 import { prices, storyPrice } from "@/lib/builder/server";
 import { DESIGNS, findDesign } from "@/lib/builder/designs";
@@ -38,7 +37,6 @@ import { sampleHref } from "@/lib/samples";
 import { Packages, type PackageInfo } from "@/components/landing/packages";
 import { getSettings } from "@/lib/settings";
 import { Numbers, OccasionsRow, Ticks } from "@/components/landing/occasions";
-import { GiftBand } from "@/components/landing/gift-band";
 import { SiteHeader } from "@/components/site-header";
 import { ReadyDates } from "@/components/landing/ready-dates";
 import { TeamFaces } from "@/components/landing/team";
@@ -204,17 +202,6 @@ export default function Home() {
       <JsonLd data={ld} />
       {/* Announcement */}
       <div className="bg-primary text-primary-foreground px-4 py-2.5 text-center text-[13px]">
-        {giftSeason() ? (
-        <a href={`${builderUrl()}/gifts`} className="inline-flex flex-wrap items-center justify-center gap-2">
-          <Badge className="bg-clay text-clay-foreground">Until 1 January</Badge>
-          <span>
-            A new gift box every day<span className="max-sm:hidden">, with a discount for your invitation inside</span>
-          </span>
-          <span className="inline-flex items-center gap-1 underline underline-offset-3">
-            Open<span className="max-sm:hidden"> today&apos;s</span> <ArrowRight className="size-3.5" aria-hidden />
-          </span>
-        </a>
-        ) : (
         <a href="#pricing" className="inline-flex flex-wrap items-center justify-center gap-2">
           <Badge className="bg-clay text-clay-foreground">Now booking</Badge>
           <span>
@@ -224,7 +211,6 @@ export default function Home() {
             See packages <ArrowRight className="size-3.5" aria-hidden />
           </span>
         </a>
-        )}
       </div>
 
       <SiteHeader origin="header" chat={chat} home="#top" />
@@ -239,9 +225,8 @@ export default function Home() {
         </section>
         <LivePreview />
         <PaperSamples />
-        <GiftBand href={`${builderUrl()}/gifts`} />
         {/* Features */}
-        <section id="features" aria-labelledby="features-h" className="py-[clamp(72px,9vw,120px)]">
+        <section id="features" aria-labelledby="features-h" className="pt-[clamp(20px,3vw,48px)] pb-[clamp(72px,9vw,120px)]">
           <div className={wrap}>
             <div className="mx-auto max-w-[780px] text-center">
               <Badge variant="outline">In every invitation</Badge>
@@ -490,7 +475,7 @@ export default function Home() {
                 </Card>
                 <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
                   <WhatsAppButton href={chat} origin="enquire-section" variant="link" className="text-foreground min-h-11 p-0" />
-                  <PreviewButton origin="enquire-section" variant="link" className="text-foreground min-h-11 p-0" />
+                  <CreateButton origin="enquire-section" variant="link" className="text-foreground min-h-11 p-0" />
                 </div>
               </div>
             </div>
@@ -512,9 +497,8 @@ export default function Home() {
               ["#pricing", "Packages"],
               ["#faq", "FAQ"],
               ["/blog", "Blog"],
-              [builderUrl(), "Make it yourself"],
+              [builderUrl(), "Build your own"],
               ["/business", "For business"],
-              ...(giftSeason() ? [[`${builderUrl()}/gifts`, "Gift boxes"]] : []),
               [`${builderUrl()}/login`, "Log in"],
             ].map(([href, label]) => (
               <Button key={href} variant="ghost" size="sm" asChild className="text-muted-foreground">

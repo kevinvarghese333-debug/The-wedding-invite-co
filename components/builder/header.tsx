@@ -8,7 +8,7 @@ import { cookieSiteIds, getBase } from "@/lib/builder/server";
 import { me } from "@/lib/accounts";
 
 /** The same bar as on the main site (components/site-header.tsx), with the currency and language in place of WhatsApp. */
-export async function BuilderHeader({ base, active }: { base: string; active?: "designs" | "mine" | "login" }) {
+export async function BuilderHeader({ base, active }: { base: string; active?: "designs" | "build" | "mine" | "login" }) {
   const [t, account, saved] = await Promise.all([getT(), me(), cookieSiteIds()]);
   const mine = !!account || saved.length > 0;
   const long = t.lang !== "en";
@@ -43,6 +43,7 @@ export async function BuilderFooter() {
     <footer className="text-muted-foreground border-t border-[#e9dfd3] bg-[#fbf8f3] py-10 text-center text-sm">
       <p>
         {STUDIO} · <a href={siteUrl()} className="underline underline-offset-4">theweddinginviteco.xyz</a> ·{" "}
+        <a href={`${siteUrl()}/work`} className="underline underline-offset-4">{t("nav_work")}</a> ·{" "}
         <Link href={`${base}/mine`} className="underline underline-offset-4">{t("nav_mine")}</Link> ·{" "}
         <Link href={`${base}/#support`} className="underline underline-offset-4">{t("nav_support")}</Link> ·{" "}
         <a href={`${siteUrl()}/privacy`} className="underline underline-offset-4">{t("privacy")}</a> ·{" "}

@@ -5,7 +5,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { SiteHeader } from "@/components/site-header";
-import { EnquiryForm, EnquiryProvider, PreviewButton } from "@/components/landing/enquiry";
+import { EnquiryForm, EnquiryProvider, CreateButton } from "@/components/landing/enquiry";
 import { WhatsAppButton } from "@/components/landing/cta";
 import { StickyCta } from "@/components/landing/funnel";
 import { AUDIENCES, findAudience } from "@/lib/audiences";
@@ -61,7 +61,7 @@ export default async function AudiencePage({ params }: { params: Promise<{ audie
             {a.malayalam ? <p className="mt-5 text-lg text-[#F4D9C8]" lang="ml">{a.malayalam}</p> : null}
             <p className="mx-auto mt-5 max-w-[640px] text-[17px] leading-relaxed text-[#F7E6DC]/85">{a.intro}</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <PreviewButton origin={`${a.slug}-hero`} size="lg" variant="clay" className="min-h-11 rounded-full" />
+              <CreateButton origin={`${a.slug}-hero`} size="lg" variant="clay" className="min-h-11 rounded-full" />
               <WhatsAppButton href={chat} origin={`${a.slug}-hero`} variant="link" className="min-h-11 p-0 text-[#F4D9C8] underline underline-offset-4" />
             </div>
             <p className="mt-6 text-sm text-[#F7E6DC]/70">The Studio ₹4,999 · The Signature from ₹8,490 · one-time</p>
@@ -132,7 +132,7 @@ export default async function AudiencePage({ params }: { params: Promise<{ audie
             <p className="text-muted-foreground mt-6 text-center text-sm">
               <a href="/" className="underline underline-offset-4">See all our invitations</a>
               {" · "}
-              <PreviewButton origin={`${a.slug}-bottom`} variant="link" className="h-auto p-0 text-sm" />
+              <CreateButton origin={`${a.slug}-bottom`} variant="link" className="h-auto p-0 text-sm" />
             </p>
           </div>
         </section>

@@ -17,7 +17,6 @@ import { currentAccount, googleClientId } from "@/lib/accounts";
 import { eventNames, LANGS, type Key } from "@/lib/i18n/builder";
 import { MotionGate } from "@/components/landing/motion-gate";
 import { Numbers, OccasionsRow, Ticks } from "@/components/landing/occasions";
-import { GiftBand } from "@/components/landing/gift-band";
 import { CoupleWords } from "@/components/landing/couple-words";
 import { ReviewLine } from "@/components/landing/review-line";
 import { TeamFaces } from "@/components/landing/team";
@@ -120,7 +119,7 @@ export default async function BuilderHome({ searchParams }: { searchParams: Prom
     <div className="atelier min-h-dvh">
       <JsonLd data={ld} />
       <OfferBar on={offerOn()} saved={saved} />
-      <BuilderHeader base={base} active="designs" />
+      <BuilderHeader base={base} active="build" />
       {google ? <OneTap clientId={google} /> : null}
       <MotionGate />
       <main>
@@ -201,7 +200,6 @@ export default async function BuilderHome({ searchParams }: { searchParams: Prom
           </div>
         </section>
 
-        <GiftBand href={`${base}/gifts`} lang={t.lang} />
         <CoupleWords lang={t.lang} />
 
         {/* ---------- included ---------- */}

@@ -69,13 +69,13 @@ export function EnquiryProvider({ whatsapp, builder, children }: { whatsapp: str
   );
 }
 
-/** "Get a free preview": opens the builder, where couples try any design with their own names. */
-export function PreviewButton({ origin, ...props }: Omit<React.ComponentProps<typeof Button>, "children" | "asChild"> & { origin: string }) {
+/** "Create your invitation": opens the builder, where couples try any design with their own names. */
+export function CreateButton({ origin, ...props }: Omit<React.ComponentProps<typeof Button>, "children" | "asChild"> & { origin: string }) {
   const { builder } = useEnquiry();
   return (
     <Button asChild {...props}>
       <a href={`${builder}/?from=${origin}`} onClick={() => track("ViewContent", { content_name: "builder", origin })}>
-        Get a free preview <ArrowRight aria-hidden />
+        Create your invitation <ArrowRight aria-hidden />
       </a>
     </Button>
   );
