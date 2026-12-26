@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { ArrowRight, Check } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { Logo } from "@/components/landing/art";
+import { SiteHeader } from "@/components/site-header";
 import { EnquiryForm, EnquiryProvider, PreviewButton } from "@/components/landing/enquiry";
 import { WhatsAppButton } from "@/components/landing/cta";
 import { StickyCta } from "@/components/landing/funnel";
@@ -50,16 +50,7 @@ export default async function AudiencePage({ params }: { params: Promise<{ audie
   return (
     <EnquiryProvider whatsapp={wa} builder={builderUrl()}>
       <JsonLd data={ld} />
-      <header className="sticky top-0 z-40 border-b bg-[#F8F1EA]/90 backdrop-blur-md">
-        <nav aria-label="Main" className={`${wrap} flex h-16 items-center justify-between gap-4`}>
-          <a href="/" aria-label={`${STUDIO} home`}>
-            <Logo name={STUDIO} />
-          </a>
-          <WhatsAppButton href={chat} origin={`${a.slug}-header`} size="sm">
-            <span><span className="max-sm:hidden">Chat on </span>WhatsApp</span>
-          </WhatsAppButton>
-        </nav>
-      </header>
+      <SiteHeader origin={`${a.slug}-header`} chat={chat} />
       <main>
         <section className="relative overflow-hidden bg-[radial-gradient(ellipse_70%_60%_at_50%_40%,#7C1A24,#5C1018_55%,#3F0A10)] py-[clamp(64px,10vw,120px)] text-[#F7E6DC]">
           <div className={`${wrap} text-center`}>

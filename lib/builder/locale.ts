@@ -16,9 +16,10 @@ export const IST_COOKIE = "twic_ist";
 /* The IP list puts some Indian internet providers in other countries: a home connection in Kerala was shown NZ$.
    The device's own clock is the better sign, but only the browser knows it. So the builder layout runs this before
    anything is drawn: it notes Indian time in a cookie, and loads the page again only if the price would change.
+   (twic_again tells components/land-on-hash.tsx that this wasn't the visitor's own reload.)
    It also forgets the note when the device has moved to another time zone. With cookies blocked it does nothing. */
 export const indianTimeScript = (cur: Currency) =>
-  `(function(){try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone,i=z==="Asia/Kolkata"||z==="Asia/Calcutta",h=function(){return/(^|; )${IST_COOKIE}=1/.test(document.cookie)};if(h()===i)return;document.cookie="${IST_COOKIE}="+(i?"1; max-age=31536000":"; max-age=0")+"; path=/; samesite=lax"+(location.protocol==="https:"?"; secure":"");if(h()===i&&(!i||${cur !== "INR"}))location.reload()}catch(e){}})()`;
+  `(function(){try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone,i=z==="Asia/Kolkata"||z==="Asia/Calcutta",h=function(){return/(^|; )${IST_COOKIE}=1/.test(document.cookie)};if(h()===i)return;document.cookie="${IST_COOKIE}="+(i?"1; max-age=31536000":"; max-age=0")+"; path=/; samesite=lax"+(location.protocol==="https:"?"; secure":"");if(h()===i&&(!i||${cur !== "INR"})){try{sessionStorage.twic_again="1"}catch(e){}location.reload()}}catch(e){}})()`;
 
 export async function getLang(): Promise<Lang> {
   const v = (await headers()).get("x-twic-lang");

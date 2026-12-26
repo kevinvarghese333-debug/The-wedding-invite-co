@@ -1,6 +1,7 @@
-import { Logo } from "@/components/landing/art";
+import { SiteHeader } from "@/components/site-header";
+import { whatsappHref } from "@/lib/whatsapp";
 import { gaId } from "@/lib/google-analytics";
-import { STUDIO } from "@/lib/config";
+import { publicWhatsApp, STUDIO } from "@/lib/config";
 
 // Rendered per request so canonical and share links use the live SITE_URL.
 export const dynamic = "force-dynamic";
@@ -28,12 +29,11 @@ export default function Privacy() {
     ["Photos and words you share", ["Photos and words from couples appear on this website only with their permission, and come down when they ask."]],
   ];
   return (
+    <>
+      <SiteHeader origin="privacy-header" chat={whatsappHref(publicWhatsApp(), "Hi! I have a question about my wedding invitation.")} />
     <main className="min-h-dvh bg-[#F8F1EA] px-4 py-10 sm:py-16">
       <div className="mx-auto max-w-[680px]">
-        <a href="/" className="inline-block">
-          <Logo name={STUDIO} />
-        </a>
-        <h1 className="heading mt-10 text-[clamp(36px,6vw,52px)] leading-[1.02]">
+        <h1 className="heading text-[clamp(36px,6vw,52px)] leading-[1.02]">
           Your guests&apos; details, <em className="text-clay-ink font-normal">kept private.</em>
         </h1>
         {sections.map(([h, ps]) => (
@@ -46,5 +46,6 @@ export default function Privacy() {
         ))}
       </div>
     </main>
+    </>
   );
 }

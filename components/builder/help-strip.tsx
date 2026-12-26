@@ -4,11 +4,11 @@ import type { Support } from "@/lib/builder/server";
 
 const pretty = (d: string) => (d.length === 12 && d.startsWith("91") ? `+91 ${d.slice(2, 7)} ${d.slice(7)}` : `+${d}`);
 
-/* "Questions? Talk to us." in the page's language: WhatsApp, a free call and email. The header's Support link lands here. */
+/* "Questions? Talk to us." in the page's language: WhatsApp, a free call and email. The footer's Support link lands here. */
 export async function HelpStrip({ phone, hours, email, call, id = "support" }: Support & { id?: string }) {
   const t = await getT();
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-20 border border-[#e2d6c8] bg-white/70">
+    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-4 border border-[#e2d6c8] bg-white/70">
       <div className="grid gap-8 p-7 sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
         <div>
           <p className="at-label">{t("nav_support")}</p>

@@ -1,4 +1,4 @@
-import { Logo } from "@/components/landing/art";
+import { SiteHeader, type At } from "@/components/site-header";
 import { WhatsAppButton } from "@/components/landing/cta";
 import { AUDIENCES } from "@/lib/audiences";
 import { builderUrl, publicWhatsApp, STUDIO } from "@/lib/config";
@@ -12,41 +12,8 @@ export function blogChat() {
   return whatsappHref(publicWhatsApp(), "Hi! I read your blog and we'd love an invitation for our wedding. Our names are ");
 }
 
-export function BlogHeader({ origin, at = "/blog" }: { origin: string; at?: string }) {
-  const links: [string, string][] = [
-    ["/", "Home"],
-    ["/work", "Our work"],
-    [builderUrl(), "Make it yourself"],
-    ["/business", "For business"],
-    ["/blog", "Blog"],
-    [`${builderUrl()}/login`, "Log in"],
-  ];
-  return (
-    <header className="sticky top-0 z-40 border-b bg-[#F8F1EA]/90 backdrop-blur-md backdrop-saturate-150">
-      <nav aria-label="Main" className={`${blogWrap} flex h-16 items-center justify-between gap-4`}>
-        <div className="flex min-w-0 items-center gap-6">
-          <a href="/" aria-label={`${STUDIO} home`} className="flex-none">
-            <Logo name={STUDIO} />
-          </a>
-          <div className="hidden items-center gap-1 lg:flex">
-            {links.map(([href, label]) => (
-              <a
-                key={href}
-                href={href}
-                aria-current={href === at ? "page" : undefined}
-                className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground rounded-md px-3 py-1.5 text-sm font-medium aria-[current=page]:underline aria-[current=page]:underline-offset-8"
-              >
-                {label}
-              </a>
-            ))}
-          </div>
-        </div>
-        <WhatsAppButton href={blogChat()} origin={`${origin}-header`} size="sm">
-          <span><span className="max-sm:hidden">Chat on </span>WhatsApp</span>
-        </WhatsAppButton>
-      </nav>
-    </header>
-  );
+export function BlogHeader({ origin, at, chat = blogChat() }: { origin: string; at?: At; chat?: string }) {
+  return <SiteHeader at={at} origin={`${origin}-header`} chat={chat} />;
 }
 
 export function BlogFooter() {

@@ -181,7 +181,7 @@ export default async function BuilderHome({ searchParams }: { searchParams: Prom
         </section>
 
         {/* ---------- the collection ---------- */}
-        <section id="designs" aria-labelledby="designs-h" className="scroll-mt-20 py-[clamp(56px,7vw,104px)]">
+        <section id="designs" aria-labelledby="designs-h" className="py-[clamp(56px,7vw,104px)]">
           <div className={wrap}>
             <div className="max-w-2xl">
               <p className="at-label">{t("coll_label")}</p>

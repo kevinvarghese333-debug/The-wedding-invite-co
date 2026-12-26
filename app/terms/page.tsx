@@ -1,5 +1,6 @@
-import { Logo } from "@/components/landing/art";
-import { STUDIO } from "@/lib/config";
+import { SiteHeader } from "@/components/site-header";
+import { whatsappHref } from "@/lib/whatsapp";
+import { publicWhatsApp, STUDIO } from "@/lib/config";
 import { TERMS, TERMS_UPDATED } from "@/lib/terms";
 
 // Rendered per request so canonical and share links use the live SITE_URL, like /privacy.
@@ -13,12 +14,11 @@ export const metadata = {
 
 export default function Terms() {
   return (
+    <>
+      <SiteHeader origin="terms-header" chat={whatsappHref(publicWhatsApp(), "Hi! I have a question about my wedding invitation.")} />
     <main className="min-h-dvh bg-[#F8F1EA] px-4 py-10 sm:py-16">
       <div className="mx-auto max-w-[680px]">
-        <a href="/" className="inline-block">
-          <Logo name={STUDIO} />
-        </a>
-        <h1 className="heading mt-10 text-[clamp(36px,6vw,52px)] leading-[1.02]">Terms and Conditions</h1>
+        <h1 className="heading text-[clamp(36px,6vw,52px)] leading-[1.02]">Terms and Conditions</h1>
         <p className="text-muted-foreground mt-3 text-sm">Last updated {TERMS_UPDATED}</p>
         <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
           {TERMS.map((part) => (
@@ -52,5 +52,6 @@ export default function Terms() {
         ))}
       </div>
     </main>
+    </>
   );
 }

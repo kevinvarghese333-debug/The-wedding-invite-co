@@ -7,7 +7,7 @@ import { useBase, useT } from "@/components/builder/base";
 import { post } from "@/components/builder/google";
 import type { Me } from "@/lib/accounts";
 
-function Face({ me, size }: { me: Me; size: string }) {
+export function AccountFace({ me, size }: { me: Me; size: string }) {
   const [broken, setBroken] = React.useState(false);
   const letter = (me.name || me.email).trim().charAt(0).toUpperCase();
   return me.picture && !broken ? (
@@ -42,12 +42,12 @@ export function AccountMenu({ me }: { me: Me }) {
   return (
     <div ref={ref} className="relative">
       <button type="button" aria-label={t("nav_account")} aria-expanded={open} onClick={() => setOpen((o) => !o)} className="grid size-10 place-items-center">
-        <Face me={me} size="size-8" />
+        <AccountFace me={me} size="size-8" />
       </button>
       {open ? (
         <div className="bg-background absolute right-0 z-50 mt-1 w-64 border shadow-lg">
           <div className="flex items-center gap-3 border-b p-4">
-            <Face me={me} size="size-9 flex-none" />
+            <AccountFace me={me} size="size-9 flex-none" />
             <p className="min-w-0 text-sm">
               {me.name ? <span className="block truncate font-semibold">{me.name}</span> : null}
               <span className="text-muted-foreground block truncate text-[13px]">{me.email}</span>

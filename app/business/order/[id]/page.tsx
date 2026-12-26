@@ -26,7 +26,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
     `Congratulations${o.couple ? `, ${o.couple}` : ""}! Your wedding invitation is a gift from ${o.giver}. Choose a design, add your details and publish it, with nothing to pay.\n\nOpen your gift: ${builderUrl()}/gift/${code}`;
   return (
     <div className="bz min-h-dvh bg-[#F8F1EA]">
-      <BlogHeader origin="business-order" at="/business" />
+      <BlogHeader origin="business-order" at="business" />
       <main className="bz-page">
         <p className="bz-kicker">Order {o.id.toUpperCase()}</p>
         <h1 className="heading">

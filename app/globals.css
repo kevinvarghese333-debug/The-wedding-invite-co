@@ -372,6 +372,12 @@
   font-weight: 300;
   letter-spacing: -0.01em;
 }
+/* The bar at the top is the same on every page, so our name keeps one weight there. */
+.site-bar .heading { font-weight: 600; letter-spacing: 0; }
+@media (max-width: 639px) {
+  .site-bar .heading { font-size: 16px; }
+  .site-bar .heading + *, .site-bar a > span > img { width: 32px; height: 32px; }
+}
 .at-label {
   font-size: 11px;
   font-weight: 600;
@@ -798,7 +804,6 @@
 @media (prefers-reduced-motion: reduce) { .gf-boxes > span, .gf-boxes .gb, .gf-boxes .gb-tie { animation: none !important; } }
 
 /* ---------- For business: gift codes ---------- */
-.bz > header nav { max-width: 1180px; padding-inline: clamp(16px, 4vw, 40px); }
 .bz-acts { justify-content: flex-start; margin-top: 30px; }
 .bz-giver { margin-top: 2px; font-size: clamp(24px, 8.5cqw, 46px); line-height: 1.04; text-wrap: balance; overflow-wrap: anywhere; }
 .bz-for { margin-top: 2px; font-size: clamp(11.5px, 2.9cqw, 15px); line-height: 1.35; }

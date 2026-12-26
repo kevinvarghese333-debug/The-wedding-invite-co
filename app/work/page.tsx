@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import { Gallery } from "@/components/work/gallery";
+import { SiteHeader } from "@/components/site-header";
 import { STUDIO, builderUrl, publicWhatsApp, siteUrl } from "@/lib/config";
 import { JsonLd, abs, breadcrumbNode, graph, orgRef } from "@/lib/schema";
 import { listWorks, workCard } from "@/lib/works";
@@ -47,6 +48,7 @@ export default function WorkPage() {
   return (
     <div className="min-h-dvh bg-white text-[#201a17]">
       <JsonLd data={ld} />
+      <SiteHeader at="work" origin="work-header" chat={`${chat}${encodeURIComponent("Hi! I saw your work and I'd love to talk about our invitation.")}`} />
       <picture>
         <source media="(min-width: 640px)" srcSet="/work/cover.webp" />
         <img src="/work/cover-phone.webp" alt="" fetchPriority="high" className={COVER} />

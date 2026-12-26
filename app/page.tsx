@@ -39,6 +39,7 @@ import { Packages, type PackageInfo } from "@/components/landing/packages";
 import { getSettings } from "@/lib/settings";
 import { Numbers, OccasionsRow, Ticks } from "@/components/landing/occasions";
 import { GiftBand } from "@/components/landing/gift-band";
+import { SiteHeader } from "@/components/site-header";
 import { ReadyDates } from "@/components/landing/ready-dates";
 import { TeamFaces } from "@/components/landing/team";
 import { eventNames } from "@/lib/i18n/builder";
@@ -226,40 +227,7 @@ export default function Home() {
         )}
       </div>
 
-      {/* Header */}
-      <header className="sticky top-0 z-40 border-b bg-[#F8F1EA]/90 backdrop-blur-md backdrop-saturate-150">
-        <nav aria-label="Main" className="mx-auto flex h-16 w-full max-w-[1290px] items-center justify-between gap-4 px-[clamp(16px,3vw,40px)]">
-          <div className="flex items-center gap-4">
-            <a href="#top" aria-label={`${STUDIO} home`}>
-              <Logo name={STUDIO} />
-            </a>
-            <div className="hidden items-center gap-1 lg:flex">
-              {[
-                ["#samples", "Samples"],
-                [`${builderUrl()}/#designs`, "Designs"],
-                ["#pricing", "Packages"],
-                [builderUrl(), "Make it yourself"],
-                ["/business", "For business"],
-                ["/blog", "Blog", "max-xl:hidden"],
-                ["#faq", "FAQ", "max-[1359px]:hidden"],
-              ].map(([href, label, hide = ""]) => (
-                <Button key={href} variant="ghost" size="sm" asChild className={`text-muted-foreground px-2.5 ${hide}`}>
-                  <a href={href}>{label}</a>
-                </Button>
-              ))}
-            </div>
-          </div>
-          <div className="flex items-center gap-2">
-            <Button variant="ghost" size="sm" asChild className="text-muted-foreground px-2.5 max-sm:hidden">
-              <a href={`${builderUrl()}/login`}>Log in</a>
-            </Button>
-            <PreviewButton size="sm" variant="outline" origin="header" className="max-xl:hidden" />
-            <WhatsAppButton href={chat} origin="header" size="sm" className="max-[359px]:px-2">
-              <span><span className="max-sm:hidden">Chat on </span>WhatsApp</span>
-            </WhatsAppButton>
-          </div>
-        </nav>
-      </header>
+      <SiteHeader origin="header" chat={chat} home="#top" />
 
       <main className="home-main">
         <PaperHero chat={chat} ticks={TICKS} reviews={<ReviewLine />} />

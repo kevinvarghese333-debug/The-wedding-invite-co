@@ -82,7 +82,7 @@ export default async function BusinessPage() {
     <div className="bz min-h-dvh bg-[#F8F1EA]">
       <JsonLd data={ld} />
       {(await pickedCurrency()) ? null : <script dangerouslySetInnerHTML={{ __html: indianTimeScript(cur) }} />}
-      <BlogHeader origin="business" at="/business" />
+      <BlogHeader origin="business" at="business" chat={chat} />
       <main>
         <section className="gc-hero bz-hero" aria-labelledby="bz-h">
           <span className="gc-stars" aria-hidden />

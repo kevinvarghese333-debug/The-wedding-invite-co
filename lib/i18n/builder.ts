@@ -22,9 +22,11 @@ type Row = readonly [en: string, de: string, es: string, fr: string, pt: string,
 const S = {
   /* ---------- header and footer ---------- */
   nav_designs: ["Designs", "Designs", "Diseños", "Modèles", "Designs", "Design", "डिज़ाइन", "ഡിസൈനുകൾ"],
+  nav_work: ["Our work", "Unsere Arbeiten", "Nuestros trabajos", "Nos réalisations", "Nossos trabalhos", "I nostri lavori", "हमारा काम", "ഞങ്ങൾ ചെയ്തവ"],
+  nav_packages: ["Packages", "Pakete", "Paquetes", "Formules", "Pacotes", "Pacchetti", "पैकेज", "പാക്കേജുകൾ"],
+  nav_menu: ["Menu", "Menü", "Menú", "Menu", "Menu", "Menu", "मेन्यू", "മെനു"],
   nav_mine: ["My designs", "Meine Designs", "Mis diseños", "Mes créations", "Meus designs", "I miei design", "मेरे डिज़ाइन", "എന്റെ ഡിസൈനുകൾ"],
   nav_support: ["Support", "Hilfe", "Ayuda", "Aide", "Ajuda", "Assistenza", "सहायता", "സഹായം"],
-  nav_custom: ["Have us design it", "Von uns gestalten lassen", "Que lo diseñemos nosotros", "Le faire créer par nous", "Deixe que a gente crie", "Fallo creare a noi", "हमसे बनवाएँ", "ഞങ്ങൾ ഒരുക്കിത്തരാം"],
   currency: ["Currency", "Währung", "Moneda", "Devise", "Moeda", "Valuta", "मुद्रा", "കറൻസി"],
   language: ["Language", "Sprache", "Idioma", "Langue", "Idioma", "Lingua", "भाषा", "ഭാഷ"],
   terms: ["Terms", "AGB", "Términos", "Conditions", "Termos", "Termini", "नियम और शर्तें", "നിബന്ധനകൾ"],
@@ -127,7 +129,6 @@ const S = {
   team_6: ["Checks every name and date", "Prüft jeden Namen und jedes Datum", "Revisa cada nombre y fecha", "Vérifie chaque nom et chaque date", "Confere cada nome e data", "Controlla ogni nome e data", "हर नाम और तारीख़ जाँचता है", "ഓരോ പേരും തീയതിയും പരിശോധിക്കുന്നു"],
 
   /* ---------- gift boxes (the gifts page itself is in English) and business ---------- */
-  nav_gifts: ["Gift boxes", "Geschenkboxen", "Cajas de regalo", "Boîtes cadeaux", "Caixas de presente", "Scatole regalo", "गिफ़्ट बॉक्स", "ഗിഫ്റ്റ് ബോക്സുകൾ"],
   nav_business: ["For business", "Für Unternehmen", "Para empresas", "Pour les pros", "Para empresas", "Per le aziende", "बिज़नेस के लिए", "ബിസിനസുകൾക്ക്"],
   gift_label: ["Until 1 January", "Bis 1. Januar", "Hasta el 1 de enero", "Jusqu'au 1er janvier", "Até 1º de janeiro", "Fino al 1º gennaio", "1 जनवरी तक", "ജനുവരി 1 വരെ"],
   gift_h: ["A new gift box opens every day.", "Jeden Tag öffnet sich eine neue Geschenkbox.", "Cada día se abre una nueva caja de regalo.", "Chaque jour, une nouvelle boîte cadeau s'ouvre.", "Todo dia uma nova caixa de presente se abre.", "Ogni giorno si apre una nuova scatola regalo.", "हर दिन एक नया गिफ़्ट बॉक्स खुलता है।", "ഓരോ ദിവസവും ഒരു പുതിയ ഗിഫ്റ്റ് ബോക്സ് തുറക്കുന്നു."],

@@ -4,7 +4,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { cookies, headers } from "next/headers";
 import { isAdmin } from "@/lib/auth";
-import { TEAM_COOKIE } from "@/lib/analytics";
+import { TEAM_COOKIE, cookieDomain } from "@/lib/analytics";
+import { DRAFTS_COOKIE } from "@/lib/drafts-cookie";
 import { currentAccount, type Account } from "@/lib/accounts";
 import { builderUrl, publicWhatsApp, siteUrl } from "@/lib/config";
 import { ADDONS, parseAddons, totalFor, type AddonId, type Prices } from "@/lib/builder/addons";
@@ -69,6 +70,7 @@ export async function canEdit(s: Site) {
 export async function rememberOwner(s: Site) {
   const jar = await cookies();
   jar.set(COOKIE(s.id), editToken(s), { httpOnly: true, sameSite: "lax", secure: siteUrl().startsWith("https://"), path: "/", maxAge: YEAR });
+  jar.set(DRAFTS_COOKIE, "1", { sameSite: "lax", secure: siteUrl().startsWith("https://"), path: "/", maxAge: YEAR, domain: cookieDomain() });
 }
 
 /** Site ids this browser holds edit cookies for (not yet checked). */
@@ -103,7 +105,10 @@ export async function keepDrafts(a: Account) {
 /** On logging out: this browser forgets the designs that are safe in the account, in case the computer is shared. */
 export async function forgetDrafts(a: Account) {
   const jar = await cookies();
-  for (const s of listByIds(await cookieSiteIds())) if (belongsTo(s, a)) jar.delete(COOKIE(s.id));
+  const here = listByIds(await cookieSiteIds());
+  const safe = here.filter((s) => belongsTo(s, a));
+  for (const s of safe) jar.delete(COOKIE(s.id));
+  if (safe.length === here.length) jar.set(DRAFTS_COOKIE, "", { path: "/", maxAge: 0, domain: cookieDomain() });
 }
 
 /** The magic link we email: opens the editor on any device. */
