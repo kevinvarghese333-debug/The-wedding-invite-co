@@ -42,6 +42,7 @@ import { ReadyDates } from "@/components/landing/ready-dates";
 import { TeamFaces } from "@/components/landing/team";
 import { eventNames } from "@/lib/i18n/builder";
 import { LivePreview } from "@/components/landing/live-preview";
+import { LeafLight } from "@/components/landing/leaf-light";
 import { MotionGate } from "@/components/landing/motion-gate";
 import { WhatsAppButton } from "@/components/landing/cta";
 import { AUDIENCES } from "@/lib/audiences";
@@ -215,7 +216,8 @@ export default function Home() {
 
       <SiteHeader origin="header" chat={chat} home="#top" />
 
-      <main className="home-main">
+      <main className="home-main day day-hero">
+        <LeafLight />
         <PaperHero chat={chat} ticks={TICKS} reviews={<ReviewLine />} />
         <MotionGate />
         <section aria-label="What we make" className="oc-band" data-motion="off">

@@ -7,39 +7,6 @@ import { CreateButton } from "@/components/landing/enquiry";
 import { WhatsAppButton } from "@/components/landing/cta";
 import { afterLoadOrScroll } from "@/components/landing/motion-gate";
 
-/** a 1×1 transparent image: what phones get instead of decorations they don't show */
-const NO_IMAGE = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
-
-/* ---------- simple fairy lights: a thin wire with small warm bulbs ---------- */
-
-function FairyLights({ className }: { className: string }) {
-  const W = 600, H = 120, n = 19;
-  const p0 = [0, 6], c = [300, 150], p1 = [600, 14];
-  const pt = (t: number) => [
-    (1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * c[0] + t * t * p1[0],
-    (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * c[1] + t * t * p1[1],
-  ];
-  const bulbs = Array.from({ length: n }, (_, i) => pt((i + 0.5) / n));
-  return (
-    <svg className={className} viewBox={`0 0 ${W} ${H}`} aria-hidden>
-      <path d={`M${p0} Q${c} ${p1}`} fill="none" stroke="#2A0A0E" strokeWidth="1.4" opacity=".7" />
-      {bulbs.map(([x, y], i) => (
-        <g key={i} className="pc-bulb" style={{ animationDelay: `${-((i * 0.37) % 2.6)}s` }}>
-          <line x1={x} y1={y} x2={x} y2={y + 7} stroke="#2A0A0E" strokeWidth="1" opacity=".7" />
-          <circle cx={x} cy={y + 12} r="11" fill="url(#pc-glow)" />
-          <circle cx={x} cy={y + 11} r="3.6" fill="#FFE6B0" />
-        </g>
-      ))}
-      <defs>
-        <radialGradient id="pc-glow">
-          <stop offset="0" stopColor="#FFD58A" stopOpacity=".75" />
-          <stop offset="1" stopColor="#FFB45C" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-    </svg>
-  );
-}
-
 /* ---------- hero: the headline is pressed into the stage, and the wax seal lands as its full stop ---------- */
 
 const WORD = [..."unforgettable"];
@@ -86,21 +53,12 @@ export function PaperHero({ chat, ticks, reviews }: { chat: string; ticks: strin
         const leave = (sel: string, vars: gsap.TweenVars) =>
           gsap.to(sel, { ...vars, ease: "none", scrollTrigger: { trigger: stage.current, start: "top 64px", end: "bottom top", scrub: 0.5 } });
         if (!phone) leave(".pc-copy", { y: 120, opacity: 0.55 });
-        leave(".pc-lights.l", { y: -40, rotation: -6 });
-        leave(".pc-lights.r", { y: -40, rotation: 6 });
         leave("#pc-couple", { y: phone ? -30 : -110, rotation: phone ? 0 : -5 });
-        leave("#pc-lotus", { y: -210, rotation: 16 });
-        leave("#pc-camera", { y: phone ? -55 : -170, rotation: -14 });
-        leave("#pc-ringbox", { y: phone ? -80 : -250, rotation: 12 });
-        // With a mouse, the cut-outs shift a little against each other as it moves.
+        // With a mouse, the couple shifts a little against the wall as it moves.
         if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
           const el = stage.current!;
-          const depth: [string, number][] = [["#pc-couple", 16], ["#pc-lotus", -30], ["#pc-camera", 26], ["#pc-ringbox", -40], [".pc-lights.l", 6], [".pc-lights.r", -6]];
-          const to = depth.map(([sel, k]) => [gsap.quickTo(sel, "x", { duration: 0.9, ease: "power3.out" }), k] as const);
-          const move = (e: PointerEvent) => {
-            const nx = e.clientX / window.innerWidth - 0.5;
-            for (const [fn, k] of to) fn(nx * k * 2);
-          };
+          const shift = gsap.quickTo("#pc-couple", "x", { duration: 0.9, ease: "power3.out" });
+          const move = (e: PointerEvent) => shift((e.clientX / window.innerWidth - 0.5) * 32);
           el.addEventListener("pointermove", move, { passive: true });
           stopPointer = () => el.removeEventListener("pointermove", move);
         }
@@ -131,19 +89,7 @@ export function PaperHero({ chat, ticks, reviews }: { chat: string; ticks: strin
 
   return (
     <section id="top" ref={stage} aria-labelledby="hero-h" className="pc-stage" data-motion="off">
-      <div className="pc-velvet" aria-hidden />
-      <div className="pc-flash" aria-hidden />
-
-      <FairyLights className="pc-cut pc-lights l" />
-      <FairyLights className="pc-cut pc-lights r" />
-      <img className="pc-cut pc-float" id="pc-couple" src="/media/opt/couple-460.webp" alt="" aria-hidden />
-      {/* hidden on phones, so phones don't download it */}
-      <picture>
-        <source media="(max-width: 640px)" srcSet={NO_IMAGE} />
-        <img className="pc-cut pc-float d2" id="pc-lotus" src="/media/opt/lotus-380.webp" srcSet="/media/opt/lotus-200.webp 200w, /media/opt/lotus-380.webp 380w" sizes="200px" alt="" aria-hidden />
-      </picture>
-      <img className="pc-cut pc-float d3" id="pc-camera" src="/media/opt/camera-cut-360.webp" srcSet="/media/opt/camera-cut-240.webp 240w, /media/opt/camera-cut-360.webp 360w" sizes="(max-width: 640px) 90px, 190px" alt="" aria-hidden />
-      <img className="pc-cut pc-float d4" id="pc-ringbox" src="/media/opt/ringbox-320.webp" srcSet="/media/opt/ringbox-210.webp 210w, /media/opt/ringbox-320.webp 320w" sizes="(max-width: 640px) 76px, 170px" alt="" aria-hidden />
+      <img className="pc-cut pc-float" id="pc-couple" src="/media/opt/couple-460.webp" srcSet="/media/opt/couple-460.webp 460w, /media/opt/couple-618.webp 618w" sizes="(max-width: 640px) 43vw, (max-width: 1024px) 23vw, 25vw" alt="" aria-hidden />
 
       <div className="pc-copy">
         {reviews}
