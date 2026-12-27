@@ -3,19 +3,21 @@
 import { useEffect, useRef } from "react";
 import { afterLoadOrScroll } from "@/components/landing/motion-gate";
 
-/* Leaf light: the page is an ivory wall in the sun, and a coconut palm and a mango branch outside the window throw
-   their shadows on it. The leaves are drawn, not a picture or a video, so they are sharp on any screen and weigh nothing.
-   Scrolling stirs the leaves, and the light turns from morning to evening on the way down the page.
+/* Leaf light: the page is an ivory wall in the sun, and a cherry tree in full bloom outside the window throws its shadow
+   on it. The tree is drawn, not a picture or a video, so it is sharp on any screen and weighs nothing.
+   Scrolling stirs the branches, and the light turns from morning to evening on the way down the page.
    Sits behind everything (fixed, z-index -1); sections without a background of their own show it. */
 
-type Leaf = { a: number; len: number; w: number; bend: number; ph: number };
-type Twig = { s: number; side: 1 | -1; len: number; a: number; ph: number; leaves: Leaf[] };
-type Branch = { x: number; y: number; a: number; len: number; droop: number; ph: number; twigs: Twig[] };
-type Frond = { x: number; y: number; a: number; len: number; droop: number; ph: number };
+type Tuft = { s: number; a: number; v: number; size: number; ph: number };
+type Twig = { s: number; a: number; len: number; ph: number; tufts: Tuft[] };
+type Limb = { s: number; a: number; len: number; hang: number; ph: number; twigs: Twig[] };
+type Bough = { x: number; y: number; a: number; len: number; droop: number; ph: number; limbs: Limb[] };
+type Pt = [x: number, y: number, a: number];
 
 const DOWN = Math.PI / 2;
+const INK = "rgb(88,58,46)";
 
-/** the same "random" numbers on every visit, so the trees always grow the same way */
+/** the same "random" numbers on every visit, so the tree always grows the same way */
 function seeded(seed: number) {
   let s = seed;
   return () => {
@@ -26,116 +28,179 @@ function seeded(seed: number) {
   };
 }
 
-function growBranch(seed: number, x: number, y: number, a: number, len: number, droop: number, twigs: number, leaf: number): Branch {
+/* ---------- the blossom: clusters are drawn once into a small sheet, then stamped along the twigs ---------- */
+
+const KINDS = 16, UNIT = 20, CELL_W = 5 * UNIT, CELL_H = 5.6 * UNIT, ROOT_X = 1.3 * UNIT;
+
+/** five rounded petals, each with the little notch at its tip, and a darker heart with its stamens. Petals let some light
+    through, so flowers that overlap stay readable as flowers. `tilt` turns the flower away from the light. */
+function blossom(c: CanvasRenderingContext2D, x: number, y: number, r: number, rot: number, turn: number, tilt: number) {
+  c.save();
+  c.translate(x, y);
+  c.rotate(turn);
+  c.scale(1, tilt);
+  c.rotate(rot);
+  c.globalAlpha = 0.5;
+  c.beginPath();
+  for (let i = 0; i < 5; i++) {
+    const a = (i * Math.PI * 2) / 5, cos = Math.cos(a) * r, sin = Math.sin(a) * r;
+    const at = (u: number, v: number): [number, number] => [u * cos - v * sin, u * sin + v * cos];
+    c.moveTo(...at(0.06, 0));
+    c.bezierCurveTo(...at(0.3, -0.34), ...at(0.74, -0.52), ...at(1, -0.17));
+    c.lineTo(...at(0.83, 0));
+    c.lineTo(...at(1, 0.17));
+    c.bezierCurveTo(...at(0.74, 0.52), ...at(0.3, 0.34), ...at(0.06, 0));
+  }
+  c.fill();
+  c.globalAlpha = 0.8;
+  c.lineWidth = r * 0.055;
+  c.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const a = (i + 0.5) * Math.PI * 0.2, d = r * (i % 2 ? 0.46 : 0.36);
+    c.moveTo(0, 0);
+    c.lineTo(Math.cos(a) * d, Math.sin(a) * d);
+  }
+  c.stroke();
+  c.beginPath();
+  c.arc(0, 0, r * 0.15, 0, 7);
+  c.fill();
+  c.restore();
+}
+
+/** a small oval leaf with a drawn-out tip */
+function leaf(c: CanvasRenderingContext2D, x: number, y: number, a: number, len: number, w: number) {
+  c.save();
+  c.translate(x, y);
+  c.rotate(a);
+  c.beginPath();
+  c.moveTo(0, 0);
+  c.bezierCurveTo(len * 0.2, -w, len * 0.62, -w, len, 0);
+  c.bezierCurveTo(len * 0.62, w, len * 0.2, w, 0, 0);
+  c.fill();
+  c.restore();
+}
+
+/** the clusters: two to four flowers on thin stems from one point, with a bud and a young leaf or two */
+function clusters() {
+  const el = document.createElement("canvas");
+  el.width = CELL_W * KINDS;
+  el.height = CELL_H;
+  const c = el.getContext("2d")!;
+  c.fillStyle = c.strokeStyle = INK;
+  c.lineCap = "round";
+  const r = seeded(11);
+  for (let k = 0; k < KINDS; k++) {
+    c.setTransform(1, 0, 0, 1, k * CELL_W + ROOT_X, CELL_H / 2);
+    const leafy = k % 5 === 4;
+    const n = leafy ? 1 : 2 + Math.floor(r() * 2.6);
+    const stem = (x: number, y: number) => {
+      c.lineWidth = UNIT * 0.085;
+      c.beginPath();
+      c.moveTo(0, 0);
+      c.quadraticCurveTo(x * 0.5, y * 0.35, x, y);
+      c.stroke();
+    };
+    for (let i = 0; i < n; i++) {
+      const a = n > 1 ? (i / (n - 1) - 0.5) * (0.95 + n * 0.42) + (r() - 0.5) * 0.2 : (r() - 0.5) * 0.4;
+      const d = UNIT * (i % 2 ? 1.75 + r() * 0.5 : 1.35 + r() * 0.4), x = Math.cos(a) * d, y = Math.sin(a) * d;
+      stem(x, y);
+      blossom(c, x, y, UNIT * (0.86 + r() * 0.2), r() * 6, a, r() < 0.25 ? 0.55 + r() * 0.2 : 0.88 + r() * 0.12);
+    }
+    const bud = (r() - 0.5) * 2.4, far = UNIT * (1.8 + r() * 0.8);
+    stem(Math.cos(bud) * far, Math.sin(bud) * far);
+    leaf(c, Math.cos(bud) * far, Math.sin(bud) * far, bud, UNIT * 0.6, UNIT * 0.24);
+    c.globalAlpha = 0.85;
+    for (let i = 0; i < (leafy ? 3 : k % 2); i++) {
+      const a = (leafy ? (i / 2 - 0.5) * 2 : 1.2) + (r() - 0.5) * 0.4;
+      leaf(c, 0, 0, a, UNIT * (1.5 + r() * 0.6), UNIT * (0.34 + r() * 0.1));
+    }
+    c.globalAlpha = 1;
+  }
+  return el;
+}
+
+/* ---------- the tree: boughs carry limbs, limbs carry twigs, twigs carry the clusters ---------- */
+
+type Growth = { x: number; y: number; a: number; len: number; droop: number; limbs: number; limb: number; flower: number };
+
+function growBough(seed: number, g: Growth): Bough {
   const r = seeded(seed);
+  const tuft = (s: number, side: number): Tuft => ({ s, a: side * (0.5 + r() * 0.8), v: Math.floor(r() * KINDS), size: g.flower * (0.82 + r() * 0.36), ph: r() * 6 });
   return {
-    x, y, a, len, droop, ph: r() * 6,
-    twigs: Array.from({ length: twigs }, (_, i) => {
-      const last = i === twigs - 1;
-      const n = 6 + Math.floor(r() * 4);
+    x: g.x, y: g.y, a: g.a, len: g.len, droop: g.droop, ph: r() * 6,
+    limbs: Array.from({ length: g.limbs }, (_, i) => {
+      const s = 0.12 + (0.88 * (i + r() * 0.5)) / g.limbs;
+      const len = g.limb * (0.65 + r() * 0.6) * (1 - 0.35 * s);
+      const n = Math.max(3, Math.round(len / (g.flower * 3.1)));
       return {
-        s: last ? 1 : 0.16 + (0.8 * i) / twigs + r() * 0.05,
-        side: (i % 2 ? 1 : -1) as 1 | -1,
-        len: len * (last ? 0.04 : 0.1 + r() * 0.13),
-        a: last ? 0 : 0.55 + r() * 0.5,
-        ph: r() * 6,
-        // mango leaves grow in a whorl at the tip of each twig and hang
-        leaves: Array.from({ length: n }, (_, k) => ({
-          a: ((k + 0.5) / n - 0.5) * 3.5 + (r() - 0.5) * 0.75,
-          len: leaf * (0.72 + r() * 0.5),
-          w: 0.1 + r() * 0.05,
-          bend: (r() - 0.5) * 0.3,
-          ph: r() * 6,
-        })),
+        s: Math.min(1, s), a: (i % 2 ? 1 : -1) * (0.5 + r() * 0.6), len, hang: 0.35 + r() * 0.4, ph: r() * 6,
+        twigs: Array.from({ length: n }, (_, k) => {
+          const last = k === n - 1;
+          return {
+            s: last ? 1 : 0.14 + (0.86 * k) / n + r() * 0.06,
+            a: last ? 0 : (k % 2 ? 1 : -1) * (0.55 + r() * 0.6),
+            len: g.flower * (2.2 + r() * 3.4), ph: r() * 6,
+            tufts: [tuft(0.3, r() < 0.5 ? 1 : -1), tuft(0.68, r() < 0.5 ? 1 : -1), { ...tuft(1, 1), a: (r() - 0.5) * 0.5 }],
+          };
+        }),
       };
     }),
   };
 }
 
-/** a long pointed leaf from (x, y). Always drawn the same way round, so overlapping leaves join into one shadow. */
-function leafPath(c: CanvasRenderingContext2D, x: number, y: number, a: number, len: number, w: number, bend: number) {
-  const dx = Math.cos(a) * len, dy = Math.sin(a) * len;
-  const nx = -dy, ny = dx;
-  const at = (t: number, o: number): [number, number] => [x + dx * t + nx * o, y + dy * t + ny * o];
-  c.moveTo(x, y);
-  c.bezierCurveTo(...at(0.22, w * 1.15 + bend * 0.4), ...at(0.68, w + bend), ...at(1, bend * 0.9));
-  c.bezierCurveTo(...at(0.68, -w + bend), ...at(0.22, -w * 1.15 + bend * 0.4), x, y);
+/** walks along a curved branch and returns the points on it */
+function walk(x: number, y: number, len: number, n: number, angle: (s: number) => number): Pt[] {
+  const pts: Pt[] = [];
+  for (let i = 0; i <= n; i++) {
+    const a = angle(i / n);
+    pts.push([x, y, a]);
+    x += (Math.cos(a) * len) / n;
+    y += (Math.sin(a) * len) / n;
+  }
+  return pts;
 }
 
-function drawBranch(c: CanvasRenderingContext2D, b: Branch, t: number, wind: number) {
-  const N = 22;
-  const pts: [number, number, number][] = [];
-  let x = b.x, y = b.y;
-  const sway = Math.sin(t * 0.42 + b.ph) * 0.018 + wind * 0.035;
-  for (let i = 0; i <= N; i++) {
-    const s = i / N;
-    const a = b.a + b.droop * s * s + sway * s * 2;
-    pts.push([x, y, a]);
-    x += (Math.cos(a) * b.len) / N;
-    y += (Math.sin(a) * b.len) / N;
-  }
-  c.beginPath();
-  for (let i = 0; i < N; i++) {
-    c.lineWidth = Math.max(0.6, b.len * 0.0085 * (1 - (0.8 * i) / N));
+function line(c: CanvasRenderingContext2D, pts: Pt[], from: number, to: number) {
+  for (let i = 0; i < pts.length - 1; i++) {
+    c.lineWidth = from + ((to - from) * i) / (pts.length - 1);
     c.beginPath();
     c.moveTo(pts[i][0], pts[i][1]);
     c.lineTo(pts[i + 1][0], pts[i + 1][1]);
     c.stroke();
   }
-  c.lineWidth = Math.max(0.5, b.len * 0.003);
-  const tips: [number, number, number][] = [];
-  c.beginPath();
-  for (const tw of b.twigs) {
-    const p = pts[Math.min(N, Math.round(tw.s * N))];
-    const a = p[2] + tw.side * tw.a + Math.sin(t * 0.7 + tw.ph) * 0.03 + wind * 0.07;
-    const a2 = a + (DOWN - a) * 0.45;
-    const mx = p[0] + Math.cos(a) * tw.len * 0.5, my = p[1] + Math.sin(a) * tw.len * 0.5;
-    const ex = mx + Math.cos(a2) * tw.len * 0.55, ey = my + Math.sin(a2) * tw.len * 0.55;
-    c.moveTo(p[0], p[1]);
-    c.quadraticCurveTo(mx, my, ex, ey);
-    tips.push([ex, ey, a2]);
-  }
-  c.stroke();
-  c.beginPath();
-  b.twigs.forEach((tw, i) => {
-    const [ex, ey, dir] = tips[i];
-    for (const l of tw.leaves) {
-      const open = dir + l.a;
-      const a = open + (DOWN - open) * 0.42 + Math.sin(t * 1.05 + l.ph + tw.ph) * (0.035 + Math.abs(wind) * 0.09) + wind * 0.12;
-      leafPath(c, ex, ey, a, l.len, l.w, l.bend);
-    }
-  });
-  c.fill();
 }
 
-function drawFrond(c: CanvasRenderingContext2D, f: Frond, t: number, wind: number) {
-  const N = 30;
-  let x = f.x, y = f.y;
-  const sway = Math.sin(t * 0.33 + f.ph) * 0.05 + wind * 0.07;
-  c.beginPath();
-  const rib: [number, number][] = [];
-  for (let i = 0; i <= N; i++) {
-    const s = i / N;
-    const a = f.a + f.droop * Math.pow(s, 1.5) + sway * s;
-    rib.push([x, y]);
-    if (i > 2) {
-      const len = f.len * 0.3 * Math.pow(Math.sin(Math.PI * (0.13 + 0.84 * s)), 0.75);
-      for (const side of [1, -1]) {
-        const open = a + side * (0.98 - 0.6 * s);
-        const la = open + (DOWN - open) * 0.1 + Math.sin(t * 0.9 + i * 0.9 + f.ph) * (0.018 + Math.abs(wind) * 0.04);
-        leafPath(c, x, y, la, len, 0.032, side * 0.06);
+function drawBough(c: CanvasRenderingContext2D, b: Bough, stamps: HTMLCanvasElement, t: number, wind: number) {
+  const base = c.getTransform();
+  const sway = Math.sin(t * 0.42 + b.ph) * 0.016 + wind * 0.03;
+  const main = walk(b.x, b.y, b.len, 18, (s) => b.a + b.droop * s * s + sway * s * 2);
+  line(c, main, b.len * 0.013, b.len * 0.004);
+  for (const l of b.limbs) {
+    const p = main[Math.round(l.s * 18)];
+    const start = p[2] + l.a;
+    const give = Math.sin(t * 0.6 + l.ph) * 0.03 + wind * 0.09;
+    // the weight of the flowers pulls the limb down along its length
+    const limb = walk(p[0], p[1], l.len, 8, (s) => start + (DOWN - start) * l.hang * Math.sqrt(s) + give * s);
+    line(c, limb, b.len * 0.0045, b.len * 0.0016);
+    for (const w of l.twigs) {
+      const q = limb[Math.round(w.s * 8)];
+      const a0 = q[2] + w.a;
+      const a = a0 + (DOWN - a0) * 0.25 + Math.sin(t * 0.8 + w.ph) * 0.04 + wind * 0.1;
+      const dx = Math.cos(a) * w.len, dy = Math.sin(a) * w.len;
+      c.lineWidth = b.len * 0.0014;
+      c.beginPath();
+      c.moveTo(q[0], q[1]);
+      c.lineTo(q[0] + dx, q[1] + dy);
+      c.stroke();
+      for (const f of w.tufts) {
+        const f0 = a + f.a;
+        const fa = f0 + (DOWN - f0) * 0.3 + Math.sin(t * 1.15 + f.ph) * (0.06 + Math.abs(wind) * 0.12) + wind * 0.14;
+        const k = f.size / UNIT, turn = k * (0.9 + 0.1 * Math.sin(t * 0.9 + f.ph * 2));
+        c.transform(Math.cos(fa) * k, Math.sin(fa) * k, -Math.sin(fa) * turn, Math.cos(fa) * turn, q[0] + dx * f.s, q[1] + dy * f.s);
+        c.drawImage(stamps, f.v * CELL_W, 0, CELL_W, CELL_H, -ROOT_X, -CELL_H / 2, CELL_W, CELL_H);
+        c.setTransform(base);
       }
     }
-    x += (Math.cos(a) * f.len) / N;
-    y += (Math.sin(a) * f.len) / N;
-  }
-  c.fill();
-  for (let i = 0; i < N; i++) {
-    c.lineWidth = Math.max(0.5, f.len * 0.012 * (1 - (0.85 * i) / N));
-    c.beginPath();
-    c.moveTo(...rib[i]);
-    c.lineTo(...rib[i + 1]);
-    c.stroke();
   }
 }
 
@@ -174,8 +239,6 @@ function sheet(w: number, h: number, scale: number, soft: number) {
   };
 }
 
-const INK = "rgb(88,58,46)";
-
 export function LeafLight() {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -186,7 +249,7 @@ export function LeafLight() {
     const out = el.getContext("2d");
     if (!out) return;
     let raf = 0, last = 0, clock = 40, wind = 0, push = 0, lastY = window.scrollY, W = 0, H = 0;
-    let paint = (_t: number, _w: number, _p: number) => {};
+    let paint = (_t: number, _w: number, _p: number, _all: boolean) => {};
 
     const build = () => {
       const w = box.clientWidth, h = box.clientHeight;
@@ -194,41 +257,42 @@ export function LeafLight() {
       W = w; H = h;
       const phone = w < 700;
       const u = phone ? h * 0.62 : Math.min(Math.max(w * 0.56, h * 0.9), w * 0.78);
-      const K = 0.5;
+      const K = 0.75; // the shadows are soft: three quarters of the screen's size is plenty
       el.width = Math.round(w * K);
       el.height = Math.round(h * K);
-      const far = sheet(w, h, 0.5, 2), mid = sheet(w, h, 0.5, 2), near = sheet(w, h, 0.5, 1);
-      const palms: Frond[] = phone
-        ? [
-            { x: -0.42 * w, y: 0.3 * h, a: -0.5, len: u * 0.82, droop: 1.65, ph: 0.4 },
-            { x: -0.3 * w, y: 0.86 * h, a: -0.75, len: u * 0.6, droop: 1.5, ph: 2.1 },
-          ]
-        : [
-            { x: -0.14 * w, y: 0.56 * h, a: -0.92, len: u * 0.8, droop: 1.3, ph: 0.4 },
-            { x: -0.1 * w, y: -0.06 * h, a: 0.05, len: u * 0.98, droop: 0.8, ph: 2.1 },
-          ];
+      const far = sheet(w, h, 0.25, 1), mid = sheet(w, h, 0.5, 0), near = sheet(w, h, 0.75, 0);
+      const stamps = clusters();
+      const flower = u * (phone ? 0.025 : 0.0205);
+      const back = [
+        growBough(5, { x: -0.1 * w, y: -0.12 * h, a: 0.42, len: u * 0.74, droop: 0.35, limbs: 8, limb: u * 0.34, flower: flower * 1.9 }),
+      ];
       const boughs = [
-        growBranch(7, 1.12 * w, -0.08 * h, Math.PI * 0.86, u * 0.86, -0.7, 14, u * 0.105),
-        growBranch(23, 1.12 * w, 0.2 * h, Math.PI * 0.95, u * 0.56, -1.0, 9, u * 0.11),
+        growBough(7, { x: 1.08 * w, y: -0.02 * h, a: Math.PI * 0.97, len: u * 0.88, droop: -0.3, limbs: phone ? 9 : 11, limb: u * 0.46, flower }),
+        growBough(29, { x: 1.1 * w, y: (phone ? 0.63 : 0.24) * h, a: Math.PI * (phone ? 1.02 : 0.92), len: u * (phone ? 0.26 : 0.42), droop: -0.75, limbs: phone ? 5 : 6, limb: u * (phone ? 0.26 : 0.34), flower }),
       ];
       const tips = [
-        growBranch(41, 0.84 * w, -0.14 * h, Math.PI * 0.64, u * 0.56, -0.25, 9, u * 0.098),
-        growBranch(59, 1.12 * w, 0.46 * h, Math.PI * 0.92, u * 0.36, -1.05, 6, u * 0.108),
+        growBough(47, { x: 0.94 * w, y: -0.14 * h, a: Math.PI * 0.74, len: u * 0.58, droop: -0.3, limbs: phone ? 6 : 7, limb: u * 0.4, flower: flower * 1.08 }),
       ];
-      paint = (t, wd, p) => {
-        // the sun goes down the page with the reader: the shadows slide apart and grow longer
-        const lay = (s: ReturnType<typeof sheet>, dx: number, alpha: number, fn: (c: CanvasRenderingContext2D) => void) => {
-          s.draw(INK, (c) => {
-            c.transform(1, 0, 0, 1 + p * 0.14, dx * p * w, 0);
-            fn(c);
-          });
+      const layers: { s: ReturnType<typeof sheet>; dx: number; alpha: number; trees: Bough[] }[] = [
+        { s: far, dx: 0.05, alpha: 0.55, trees: back },
+        { s: mid, dx: -0.04, alpha: 0.8, trees: boughs },
+        { s: near, dx: -0.08, alpha: 0.95, trees: tips },
+      ];
+      let turn = 0;
+      paint = (t, wd, p, all) => {
+        // the flowers move so slowly that the layers can take turns: one is redrawn per picture unless the page is moving
+        const due = [1, 2, 0, 2, 1, 2][turn++ % 6];
+        out.clearRect(0, 0, el.width, el.height);
+        layers.forEach(({ s, dx, alpha, trees }, i) => {
+          if (all || i === due)
+            s.draw(INK, (c) => {
+              // the sun goes down the page with the reader: the shadows slide apart and grow longer
+              c.transform(1, 0, 0, 1 + p * 0.14, dx * p * w, 0);
+              trees.forEach((b) => drawBough(c, b, stamps, t + i, wd));
+            });
           out.globalAlpha = alpha;
           out.drawImage(s.el, 0, 0, el.width, el.height);
-        };
-        out.clearRect(0, 0, el.width, el.height);
-        lay(far, 0.05, 0.5, (c) => palms.forEach((f) => drawFrond(c, f, t, wd)));
-        lay(mid, -0.04, 0.62, (c) => boughs.forEach((b) => drawBranch(c, b, t, wd)));
-        lay(near, -0.08, 0.8, (c) => tips.forEach((b) => drawBranch(c, b, t + 3, wd)));
+        });
       };
     };
 
@@ -252,13 +316,13 @@ export function LeafLight() {
       lastY = y;
       const breeze = 0.32 * Math.sin(clock * 0.21) + 0.22 * Math.sin(clock * 0.53 + 1.3);
       wind += (breeze + push * 1.5 - wind) * 0.12;
-      paint(clock, wind, light());
+      paint(clock, wind, light(), Math.abs(push) > 0.04);
     };
     const run = () => {
       cancelAnimationFrame(raf);
       if (!document.hidden) raf = requestAnimationFrame(frame);
     };
-    const once = () => paint(clock, 0.2, light());
+    const once = () => paint(clock, 0.2, light(), true);
 
     const cancel = afterLoadOrScroll(() => {
       build();

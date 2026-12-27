@@ -953,7 +953,7 @@
 .day .oc-row li { color: #5E3F39; }
 .day :is(.tm-row p, .rd-facts dd, #try p) { color: #573733; }
 .day .rd-label { color: #70460F; }
-.day :is(.oc-band .oc-ticks, .oc-numbers dt, .rd-k, .rd-note) { color: #573f3a; }
+.day :is(.oc-band .oc-ticks, .oc-numbers dt, .rd-k, .rd-note) { color: #4a332e; }
 
 /* the opening in daylight: the words on the wall, and the couple walking under the tree */
 .day-hero .pc-stage { background: transparent; color: var(--foreground); --cast: rgba(88,58,46,.3); }
@@ -970,7 +970,7 @@
 .day-hero .pc-stage .rv-line { color: #4a2a26; }
 .day-hero .pc-stage .rv-stars { color: #b8893a; }
 .day-hero .pc-stage .rv-line a:hover { color: var(--primary); }
-.day-hero .pc-stage .oc-ticks { color: #6b524c; }
+.day-hero .pc-stage .oc-ticks { color: #58403a; }
 /* a paper cut-out lit from the upper right, so its shadow falls to the lower left like the leaves' */
 .day-hero .pc-stage #pc-couple { filter: drop-shadow(-20px 14px 12px var(--cast)); animation: none; }
 @media (min-width: 641px) and (max-width: 1024px) {
