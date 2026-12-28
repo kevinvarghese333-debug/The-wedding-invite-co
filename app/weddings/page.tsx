@@ -12,7 +12,7 @@ import { listWorks, workCard } from "@/lib/works";
 export const dynamic = "force-dynamic";
 
 const DESCRIPTION = "Wedding invitation websites we've made. Tap any of them to open the couple's invitation.";
-const OG = "/weddings/og.jpg";
+const OG = "/weddings/og.jpg?v=2";
 
 export function generateMetadata() {
   return {
