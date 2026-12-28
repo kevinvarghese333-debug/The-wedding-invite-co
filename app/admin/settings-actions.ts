@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
+import { upiIdOk } from "@/lib/builder/upi";
 import { SETTING_FIELDS, getSettings, setSetting } from "@/lib/settings";
 import { deletePhoto, savePhoto } from "@/lib/couples";
 
@@ -10,6 +11,7 @@ export async function saveSettings(fd: FormData) {
   await requireAdmin();
   // Only what the form showed: a field that isn't on the page keeps its value.
   const shown = new Set(fd.getAll("_field").map(String));
+  let badUpi = "";
   for (const f of SETTING_FIELDS) {
     if (!shown.has(f.key)) continue;
     if (f.type === "toggle") {
@@ -17,6 +19,11 @@ export async function saveSettings(fd: FormData) {
       continue;
     }
     const v = String(fd.get(f.key) ?? "").trim().slice(0, f.type === "textarea" ? 1200 : 300);
+    // Money goes to this ID, so a mistyped one isn't saved: the old one stays.
+    if (f.key === "upi_id" && v && !upiIdOk(v)) {
+      badUpi = v;
+      continue;
+    }
     // An emptied number stays empty (and hidden); other emptied fields go back to their usual value.
     setSetting(f.key, f.key.startsWith("stats_") ? v : v || null);
   }
@@ -35,5 +42,6 @@ export async function saveSettings(fd: FormData) {
     setSetting("founder_photo", null);
   }
   revalidatePath("/", "layout");
+  if (badUpi) redirect("/admin/settings?error=" + encodeURIComponent(`"${badUpi}" isn't a UPI ID, so it wasn't saved. It should look like yourname@okbank. Everything else is saved.`));
   redirect("/admin/settings?saved=1");
 }

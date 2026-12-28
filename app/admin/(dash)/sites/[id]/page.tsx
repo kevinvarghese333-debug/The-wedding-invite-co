@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { SiteBadge } from "@/components/admin/site-badge";
-import { expired, getSite, hasUnpublishedChanges, listRsvps, siteSummary, suggestSlug } from "@/lib/builder/sites";
+import { expired, getSite, hasUnpublishedChanges, listRsvps, sameRef, siteSummary, suggestSlug } from "@/lib/builder/sites";
 import { ADDONS, linkLimit, parseAddons, parseLinks } from "@/lib/builder/addons";
 import { findDesign } from "@/lib/builder/designs";
 import { editLink, liveUrl, siteDue } from "@/lib/builder/server";
@@ -36,6 +36,7 @@ export default async function SiteAdminPage({ params, searchParams }: Props) {
   const links = parseLinks(s.links, addons);
   const due = siteDue(s);
   const pr = due.prices;
+  const twin = s.paid_at ? undefined : sameRef(s.claim_ref, s.id);
   const cash = (n: number | null) => money(n, due.cur);
   const rows: [string, React.ReactNode][] = [
     ["Design", t.name],
@@ -114,6 +115,11 @@ export default async function SiteAdminPage({ params, searchParams }: Props) {
               {s.claim_ref ? (
                 <p className="bg-clay-soft rounded-lg px-4 py-3 text-sm">
                   The couple says they paid by UPI, transaction ID <strong className="font-semibold">{s.claim_ref}</strong>. Check it in your bank app before publishing.
+                </p>
+              ) : null}
+              {twin ? (
+                <p className="bg-destructive/10 text-destructive rounded-lg px-4 py-3 text-sm">
+                  The same transaction ID was given for <Link href={`/admin/sites/${twin.id}`} className="font-semibold underline underline-offset-4">{siteSummary(twin).names}</Link>. One payment can&apos;t cover both, so check with them first.
                 </p>
               ) : null}
               <form action={markPaidAction} className="grid gap-3 sm:grid-cols-2">

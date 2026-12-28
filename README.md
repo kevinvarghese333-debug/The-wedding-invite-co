@@ -152,12 +152,15 @@ Couples design their own invitation from our templates, for a lower price than a
 **Without Razorpay** (keys empty), couples pay you directly by UPI:
 
 1. In **Admin → Settings → Builder payments**, enter your UPI ID (for example `name@kotakbank`) and the
-   name on the account.
-2. On "Publish", the couple sees a UPI QR code with the amount already filled in (and a "Pay with a UPI app"
-   button on phones), pays from any UPI app, and enters the transaction ID (UTR) under "I've paid".
+   name on the account. A ₹1 test QR code appears below them: scan it from someone else's phone and check
+   that your name comes up. A mistyped ID isn't saved.
+2. On "Publish", the couple sees a UPI QR code with the amount already filled in. On a phone they get a button that
+   opens their UPI app, with your UPI ID and the amount to copy if the app refuses the link. They pay, then enter
+   the transaction ID (UTR) and press "I've paid".
 3. You get an email and WhatsApp alert with that transaction ID. Check it in your bank app, then open
    **Admin → Builder**, find them ("Says paid · check UPI") and press **Mark paid and publish**.
-   They get an email with their live link.
+   They get an email with their live link, and the page they paid on changes to "live" if it's still open.
+   If two couples give the same transaction ID, the alert and that page in Admin say so.
 
 If no UPI ID is set, couples are asked to message you on WhatsApp for payment details instead.
 

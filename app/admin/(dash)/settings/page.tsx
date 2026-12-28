@@ -5,6 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { SETTING_FIELDS, getSettings } from "@/lib/settings";
+import { upiPayment } from "@/lib/builder/upi";
+import { razorpayReady } from "@/lib/builder/razorpay";
 import { replyReady } from "@/lib/whatsapp-reply";
 import { saveSettings } from "@/app/admin/settings-actions";
 
@@ -26,6 +28,7 @@ const GROUPS: [string, string[]][] = [
 export default async function SettingsPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const sp = await searchParams;
   const s = getSettings();
+  const upiTest = await upiPayment(1, "test", "Test payment");
   const byKey = Object.fromEntries(SETTING_FIELDS.map((f) => [f.key, f]));
   return (
     <div className="grid gap-6">
@@ -72,6 +75,24 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
                 </div>
               );
             })}
+            {title === "Builder payments" ? (
+              upiTest ? (
+                <div className="flex flex-wrap items-center gap-4 rounded-lg border p-4">
+                  <div className="w-32 flex-none rounded-lg border bg-white p-1.5 [&_svg]:block [&_svg]:h-auto [&_svg]:w-full" role="img" aria-label={`Test QR code for ${upiTest.id}`} dangerouslySetInnerHTML={{ __html: upiTest.qr }} />
+                  <div className="min-w-0 flex-1 basis-56 text-sm">
+                    <p className="font-medium">Couples pay {upiTest.id}</p>
+                    <p className="text-muted-foreground mt-1">
+                      Scan this ₹1 test with someone else&apos;s phone and check that your name comes up before they pay.
+                      {razorpayReady() ? " Razorpay is on, so couples pay there and don't see UPI." : ""}
+                    </p>
+                  </div>
+                </div>
+              ) : (
+                <p className="rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">
+                  {razorpayReady() ? "Couples pay through Razorpay." : "No UPI ID yet, so couples have to message you on WhatsApp to pay."}
+                </p>
+              )
+            ) : null}
             {title.startsWith("Founder") ? (
               <div className="grid gap-2">
                 <Label htmlFor="s-photo">Founder photo</Label>

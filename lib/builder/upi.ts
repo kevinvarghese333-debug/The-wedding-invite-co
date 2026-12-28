@@ -5,11 +5,14 @@ import { getSettings } from "@/lib/settings";
 
 export type Upi = { id: string; name: string; uri: string; qr: string; note: string };
 
+/** name@bank. Checked when it's saved in Admin too, so a typo can't quietly switch UPI off. */
+export const upiIdOk = (id: string) => /^[a-zA-Z0-9._-]{2,256}@[a-zA-Z][a-zA-Z0-9.-]{1,64}$/.test(id);
+
 export function upiAccount() {
   const s = getSettings();
   const id = (s.upi_id || process.env.UPI_ID || "").trim();
   const name = (s.upi_name || process.env.UPI_NAME || "").trim();
-  return /^[a-zA-Z0-9._-]{2,256}@[a-zA-Z][a-zA-Z0-9.-]{1,64}$/.test(id) ? { id, name } : null;
+  return upiIdOk(id) ? { id, name } : null;
 }
 
 /** The UPI payment for one invitation (or, with its own note, anything else), or null when no UPI ID is set. */

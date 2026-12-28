@@ -308,6 +308,12 @@ export function claimPayment(id: string, ref: string) {
   db().prepare("UPDATE sites SET claim_ref = ?, claimed_at = ?, publish_requested_at = COALESCE(publish_requested_at, ?) WHERE id = ?").run(ref, now(), now(), id);
 }
 
+/** Another invitation that gave us, or was paid with, the same transaction ID: one payment can't cover two. */
+export function sameRef(ref: string | null, id: string) {
+  if (!ref) return undefined;
+  return db().prepare("SELECT * FROM sites WHERE id != ? AND (UPPER(claim_ref) = UPPER(?) OR UPPER(payment_ref) = UPPER(?)) LIMIT 1").get(id, ref, ref) as Site | undefined;
+}
+
 /** Marks the site paid and puts the current design live. Safe to call twice. */
 export function markPaid(id: string, p: { amount: number; ref: string; method: "razorpay" | "manual" | "free"; addons?: string[]; currency?: string }) {
   const s = getSite(id);
