@@ -250,7 +250,7 @@ export function PublishFlow(p: Props) {
               <div>
                 <h1 className="heading text-4xl">Almost there.</h1>
                 <p className="text-muted-foreground mt-2">
-                  Message us on WhatsApp and we&apos;ll send you the payment details for {rupee(net)}. We publish it as soon as the payment arrives, usually within the hour, and email you when it&apos;s live.
+                  Message us on WhatsApp and we&apos;ll send you the payment details for {rupee(net)}. We publish it as soon as the payment arrives, usually the same day, and email you when it&apos;s live.
                 </p>
               </div>
               <div className="bg-muted rounded-lg border p-4 text-sm">
@@ -490,7 +490,7 @@ function UpiPay({
         <div>
           <h1 className="heading text-4xl">Thank you!</h1>
           <p className="text-muted-foreground mt-2">
-            We&apos;ve got your transaction ID ({claimed}). As soon as we see the payment, usually within the hour, your invitation goes live at the link below and we email {email || "you"}. You can close this page, or keep it open and it changes when you&apos;re live.
+            We&apos;ve got your transaction ID ({claimed}). As soon as we see the payment, usually the same day, your invitation goes live at the link below and we email {email || "you"}. You can close this page, or keep it open and it changes when you&apos;re live.
           </p>
         </div>
         <div className="bg-muted rounded-lg border p-4 text-sm">
