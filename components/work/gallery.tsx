@@ -202,7 +202,7 @@ function LikeButton({ on, onClick, name }: { on: boolean; onClick: () => void; n
 }
 
 /** The invitation's opening, fading through two more moments of it while the card is on screen. */
-function Stills({ w, eager }: { w: WorkCard; eager: boolean }) {
+export function Stills({ w, eager }: { w: WorkCard; eager: boolean }) {
   const ref = React.useRef<HTMLSpanElement>(null);
   const [seen, setSeen] = React.useState(false);
   const [n, setN] = React.useState(0);
