@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
    Served from here rather than written into the page, so the ID set in Admin → Settings works at once,
    even on pages that were built ahead of time.
    In the browser it skips: the team (twic_team cookie), the admin, couples' invitations and the editor screens
-   (the same pages components/beacon.tsx skips).
+   (the same pages components/beacon.tsx skips, except the publish page, where a paid invitation sends a purchase).
    Consent: Europe and the UK start with analytics cookies off (Google then counts visits without cookies);
    everywhere else analytics cookies are on. Advertising cookies and ad personalisation are off everywhere. */
 
@@ -18,7 +18,7 @@ export function GET() {
   const js = id
     ? `(function(){
 var p=location.pathname;
-if(/^\\/(admin|api|i\\/)/.test(p)||/^(\\/build)?(\\/[a-z]{2})?\\/(edit|preview|publish|links|rsvps|mine|open)\\//.test(p))return;
+if(/^\\/(admin|api|i\\/)/.test(p)||/^(\\/build)?(\\/[a-z]{2})?\\/(edit|preview|links|rsvps|mine|open)\\//.test(p))return;
 if(document.cookie.split("; ").indexOf("twic_team=1")>-1)return;
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
