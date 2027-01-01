@@ -5,6 +5,7 @@ import { getDb } from "@/lib/db";
 import { SAMPLES } from "@/lib/samples";
 import { normalize, type InviteData } from "@/lib/builder/types";
 import { templateOrDefault } from "@/lib/builder/templates";
+import { blankData, type Mark } from "@/lib/builder/guide";
 import { findDesign, type Config } from "@/lib/builder/designs";
 import { cleanConfig, startingConfig, studioSummary } from "@/lib/builder/studio";
 import { INR_PER, isCurrency, type Currency } from "@/lib/money";
@@ -45,6 +46,7 @@ export type Site = {
   completed_at: string | null; // when their names and date first replaced the sample
   checkout_at: string | null; // when they first opened the publish page
   account_id: string | null; // who it belongs to, if they logged in (see lib/accounts.ts)
+  guide: string | null; // the guided builder's question they are on; null: made in the full editor
 };
 
 export type Rsvp = {
@@ -114,6 +116,13 @@ function db() {
         message TEXT
       );
       CREATE INDEX IF NOT EXISTS idx_rsvps_site ON site_rsvps(site_id);
+      CREATE TABLE IF NOT EXISTS site_steps (
+        site_id TEXT NOT NULL REFERENCES sites(id) ON DELETE CASCADE,
+        mark TEXT NOT NULL,
+        answered INTEGER NOT NULL DEFAULT 1,
+        at TEXT NOT NULL,
+        PRIMARY KEY (site_id, mark)
+      );
       CREATE TABLE IF NOT EXISTS builder_music (
         id TEXT PRIMARY KEY,
         title TEXT NOT NULL,
@@ -126,7 +135,7 @@ function db() {
     const cols = (d.prepare("PRAGMA table_info(sites)").all() as { name: string }[]).map((c) => c.name);
     if (!cols.includes("claim_ref")) d.exec("ALTER TABLE sites ADD COLUMN claim_ref TEXT");
     if (!cols.includes("claimed_at")) d.exec("ALTER TABLE sites ADD COLUMN claimed_at TEXT");
-    for (const c of ["addons", "links", "live_until", "occasion", "currency", "coupon", "src", "completed_at", "checkout_at", "account_id"]) if (!cols.includes(c)) d.exec(`ALTER TABLE sites ADD COLUMN ${c} TEXT`);
+    for (const c of ["addons", "links", "live_until", "occasion", "currency", "coupon", "src", "completed_at", "checkout_at", "account_id", "guide"]) if (!cols.includes(c)) d.exec(`ALTER TABLE sites ADD COLUMN ${c} TEXT`);
     if (!cols.includes("team")) d.exec("ALTER TABLE sites ADD COLUMN team INTEGER");
     const ocols = (d.prepare("PRAGMA table_info(site_orders)").all() as { name: string }[]).map((c) => c.name);
     if (!ocols.includes("currency")) d.exec("ALTER TABLE site_orders ADD COLUMN currency TEXT");
@@ -156,8 +165,8 @@ export function createSite(templateId: string, ip: string, palette?: string, add
     return id;
   }
   const t = templateOrDefault(templateId);
-  const data = palette && t.palettes.some((p) => p.id === palette) ? { ...t.sample, style: { ...t.sample.style, palette } } : t.sample;
-  db().prepare("INSERT INTO sites (id, template, data, ip) VALUES (?, ?, ?, ?)").run(id, t.id, JSON.stringify(data), ip);
+  // The simple designs start in the guided builder, with none of the sample couple's details in them.
+  db().prepare("INSERT INTO sites (id, template, data, ip, guide) VALUES (?, ?, ?, ?, 'names')").run(id, t.id, JSON.stringify(blankData(t, palette)), ip);
   withAddons();
   return id;
 }
@@ -236,6 +245,11 @@ export function saveDraft(id: string, template: string, data: InviteData | Confi
 /** How far a draft has got: still the sample, being edited, or with the couple's own names and date in. */
 export function draftStage(s: Site): "untouched" | "editing" | "complete" {
   const mine = siteSummary(s);
+  if (s.guide) {
+    // Guided drafts start blank, so anything in them is the couple's own.
+    const named = !!(mine.one.trim() && mine.two.trim());
+    return named && mine.date ? "complete" : named || mine.date || s.updated_at !== s.created_at ? "editing" : "untouched";
+  }
   const design = findDesign(s.template);
   const sample = siteSummary({ ...s, data: JSON.stringify(design ? startingConfig(design) : templateOrDefault(s.template).sample) });
   const named = !!(mine.one.trim() && mine.two.trim()) && mine.names !== sample.names;
@@ -247,6 +261,22 @@ export function draftStage(s: Site): "untouched" | "editing" | "complete" {
 /** The couple opened the publish page: they mean to buy. Only the first time counts. */
 export function markCheckout(id: string) {
   db().prepare("UPDATE sites SET checkout_at = ? WHERE id = ? AND checkout_at IS NULL").run(now(), id);
+}
+
+/** The guided builder: which question they're on, so they can come back to it on any device. */
+export function setGuide(id: string, step: string) {
+  db().prepare("UPDATE sites SET guide = ? WHERE id = ? AND guide IS NOT NULL").run(step, id);
+}
+
+/** A question passed or a moment reached. The first time counts; a skipped question answered later becomes answered. */
+export function markStep(id: string, mark: Mark, answered: boolean) {
+  db()
+    .prepare("INSERT INTO site_steps (site_id, mark, answered, at) VALUES (?, ?, ?, ?) ON CONFLICT(site_id, mark) DO UPDATE SET answered = excluded.answered")
+    .run(id, mark, answered ? 1 : 0, now());
+}
+
+export function allSteps() {
+  return db().prepare("SELECT site_id, mark, answered FROM site_steps").all() as { site_id: string; mark: Mark; answered: number }[];
 }
 
 /** Mark a draft as one of our own tests (kept out of the scorecard), or undo that. */

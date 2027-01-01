@@ -116,6 +116,13 @@ export function editLink(s: Pick<Site, "id" | "token_v">) {
   return `${builderUrl()}/open/${s.id}?t=${editToken(s)}`;
 }
 
+/** A look-only link to the draft for the couple's families. It can't edit anything, and bumping token_v ends it too. */
+export function familyToken(s: Pick<Site, "id" | "token_v">) {
+  return crypto.createHmac("sha256", secret()).update(`look:${s.id}:${s.token_v}`).digest("base64url").slice(0, 24);
+}
+export const familyOk = (s: Pick<Site, "id" | "token_v">, token: string | null) => !!token && same(token, familyToken(s));
+export const familyLink = (s: Pick<Site, "id" | "token_v">) => `${builderUrl()}/preview/${s.id}?look=${familyToken(s)}`;
+
 /* ---------- paths ----------
    The builder answers on build.<domain> (where "/" is the builder home) and on <domain>/build. */
 export function isBuilderHost(host: string | null) {

@@ -41,11 +41,11 @@ const TABS: { id: Tab; label: string; goto: string }[] = [
 
 type SaveState = "saved" | "dirty" | "saving" | "error";
 
-export function Editor({ site, initial, library, price, siteUrl, builderUrl }: { site: EditorSite; initial: InviteData; library: Track[]; price: string; siteUrl: string; builderUrl: string }) {
+export function Editor({ site, initial, library, price, siteUrl, builderUrl, startTab, guided }: { startTab?: string; guided?: boolean; site: EditorSite; initial: InviteData; library: Track[]; price: string; siteUrl: string; builderUrl: string }) {
   const base = useBase();
   const [data, setData] = React.useState<InviteData>(initial);
   const [templateId, setTemplateId] = React.useState(site.template);
-  const [tab, setTab] = React.useState<Tab>("couple");
+  const [tab, setTab] = React.useState<Tab>(TABS.find((x) => x.id === startTab)?.id ?? "couple");
   const [save, setSave] = React.useState<SaveState>("saved");
   const [saveError, setSaveError] = React.useState("");
   const [unpublished, setUnpublished] = React.useState(site.unpublished);
@@ -159,9 +159,15 @@ export function Editor({ site, initial, library, price, siteUrl, builderUrl }: {
       {/* top bar */}
       <header className="bg-card z-20 flex h-14 flex-none items-center gap-2 border-b px-2 sm:px-4">
         <Button variant="ghost" size="icon" asChild>
-          <Link href={`${base}/mine`} aria-label="My designs">
-            <ArrowLeft />
-          </Link>
+          {guided ? (
+            <a href={`${base}/edit/${site.id}`} aria-label="Back to the six questions" title="Back to the six questions" onClick={() => void ensureSaved()}>
+              <ArrowLeft />
+            </a>
+          ) : (
+            <Link href={`${base}/mine`} aria-label="My designs">
+              <ArrowLeft />
+            </Link>
+          )}
         </Button>
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold">{names}</p>

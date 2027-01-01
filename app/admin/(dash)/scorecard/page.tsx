@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { scorecard, type Week } from "@/lib/scorecard";
+import { STEP_LABEL } from "@/lib/builder/guide";
 import { countingSince, TEAM_COOKIE } from "@/lib/analytics";
 import { saveWeekAction, teamDeviceAction } from "@/app/admin/scorecard-actions";
 import { fmtDate, rupees } from "@/lib/format";
@@ -160,11 +161,11 @@ function Spark({ m, weeks, selected }: { m: Metric; weeks: Week[]; selected: str
 }
 
 /* A funnel as a meter list: one bar per step, each against the first step, with the share that made it from the step before. */
-function Funnel({ title, steps, note }: { title: string; steps: [string, number | null][]; note?: string }) {
+function Funnel({ title, steps, note, className }: { title: string; steps: [string, number | null][]; note?: string; className?: string }) {
   const counted = steps.filter(([, v]) => v != null) as [string, number][];
   const top = Math.max(1, ...counted.map(([, v]) => v));
   return (
-    <Card className="gap-0 p-5">
+    <Card className={cn("gap-0 p-5", className)}>
       <h2 className="text-lg font-semibold">{title}</h2>
       {note ? <p className="text-muted-foreground mt-0.5 text-xs">{note}</p> : null}
       <ol className="mt-4 grid gap-3">
@@ -283,6 +284,24 @@ export default async function ScorecardPage({ searchParams }: { searchParams: SP
             ["Booked", w.paid.studio],
           ]}
         />
+        {w.guided.starts ? (
+          <Funnel
+            className="lg:col-span-2"
+            title="Six questions (the simple designs)"
+            note="Drafts started this week, and how far each has got since. “Skipped” means they moved on without answering."
+            steps={[
+              ["Started", w.guided.starts],
+              ...(["names", "date", "functions", "places", "photo", "words"] as const).map((k): [string, number] => {
+                const s = w.guided.done[k];
+                return [`${STEP_LABEL[k]}${s?.skipped ? ` (${s.skipped} skipped)` : ""}`, s?.reached ?? 0];
+              }),
+              ["Opened their invitation", w.guided.done.opened?.reached ?? 0],
+              ["Saw it to the end", w.guided.done.watched?.reached ?? 0],
+              ["Opened publish", w.guided.checkout],
+              ["Paid", w.guided.paid],
+            ]}
+          />
+        ) : null}
       </div>
 
       <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_340px]">

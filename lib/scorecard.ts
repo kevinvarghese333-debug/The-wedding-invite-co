@@ -2,7 +2,8 @@
    Counted from what the site already records; ad spend, team hours and referrals we can't see are typed in
    on the scorecard page. Server only. */
 import { getDb } from "@/lib/db";
-import { allSites, draftStage, type Site } from "@/lib/builder/sites";
+import { allSites, allSteps, draftStage, type Site } from "@/lib/builder/sites";
+import type { Mark } from "@/lib/builder/guide";
 import { INR_PER, isCurrency, type Currency } from "@/lib/money";
 import { countingSince, lastWeeks, visitsFor, weekRange, type WeekVisits } from "@/lib/analytics";
 
@@ -50,6 +51,8 @@ export type Week = {
   startPeople: number; // different devices (IP) behind those drafts
   teamStarts: number;
   completed: number;
+  /** guided drafts started this week, and how far they have got since */
+  guided: { starts: number; checkout: number; paid: number; done: Partial<Record<Mark, { reached: number; skipped: number }>> };
   checkout: { builder: number; studio: number; total: number };
   paid: { builder: number; studio: number; total: number };
   revenue: number; // rupees, builder + studio
@@ -71,6 +74,7 @@ export function scorecard(weeks = 8): Week[] {
   const list = lastWeeks(weeks + 1); // one extra, so the oldest shown week has something to compare with
   const sites = allSites();
   const real = sites.filter((s) => !s.team);
+  const steps = allSteps();
   const completedAt = new Map(real.map((s) => [s.id, s.completed_at ?? (draftStage(s) === "complete" ? s.updated_at : null)]));
   const paidSites = sites.filter((s) => s.paid_at && s.payment_method !== "free" && (s.amount ?? 0) > 0);
   const d = getDb();
@@ -90,6 +94,16 @@ export function scorecard(weeks = 8): Week[] {
     const startPeople = new Set(started.map((s) => s.ip || s.id)).size;
     const teamStarts = sites.filter((s) => s.team && inRange(s.created_at, r)).length;
     const completed = real.filter((s) => inRange(completedAt.get(s.id), r)).length;
+    const g = started.filter((s) => s.guide);
+    const gids = new Set(g.map((s) => s.id));
+    const done: Week["guided"]["done"] = {};
+    for (const x of steps) {
+      if (!gids.has(x.site_id)) continue;
+      const c = (done[x.mark] ??= { reached: 0, skipped: 0 });
+      c.reached++;
+      if (!x.answered) c.skipped++;
+    }
+    const guided = { starts: g.length, checkout: g.filter((s) => s.checkout_at).length, paid: g.filter((s) => s.paid_at).length, done };
     const checkoutB = real.filter((s) => inRange(s.checkout_at, r)).length;
     const checkoutS = leads.filter((l) => !isBuilderLead(l) && inRange(l.created_at, r)).length;
     const paidB = paidSites.filter((s) => inRange(s.paid_at, r));
@@ -107,6 +121,7 @@ export function scorecard(weeks = 8): Week[] {
       startPeople,
       teamStarts,
       completed,
+      guided,
       checkout: { builder: checkoutB, studio: checkoutS, total: checkoutB + checkoutS },
       paid: { builder: paidB.length, studio: paidS.length, total: paid },
       revenue,

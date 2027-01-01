@@ -19,6 +19,8 @@ export type RenderOpts = {
   builderUrl?: string;
   /** absolute URL of this page (live only) */
   pageUrl?: string;
+  /** the guided builder: faint prompts where an answer is still missing */
+  prompts?: boolean;
 };
 
 /* ---------- text helpers ---------- */
@@ -375,7 +377,7 @@ function coverHtml(t: Template, d: InviteData) {
   const names = `<p class="c-names">${h(d.one || "")}${d.one && d.two ? " &amp; " : ""}${h(d.two || "")}</p>`;
   const date = d.date ? `<p class="c-date">${h(dotDate(d.date))}</p>` : "";
   const a = `role="button" tabindex="0" aria-label="Open the invitation"`;
-  const of = d.one || d.two ? "The wedding of" : "You are invited";
+  const of = d.one || d.two ? (/engaged/i.test(d.headline) ? "The engagement of" : "The wedding of") : "You are invited";
   switch (t.cover) {
     case "doors":
       return `<div id="cover" class="cover-doors" ${a}><div class="doorway"><div class="door door-l">${art.doorPanel("l")}</div><div class="door door-r">${art.doorPanel("r")}</div><div class="door-top">${art.toran()}</div></div><div class="plaque"><p class="eyebrow">${of}</p>${names}${date}<p class="hint" style="margin-top:1rem">Tap to open the doors</p></div></div>`;
@@ -388,17 +390,23 @@ function coverHtml(t: Template, d: InviteData) {
   }
 }
 
-function heroHtml(t: Template, d: InviteData) {
+const ghost = (s: string) => `<span class="ghost">${s}</span>`;
+
+function heroHtml(t: Template, d: InviteData, prompts = false) {
   const blessing = d.blessing ? `<p class="blessing rv">${para(d.blessing)}${d.blessingRef ? `<small>${h(d.blessingRef)}</small>` : ""}</p>` : "";
   const eyebrow = d.eyebrow ? `<p class="eyebrow rv">${h(d.eyebrow)}</p>` : "";
-  const names = `<h1 class="names rv">${d.one ? `<span>${h(d.one)}</span>` : ""}${d.one && d.two ? `<span class="amp">&amp;</span>` : ""}${d.two ? `<span>${h(d.two)}</span>` : ""}</h1>`;
+  const one = d.one ? `<span${prompts ? ' data-n="one"' : ""}>${h(d.one)}</span>` : prompts ? ghost("Your name") : "";
+  const two = d.two ? `<span${prompts ? ' data-n="two"' : ""}>${h(d.two)}</span>` : prompts ? ghost("Theirs") : "";
+  const names = `<h1 class="names rv">${one}${one && two ? `<span class="amp">&amp;</span>` : ""}${two}</h1>`;
   const headline = d.headline ? `<p class="headline rv">${h(d.headline)}</p>` : "";
   const when = d.date
     ? `<p class="date-line rv">${d.time ? h(clock(d.time)) : "&nbsp;"}<b>${h(longDate(d.date))}</b>${h(d.city)}</p>`
     : d.city
       ? `<p class="date-line rv">${h(d.city)}</p>`
-      : "";
-  const photo_ = d.cover ? `<img class="hero-photo rv" src="${photo(d.cover)}" alt="${h(coupleNames(d))}">` : "";
+      : prompts
+        ? `<p class="date-line rv">&nbsp;<b>${ghost("Your date")}</b></p>`
+        : "";
+  const photo_ = d.cover ? `<img class="hero-photo rv" src="${photo(d.cover)}" alt="${h(coupleNames(d))}">` : prompts ? `<div class="hero-photo photo-spot rv">${ghost("Your photo")}</div>` : "";
   const cue = `<p class="cue rv">Scroll</p>`;
   const core = `${blessing}${eyebrow}${names}${headline}${when}`;
   switch (t.id) {
@@ -412,21 +420,22 @@ function heroHtml(t: Template, d: InviteData) {
       return `<section class="hero" id="sec-names"><div class="wrap"><div class="rv">${art.moon()}</div>${core}${photo_}${cue}</div></section>`;
     default: {
       const big = d.date ? `<p class="date-big rv">${h(d.date.split("-").reverse().map((x, i) => (i === 2 ? x.slice(2) : x)).join(" . "))}</p>` : "";
-      const line = d.date || d.city ? `<p class="date-line rv">${h([d.time ? clock(d.time) : "", d.date ? longDate(d.date) : "", d.city].filter(Boolean).join(" · "))}</p>` : "";
+      const line = d.date || d.city ? `<p class="date-line rv">${h([d.time ? clock(d.time) : "", d.date ? longDate(d.date) : "", d.city].filter(Boolean).join(" · "))}</p>` : prompts ? when : "";
       return `<section class="hero" id="sec-names"><div class="wrap">${blessing}${eyebrow}${names}${headline}${big}${line}${photo_}${cue}</div></section>`;
     }
   }
 }
 
-function eventsHtml(t: Template, d: InviteData) {
+function eventsHtml(t: Template, d: InviteData, prompts = false) {
   const list = d.events.filter((e) => e.name || e.venue || e.date);
   if (!list.length) return "";
   const cards = list
     .map((e) => {
       const when = [e.date ? longDate(e.date) : "", e.time ? clock(e.time) : ""].filter(Boolean).join(" · ");
+      const place = e.venue ? `<p class="venue">${h(e.venue)}</p>` : prompts && !e.address ? `<p class="venue">${ghost("The place")}</p>` : "";
       const map = mapsLink(e.map, e.venue, e.address);
       const cal = calendarLink(e.name || "Wedding", d, e.date, e.time, [e.venue, e.address].filter(Boolean).join(", "));
-      return `<article class="event rv">${e.name ? `<h3>${h(e.name)}</h3>` : ""}${when ? `<p class="when">${h(when)}</p>` : ""}${e.venue ? `<p class="venue">${h(e.venue)}</p>` : ""}${e.address ? `<p class="addr">${h(e.address)}</p>` : ""}${e.note ? `<p class="note">${h(e.note)}</p>` : ""}<div class="btns">${map ? `<a class="btn" href="${h(map)}" target="_blank" rel="noopener">${ICON.pin}Directions</a>` : ""}${cal ? `<a class="btn" href="${h(cal)}" target="_blank" rel="noopener">${ICON.cal}Add to calendar</a>` : ""}</div></article>`;
+      return `<article class="event rv"${prompts ? ` data-e="${h(e.id)}"` : ""}>${e.name ? `<h3>${h(e.name)}</h3>` : ""}${when ? `<p class="when">${h(when)}</p>` : prompts ? `<p class="when">${ghost("Day and time")}</p>` : ""}${place}${e.address ? `<p class="addr">${h(e.address)}</p>` : ""}${e.note ? `<p class="note">${h(e.note)}</p>` : ""}<div class="btns">${map ? `<a class="btn" href="${h(map)}" target="_blank" rel="noopener">${ICON.pin}Directions</a>` : ""}${cal ? `<a class="btn" href="${h(cal)}" target="_blank" rel="noopener">${ICON.cal}Add to calendar</a>` : ""}</div></article>`;
     })
     .join("");
   return `<section id="sec-events"><div class="wrap">${divider(t)}<p class="eyebrow rv">Join us for</p><h2 class="h2 rv">The celebrations</h2><div class="events">${cards}</div></div></section>`;
@@ -452,7 +461,7 @@ function bodyHtml(t: Template, d: InviteData, o: RenderOpts) {
   if (d.show.opening && o.mode !== "thumb") out.push(coverHtml(t, d));
   if (t.id === "midnight") out.push(`<div class="sky">${art.starfield(80, 11)}</div>`);
   out.push("<main>");
-  out.push(heroHtml(t, d));
+  out.push(heroHtml(t, d, o.prompts));
 
   if (d.show.countdown && d.date) {
     out.push(
@@ -468,7 +477,7 @@ function bodyHtml(t: Template, d: InviteData, o: RenderOpts) {
     out.push(`<section id="sec-invite"><div class="wrap">${divider(t)}<p class="eyebrow rv">You are invited</p>${families}${d.invite ? `<div class="invite-text rv"><p>${para(d.invite)}</p></div>` : ""}</div></section>`);
   }
 
-  out.push(eventsHtml(t, d));
+  out.push(eventsHtml(t, d, o.prompts));
 
   const chapters = d.story.filter((c) => c.title || c.text || c.when);
   if (d.show.story && chapters.length) {
@@ -530,7 +539,7 @@ export function renderParts(t: Template, d: InviteData, o: RenderOpts): Rendered
 export function renderDocument(t: Template, d: InviteData, o: RenderOpts & { greeting?: string }) {
   const r = renderParts(t, d, o);
   const site = (o.siteUrl || "").replace(/\/$/, "");
-  const desc = `${d.eyebrow ? d.eyebrow + ", " : ""}${coupleNames(d)} invite you to celebrate their wedding${d.date ? " on " + dayMonth(d.date) : ""}${d.city ? " in " + d.city : ""}. Tap to open.`;
+  const desc = `${d.eyebrow ? d.eyebrow + ", " : ""}${coupleNames(d)} invite you to celebrate their ${/engaged/i.test(d.headline) ? "engagement" : "wedding"}${d.date ? " on " + dayMonth(d.date) : ""}${d.city ? " in " + d.city : ""}. Tap to open.`;
   const image = d.cover ? `${site}/api/photos/${d.cover}` : `${site}/builder/og/${t.id}.jpg`;
   const p = paletteFor(t, d.style);
   return `<!doctype html>

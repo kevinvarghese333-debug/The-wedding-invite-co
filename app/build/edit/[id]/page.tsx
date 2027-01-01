@@ -4,17 +4,20 @@ import { BuilderHeader } from "@/components/builder/header";
 import { getCurrency, getLang } from "@/lib/builder/locale";
 import { money } from "@/lib/money";
 import { Editor } from "@/components/builder/editor";
+import { Guided } from "@/components/builder/guided";
+import { isStep } from "@/lib/builder/guide";
 import { StudioEditor } from "@/components/builder/studio-editor";
 import { findDesign } from "@/lib/builder/designs";
 import { getSite, hasUnpublishedChanges, listRsvps, siteData, studioConfig } from "@/lib/builder/sites";
-import { siteDue, canEdit, designHtml, getBase, library, liveUrl } from "@/lib/builder/server";
+import { siteDue, canEdit, designHtml, familyLink, getBase, library, liveUrl } from "@/lib/builder/server";
 import { builderUrl, siteUrl } from "@/lib/config";
 import { me } from "@/lib/accounts";
 
 export const metadata = { title: "Edit your invitation", robots: { index: false } };
 
-export default async function EditPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function EditPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ all?: string }> }) {
   const { id } = await params;
+  const { all } = await searchParams;
   const base = await getBase();
   const site = getSite(id);
   const account = await me();
@@ -65,8 +68,23 @@ export default async function EditPage({ params }: { params: Promise<{ id: strin
   const design = findDesign(site.template);
   if (design)
     return <StudioEditor site={editorSite} design={design} initial={studioConfig(site) ?? design.sample} html={designHtml(design.id)} library={design.song ? [design.song, ...library()] : library()} price={price} />;
+  // New simple designs start with six questions; "All settings" (?all=1) is the full editor.
+  if (site.guide && !site.paid_at && !all)
+    return (
+      <Guided
+        site={{ id: site.id, template: site.template, contact, familyUrl: familyLink(site) }}
+        resume={isStep(site.guide) ? site.guide : "names"}
+        initial={siteData(site)}
+        library={library()}
+        price={price}
+        siteUrl={siteUrl()}
+        builderUrl={builderUrl()}
+      />
+    );
   return (
     <Editor
+      startTab={all}
+      guided={!!site.guide && !site.paid_at}
       site={{
         id: site.id,
         template: site.template,

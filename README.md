@@ -117,7 +117,10 @@ Couples design their own invitation from our templates, for a lower price than a
 **How it works for a couple**
 
 1. Open `https://build.<domain>`, pick one of five designs (Thamara, Verse, Peony, Midnight, Edition) and a colour.
-2. Edit in the browser with a live phone preview: names, families, verse, wording, date and celebrations
+2. Answer six short questions next to the live invitation: names, date, functions, places, a photo and a line for
+   guests. Every question can be skipped. They then open it the way a guest will, and can publish or send their
+   families a look-only link. (The 34 studio designs open in their own editor instead.)
+   **All settings** has everything else, with the same live preview: names, families, verse, wording, date and celebrations
    (venue, address, Google Maps link, note), cover photo, story chapters, gallery, colours (palette or
    their own), fonts for names / headings / text, text size, opening animation, falling petals, music
    (built-in tracks or their own MP3), RSVP and closing words. Everything autosaves.

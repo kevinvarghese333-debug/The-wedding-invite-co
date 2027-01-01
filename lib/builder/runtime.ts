@@ -82,15 +82,19 @@ function init(){
   music(c);countdown(c);rsvp(c);fx(c);cover(c);
   S.inited=true;
 }
+function swap(m){
+  if(typeof m.css==="string"&&$("#wic-css").textContent!==m.css)$("#wic-css").textContent=m.css;
+  var fl=$("#wic-fonts");if(m.fonts&&fl&&fl.getAttribute("href")!==m.fonts)fl.setAttribute("href",m.fonts);
+  if(typeof m.html==="string")$("#wic-root").innerHTML=m.html;
+  init();
+}
+S.swap=swap;
 W.addEventListener("message",function(e){
   var m=e.data;if(!m||typeof m!=="object"||typeof m.type!=="string")return;
   if(e.source!==W.parent)return;
   if(m.type==="wic:update"){
     var y=W.scrollY;
-    if(typeof m.css==="string")$("#wic-css").textContent=m.css;
-    var fl=$("#wic-fonts");if(m.fonts&&fl&&fl.getAttribute("href")!==m.fonts)fl.setAttribute("href",m.fonts);
-    if(typeof m.html==="string")$("#wic-root").innerHTML=m.html;
-    init();
+    swap(m);
     var g=S.goto&&Date.now()-S.goto.at<1500?D.getElementById("sec-"+S.goto.id):null;
     if(g)g.scrollIntoView({block:"start"});else W.scrollTo(0,y);
   }

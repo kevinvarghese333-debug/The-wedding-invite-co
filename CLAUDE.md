@@ -30,6 +30,11 @@ One Next.js app serves **two sites** from one Docker container on Kev's Hostinge
   extra year ₹499, second language ₹799, matched colours ₹699, initials wax seal ₹499, customised entirely by our
   team ₹5,999 onwards on studio designs / ₹4,999 onwards on simpler ones (`custom`, a starting price: the team
   agrees the details on WhatsApp and quotes bigger work). Domain, language, colours, seal and custom are done by hand by our team (`team: true`): a paid order raises a TO DO alert.
+- Guided builder (`components/builder/guided.tsx`, `lib/builder/guide.ts`): new drafts of the 5 simpler designs start blank
+  (the sample couple's names, dates, places and story are never copied in) and ask six questions beside the live preview:
+  names, date, functions, places, photo, words. Then it opens as guests see it, and offers publish or a look-only family
+  link (`/preview/<id>?look=…`). `sites.guide` holds the question they're on; null means the full editor, as do paid
+  drafts and `?all=1`. Studio designs still use their own editor. Progress is in `site_steps`, shown on the scorecard.
 - Builder look ("atelier"): ivory background, light serif headings, spaced-caps labels (`.at-label`), square dark
   buttons (`.at-btn`). Home = occasion tabs + style filters + tall phone cards that play on hover
   (`components/builder/collection.tsx`); design page = phone left, order panel right (`design-order.tsx`).
