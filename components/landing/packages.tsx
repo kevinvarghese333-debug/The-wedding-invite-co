@@ -9,7 +9,7 @@ import { whatsappHref } from "@/lib/whatsapp";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
 
-export type PackageId = "collection" | "studio" | "signature";
+export type PackageId = "collection" | "studio" | "signature" | "atelier";
 export type PackageInfo = {
   id: PackageId;
   name: string;
@@ -28,9 +28,9 @@ export type PackageInfo = {
 };
 type DesignOption = { id: string; name: string };
 
-const ORDER: PackageId[] = ["collection", "studio", "signature"];
+const ORDER: PackageId[] = ["collection", "studio", "signature", "atelier"];
 
-/* The packages: a phone on the left showing what the selected package looks like, three cards on the right.
+/* The packages: a phone on the left showing what the selected package looks like, four cards on the right.
    One card is open at a time. On phones the cards come first and the phone follows. */
 export function Packages({
   packages,
@@ -53,7 +53,7 @@ export function Packages({
   const anchor = React.useRef<{ id: PackageId; top: number } | null>(null);
   const { open } = useEnquiry();
 
-  // /#collection, /#studio and /#signature open that package.
+  // /#collection, /#studio, /#signature and /#atelier open that package.
   React.useEffect(() => {
     const fromHash = () => {
       const h = window.location.hash.slice(1) as PackageId;
@@ -91,6 +91,7 @@ export function Packages({
 
   const studioChat = whatsappHref(whatsapp, `Hi! We'd like The Studio with the ${design.name} design. Our names are `);
   const briefChat = whatsappHref(whatsapp, "Hi! We'd like to talk about The Signature. A little about us: ");
+  const atelierChat = whatsappHref(whatsapp, "Hi! We'd like to talk about The Atelier. Our two functions are ");
 
   const cta: Record<PackageId, React.ReactNode> = {
     collection: (
@@ -118,9 +119,19 @@ export function Packages({
     signature: (
       <>
         <Button size="lg" onClick={() => open("story", "packages-signature", { variant: "brief" })}>
-          Start your creative brief <ArrowRight />
+          Begin your Signature <ArrowRight />
         </Button>
         <a href={briefChat} target="_blank" rel="noopener" onClick={() => track("Contact", { method: "whatsapp", origin: "packages-signature" })} className="text-primary inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline">
+          <MessageCircle className="size-4" aria-hidden /> Or chat on WhatsApp
+        </a>
+      </>
+    ),
+    atelier: (
+      <>
+        <Button size="lg" onClick={() => open("atelier", "packages-atelier", { variant: "atelier" })}>
+          Begin at The Atelier <ArrowRight />
+        </Button>
+        <a href={atelierChat} target="_blank" rel="noopener" onClick={() => track("Contact", { method: "whatsapp", origin: "packages-atelier" })} className="text-primary inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline">
           <MessageCircle className="size-4" aria-hidden /> Or chat on WhatsApp
         </a>
       </>
@@ -247,7 +258,8 @@ export function Packages({
 }
 
 /* The phone. The Collection and The Studio show the design you pick (and carry it into the next step);
-   The Signature shows a recording of one made around a couple's story. Frames load once the section is near. */
+   The Signature shows a recording of one made around a couple's story, and The Atelier puts an engagement
+   invitation beside it, since it includes two. Frames load once the section is near. */
 function Preview({
   sel,
   design,
@@ -265,7 +277,7 @@ function Preview({
   const [near, setNear] = React.useState(false);
   const [sawSignature, setSawSignature] = React.useState(false);
   React.useEffect(() => {
-    if (sel === "signature") setSawSignature(true);
+    if (sel === "signature" || sel === "atelier") setSawSignature(true);
   }, [sel]);
   React.useEffect(() => {
     const el = box.current;
@@ -274,14 +286,23 @@ function Preview({
     io.observe(el);
     return () => io.disconnect();
   }, [near]);
-  const sig = sel === "signature";
+  const two = sel === "atelier";
+  const sig = sel === "signature" || two;
   const screen = "relative h-[548px] w-[257px] overflow-hidden rounded-[30px] bg-[#1E140E] sm:h-[606px] sm:w-[285px]";
   return (
     <div ref={box} className="order-2 grid justify-items-center gap-4 lg:sticky lg:top-24 lg:order-1">
       <p className="text-muted-foreground text-center text-[13px]" aria-live="polite">
-        {sig ? "A Signature invitation, recorded on a phone" : `Sample invitation · ${design.name}`}
+        {two ? "Two of our invitations: an engagement and a wedding" : sig ? "A Signature invitation, recorded on a phone" : `Sample invitation · ${design.name}`}
       </p>
-      <div className="rounded-[38px] bg-[#2A0A0E] p-2 shadow-[0_30px_60px_rgba(74,15,22,0.22)]">
+      <div className={cn("grid justify-items-center", two && "h-[500px] w-[316px] sm:h-[540px]")}>
+      {two ? (
+        <div className="col-start-1 row-start-1 origin-top-left scale-[0.66] self-start justify-self-start rounded-[38px] bg-[#2A0A0E] p-2 shadow-[0_30px_60px_rgba(74,15,22,0.22)]">
+          <div className={screen}>
+            <iframe src="/build/thumb/blue-envelope?full=1" title="Sample engagement invitation" className="absolute top-0 left-0 h-[830px] w-[390px] origin-top-left scale-[0.66] border-0 sm:scale-[0.73]" />
+          </div>
+        </div>
+      ) : null}
+      <div className={cn("col-start-1 row-start-1 rounded-[38px] bg-[#2A0A0E] p-2 shadow-[0_30px_60px_rgba(74,15,22,0.22)]", two && "mt-[120px] origin-top-right scale-[0.66] self-start justify-self-end")}>
         <div className={cn(screen, sig && "hidden")}>
           {near ? (
             <iframe
@@ -299,9 +320,10 @@ function Preview({
           </div>
         ) : null}
       </div>
+      </div>
       {sig ? (
         <a href={signature.live} target="_blank" rel="noopener" className="text-primary inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline">
-          Open this invitation <ExternalLink className="size-3.5" aria-hidden />
+          {two ? "Open the wedding invitation" : "Open this invitation"} <ExternalLink className="size-3.5" aria-hidden />
         </a>
       ) : (
         <div className="grid justify-items-center gap-2">

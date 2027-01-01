@@ -1,10 +1,10 @@
-/* Gift codes that businesses (and families) buy for couples: an order for a number of invitations of one kind, paid by
+/* Gift cards that businesses (and families) buy for couples: an order for a number of invitations of one kind, paid by
    UPI or over WhatsApp, marked paid in Admin → Gifts, which makes the codes. Each code covers one invitation: the couple
    types it at publishing (or opens /gift/<code>) and pays nothing, or only the difference for a dearer design and add-ons.
-   Buying several, or coming back for more, lowers the price. Server only. */
+   One price per card, and 25% less while the 48-hour offer runs. Server only. */
 import crypto from "node:crypto";
 import { getDb } from "@/lib/db";
-import { getSettings } from "@/lib/settings";
+import { getSettings, setSetting } from "@/lib/settings";
 import { roundAmount, type Currency } from "@/lib/money";
 import { randomPart } from "@/lib/builder/gifts";
 
@@ -80,22 +80,18 @@ function db() {
 }
 
 /* ---------- prices ---------- */
-export type Step = [from: number, percent: number];
-/** From Admin → Settings ("5 8" means 8% off from the fifth invitation), or ours. */
-export function volumeSteps(): Step[] {
-  const typed = (getSettings().business_tiers || "")
-    .split(/\r?\n/)
-    .map((l) => l.match(/(\d+)\D+(\d+)/))
-    .filter((m): m is RegExpMatchArray => !!m)
-    .map((m) => [Number(m[1]), Math.min(50, Number(m[2]))] as Step);
-  return (typed.length ? typed : ([[3, 5], [5, 8], [10, 10]] as Step[])).sort((a, b) => a[0] - b[0]);
+/** The 48-hour offer. It's a real deadline: started in Admin → Gifts, the same end for everyone, and the price goes
+    back up when it's over. Nothing restarts it by itself. */
+export const OFFER = { percent: 25, hours: 48 };
+export function giftOffer(): { percent: number; ends: number } | null {
+  const ends = Date.parse(getSettings().gift_offer_ends || "");
+  return ends > Date.now() ? { percent: OFFER.percent, ends } : null;
 }
-export const volumePercent = (count: number, steps = volumeSteps()) => steps.reduce((p, [from, percent]) => (count >= from ? percent : p), 0);
-export const orderTotal = (unit: number, qty: number, percent: number, cur: Currency) => roundAmount(unit * qty * (1 - percent / 100), cur);
+export const startGiftOffer = () => setSetting("gift_offer_ends", new Date(Date.now() + OFFER.hours * 3_600_000).toISOString());
+export const stopGiftOffer = () => setSetting("gift_offer_ends", null);
 
-/** Invitations this number has already paid for: a returning partner starts further up the steps. */
-export const boughtBefore = (phone: string) =>
-  (db().prepare("SELECT COALESCE(SUM(qty), 0) n FROM gift_orders WHERE phone = ? AND paid_at IS NOT NULL AND cancelled_at IS NULL").get(phone) as { n: number }).n;
+export const cardPrice = (unit: number, percent: number, cur: Currency) => roundAmount(unit * (1 - percent / 100), cur);
+export const orderTotal = (unit: number, qty: number, percent: number, cur: Currency) => roundAmount(cardPrice(unit, percent, cur) * qty, cur);
 
 /* ---------- orders ---------- */
 export function createOrder(o: Pick<GiftOrder, "giver" | "couple" | "contact" | "phone" | "email" | "tier" | "qty" | "percent" | "amount" | "currency"> & { team: boolean }): GiftOrder {

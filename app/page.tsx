@@ -20,7 +20,7 @@ import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Logo, RouteMap, Sprig } from "@/components/landing/art";
 import { GuestLinksDemo, RsvpDemo } from "@/components/landing/demos";
-import { EnquiryForm, EnquiryProvider, CreateButton } from "@/components/landing/enquiry";
+import { EnquiryProvider } from "@/components/landing/enquiry";
 import { whatsappHref } from "@/lib/whatsapp";
 import { PaperHero, PaperOrigin, PaperSamples } from "@/components/landing/paper";
 import { StickyCta, InlineCta } from "@/components/landing/funnel";
@@ -39,12 +39,12 @@ import { getSettings } from "@/lib/settings";
 import { Numbers, OccasionsRow, Ticks } from "@/components/landing/occasions";
 import { SiteHeader } from "@/components/site-header";
 import { ReadyDates } from "@/components/landing/ready-dates";
-import { TeamFaces } from "@/components/landing/team";
+import { WhatDrivesUs } from "@/components/landing/drives";
+import { Begin } from "@/components/landing/begin";
 import { eventNames } from "@/lib/i18n/builder";
 import { LivePreview } from "@/components/landing/live-preview";
 import { LeafLight } from "@/components/landing/leaf-light";
 import { MotionGate } from "@/components/landing/motion-gate";
-import { WhatsAppButton } from "@/components/landing/cta";
 import { AUDIENCES } from "@/lib/audiences";
 
 // The home page names itself as the canonical address (other pages set their own).
@@ -81,7 +81,7 @@ const FAQ = [
   ["How early should we start?", "As soon as your dates and venues are fixed. Message us your first function date and we'll tell you honestly what we can do in that time."],
 ];
 
-/* The three packages. Prices and extras come from Admin → Settings; nothing here is promised that isn't delivered today. */
+/* The four packages. Prices and extras come from Admin → Settings; nothing here is promised that isn't delivered today. */
 const PICKER = ["hill-station", "lotus-pond", "floral-seal", "sea-lanterns"];
 
 function packageList(st: ReturnType<typeof getSettings>, pr: ReturnType<typeof prices>, story: number, designCount: number, studioCount: number): PackageInfo[] {
@@ -138,14 +138,14 @@ function packageList(st: ReturnType<typeof getSettings>, pr: ReturnType<typeof p
       ],
       extras: [
         ["One more year live", ask(st.addon_year)],
-        ["Personal links for up to 15 special guests", ask(st.addon_links)],
+        ["Personal links for up to 50 special guests", ask(st.addon_links)],
         ["Your own web address, subject to availability", domain],
         ["Save-the-date and thank-you pages", ask(st.addon_pages)],
         ["Malayalam or bilingual wording", ask(st.addon_language)],
       ],
       missing: ["Your story in chapters", "An opening designed for you", "Bride's side and groom's side versions"],
       reassurance: "Preview within 24 hours and the finished invitation within 48 hours of receiving your details.",
-      fine: ["2 rounds of changes to the design and wording after your preview.", "Time, venue and other detail updates are free until the wedding day.", `Each extra round of changes: ${ask(st.addon_round)}.`],
+      fine: ["2 rounds of changes to the design and wording after your preview.", "Time, venue and other detail updates are free until the wedding day."],
     },
     {
       id: "signature",
@@ -164,13 +164,37 @@ function packageList(st: ReturnType<typeof getSettings>, pr: ReturnType<typeof p
       ],
       extras: [
         ["One more year live", ask(st.addon_year)],
-        ["Personal links for up to 15 special guests", ask(st.addon_links)],
+        ["Personal links for up to 50 special guests", ask(st.addon_links)],
         ["Your own web address, subject to availability", domain],
         ["Malayalam or bilingual wording", ask(st.addon_language)],
       ],
       missing: [],
       reassurance: "We agree the scope and price with you first. Preview within 24 hours and the finished invitation within 48 hours of receiving your details.",
-      fine: ["3 rounds of changes after your preview.", "The scope is agreed in writing before we start.", "Time, venue and other detail updates are free until the wedding day.", `Each extra round of changes: ${ask(st.addon_round)}.`],
+      fine: ["3 rounds of changes after your preview.", "The scope is agreed in writing before we start.", "Time, venue and other detail updates are free until the wedding day."],
+    },
+    {
+      id: "atelier",
+      name: "The Atelier",
+      label: "Two invitations, one look",
+      price: "From ₹15,999",
+      priceNote: "one-time, for both invitations; the final price follows the scope we agree",
+      description: "Two complete invitations for the same couple, for any two functions you choose: the engagement and the wedding, or the wedding and the reception. Both are drawn from scratch and share one look that belongs only to you.",
+      lead: "Everything in The Signature, for both invitations, plus:",
+      includes: [
+        "Two separate invitations, each with its own opening, link, guest list and RSVP",
+        "One look across both: colours, lettering and art made only for you, and never sold as a template",
+        "Your initials drawn as a monogram and pressed into your own wax seal",
+        "Your venues and family places drawn into the scenes",
+        "Colours matched to your outfits for each function",
+        "Personal links for up to 50 special guests, so their names greet them",
+        "Your own web address for a year, subject to availability",
+        "Malayalam or bilingual wording",
+        "Both invitations stay live for a year after your last function",
+      ],
+      extras: [],
+      missing: [],
+      reassurance: "We agree the scope, the price and both delivery dates with you before we start.",
+      fine: ["5 rounds of changes, shared between the two invitations.", "Both invitations are for the same couple.", "The scope is agreed in writing before we start.", "Time, venue and other detail updates are free until the wedding day."],
     },
   ];
 }
@@ -191,6 +215,7 @@ export default function Home() {
         { "@type": "Offer", name: "The Collection", description: "Design your own invitation website in our builder", price: String(prices().base), priceCurrency: "INR", url: `${builderUrl()}/` },
         { "@type": "Offer", name: "The Studio", description: "An invitation website designed for you by our team", price: "4999", priceCurrency: "INR" },
         { "@type": "Offer", name: "The Signature", description: "A fully custom invitation website with your story", priceCurrency: "INR", priceSpecification: { "@type": "PriceSpecification", minPrice: "8490", priceCurrency: "INR" } },
+        { "@type": "Offer", name: "The Atelier", description: "Two fully custom invitation websites for two functions, in one look made for the couple", priceCurrency: "INR", priceSpecification: { "@type": "PriceSpecification", minPrice: "15999", priceCurrency: "INR" } },
       ],
       ...reviewsFor(24),
     }),
@@ -357,10 +382,10 @@ export default function Home() {
             <div className="mx-auto max-w-[740px] text-center">
               <Badge variant="outline">Packages</Badge>
               <h2 id="pricing-h" className="heading mt-4 text-[clamp(40px,5vw,64px)] leading-[1.02] text-balance">
-                Three ways to <em className="text-clay-ink font-normal">make it yours.</em>
+                Four ways to <em className="text-clay-ink font-normal">make it yours.</em>
               </h2>
               <p className="text-muted-foreground mt-4 text-[17px]">
-                Personalise a design yourself, have our team complete one for you, or commission an invitation around your story. Every price is paid once.
+                Personalise a design yourself, have our team complete one for you, or commission one invitation, or two, around your story. Every price is paid once.
               </p>
             </div>
             <Packages
@@ -393,14 +418,9 @@ export default function Home() {
         </section>
 
         <CoupleWords />
+        <WhatDrivesUs />
         <PaperOrigin
           studio={STUDIO}
-          team={
-            <div className="mt-[clamp(44px,5vw,72px)]">
-              <h3 className="heading text-center text-[clamp(30px,3.4vw,44px)] leading-[1.05] text-[#4A0F16]">We are a team of six</h3>
-              <TeamFaces className="mt-8" jobs={["Draws the scenes", "Picks paper and colour", "Writes the words", "Finds the music", "Answers your messages", "Checks every name and date"]} />
-            </div>
-          }
           founder={
             <div className="mt-8 flex items-center gap-4 border-t border-[#EAD9CD] pt-5">
               {st.founder_photo ? (
@@ -448,39 +468,7 @@ export default function Home() {
           <Sprig className="absolute top-1/2 left-[3%] h-[266px] w-40 -translate-y-1/2 -rotate-[14deg] opacity-45 max-lg:hidden" />
           <Sprig className="absolute top-1/2 right-[3%] h-[266px] w-40 -translate-y-1/2 -scale-x-100 -rotate-[14deg] opacity-45 max-lg:hidden" />
           <div className={`${wrap} relative`}>
-            <div className="mx-auto grid max-w-[1040px] items-start gap-x-[clamp(32px,6vw,80px)] gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-              <div>
-                <h2 id="cta-h" className="heading text-[clamp(44px,5.6vw,72px)] leading-[0.98] tracking-[-0.02em]">
-                  Is your date <em className="text-clay-ink font-normal">free?</em>
-                </h2>
-                <p className="text-muted-foreground mt-4 text-[17px] leading-relaxed">Your names and WhatsApp number are enough to start. No payment, no obligation.</p>
-                <ol className="mt-7 grid gap-5">
-                  {[
-                    ["Message us", "Your names, functions, venues and a few photos."],
-                    ["We design it", "You get a private preview to open on your phone."],
-                    ["Make it yours", "Change words, photos, music or colours."],
-                    ["Send it", "Share the link on WhatsApp and watch the replies come in."],
-                  ].map(([t, d], n) => (
-                    <li key={t} className="flex gap-4">
-                      <span aria-hidden className="heading text-clay-ink w-5 flex-none text-[28px] leading-none lining-nums">{n + 1}</span>
-                      <p className="leading-relaxed">
-                        <strong className="block font-semibold">{t}</strong>
-                        <span className="text-muted-foreground text-[15px]">{d}</span>
-                      </p>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-              <div>
-                <Card className="gap-0 p-[clamp(20px,4vw,36px)]">
-                  <EnquiryForm origin="enquire-section" whatsapp={wa} compact />
-                </Card>
-                <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
-                  <WhatsAppButton href={chat} origin="enquire-section" variant="link" className="text-foreground min-h-11 p-0" />
-                  <CreateButton origin="enquire-section" variant="link" className="text-foreground min-h-11 p-0" />
-                </div>
-              </div>
-            </div>
+            <Begin whatsapp={wa} chat={chat} base={rupeesPlain(prices().base)} designs={PICKER.map((id) => ({ id, name: findDesign(id)?.name ?? id }))} designCount={designCount} />
           </div>
         </section>
       </main>

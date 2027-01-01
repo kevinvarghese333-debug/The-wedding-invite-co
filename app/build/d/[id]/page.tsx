@@ -20,7 +20,6 @@ import { STUDIO } from "@/lib/config";
 import { LANGS, type Key } from "@/lib/i18n/builder";
 import { applyCode, money } from "@/lib/money";
 import { MotionGate } from "@/components/landing/motion-gate";
-import { TeamFaces } from "@/components/landing/team";
 import { PriceBar } from "@/components/builder/price-bar";
 import { OneTap } from "@/components/builder/google";
 import { currentAccount, googleClientId } from "@/lib/accounts";
@@ -203,10 +202,8 @@ export default async function DesignPage({ params, searchParams }: Props) {
             </ol>
           </section>
 
-          <section aria-labelledby="team-h" className="border-t border-[#e2d6c8] pt-12">
-            <h2 id="team-h" className="heading text-[clamp(32px,4vw,46px)] leading-[1.05]">{t("team_h")}</h2>
-            <TeamFaces className="tm-small mt-8" jobs={([1, 2, 3, 4, 5, 6] as const).map((i) => t(`team_${i}`))} />
-            <dl className="mt-10 border-b border-[#e2d6c8]">
+          <section>
+            <dl className="border-b border-[#e2d6c8]">
               {FACTS.map(([k, kd]) => (
                 <div key={k} className="grid gap-1 border-t border-[#e2d6c8] py-5 sm:grid-cols-[1fr_1.2fr] sm:gap-6">
                   <dt className="heading text-[23px] leading-tight">{t(k)}</dt>

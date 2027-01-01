@@ -191,16 +191,17 @@ guest links, what every plan includes, what happens next, "book a free call" and
 - **Admin → Settings → Support** sets the WhatsApp/phone number, hours and email shown in the support
   section. "Book a free call" opens WhatsApp, or a booking page if you add a link (Calendly, Cal.com…).
 
-**Packages on the main site** (`#pricing`). Three cards, one open at a time, with a phone preview beside them:
+**Packages on the main site** (`#pricing`). Four cards, one open at a time, with a phone preview beside them:
 
 | Package | Price | Who makes it | Button |
 | --- | --- | --- | --- |
 | The Collection | ₹1,999 simpler designs, ₹2,999 studio designs | The couple, in the builder | Opens the chosen design's page in the builder |
 | The Studio | ₹4,999 | Our team, on one of our designs | Enquiry form "Set it up with our team", with the design noted on the lead |
-| The Signature | from ₹8,490 | Our team, around their story | Enquiry form "Start your creative brief", with a box for their story |
+| The Signature | from ₹8,490 | Our team, around their story | Enquiry form "Begin your Signature", with a box for their story |
+| The Atelier | from ₹15,999 | Our team: two invitations for two functions, in one look made for the couple | Enquiry form "Begin at The Atelier" |
 
-The Studio and The Signature stay live until a week after the last function. Their extras (one more year ₹399,
-personal links for up to 15 special guests ₹999, own web address ₹1,599, save-the-date pages, Malayalam wording)
+The Studio and The Signature stay live until a week after the last function (The Atelier: a year after). Their extras (one more year ₹399,
+personal links for up to 50 special guests ₹999, own web address ₹1,599, save-the-date pages, Malayalam wording)
 are in **Admin → Settings → Prices**. The card copy is in `app/page.tsx` (`packageList`) and the cards are in
 `components/landing/packages.tsx`. Links like `/#studio` open that package.
 
@@ -238,7 +239,7 @@ editable opening line, and a route map that shows the couple's own town.
 | Built-in music | `public/builder/music/` (regenerate with `node scripts/make-music.mjs`) |
 | Share images when there's no cover photo | `public/builder/og/<template>.jpg` |
 
-Uploaded photos and songs are stored in the same Docker volume as the database (`photos/` and `music/`).
+Uploaded photos and songs are stored in the same Docker volume as the database (`photos/`, `music/` and `voices/`).
 
 ## Updating
 

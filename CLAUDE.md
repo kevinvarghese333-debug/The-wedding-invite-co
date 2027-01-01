@@ -20,6 +20,8 @@ One Next.js app serves **two sites** from one Docker container on Kev's Hostinge
   - **The Collection**: couples make it themselves in the builder, ₹1,999 simpler designs, ₹2,999 studio designs.
   - **The Studio**: ₹4,999, our team sets up one of our designs.
   - **The Signature**: from ₹8,490, designed around the couple's story.
+  - **The Atelier**: from ₹15,999, two invitations for any two functions of the same couple, in one look made for them;
+    web address, personal links, bilingual wording, monogram seal and a year after the last function are included.
 - Our work (`/work`, shared with new couples in place of the old Notion page): cards in the `works` table, edited in
   Admin → Our work, seeded once from `SEED` in `lib/works.ts`. Each card plays the live invitation and points at its
   builder design; the heart, or 20 seconds of watching, asks if they'd like to try building it for free
@@ -56,8 +58,9 @@ One Next.js app serves **two sites** from one Docker container on Kev's Hostinge
   box a day from 16 Dec 2026 to 1 Jan 2027, opens only on its own day (Indian time), 5 to 10% off, never more than 10. They are
   not a game of chance (prize draws are regulated). Since 26 Dec 2026 no page, menu or sitemap leads there; the page itself closes
   after 1 January.
-- For business (`/business`, `lib/builder/business.ts`, Admin → Gifts): photographers, planners and friends buy gift codes; 5, 8 and
-  10% off from 3, 5 and 10 invitations (setting `business_tiers`). Codes open at `/gift/<CODE>` on the builder. Paid by UPI, or on
+- For business (`/business`, `lib/builder/business.ts`, Admin → Gifts): photographers, planners and friends buy gift cards, one
+  price per card. "25% off for 48 hours" is started in Admin → Gifts (`gift_offer_ends`): one real end time for everyone, and
+  nothing restarts it by itself (no fake countdowns). Each card's code opens at `/gift/<CODE>` on the builder. Paid by UPI, or on
   WhatsApp while no UPI ID is set.
 - Logging in is optional (`lib/accounts.ts`, `lib/google.ts`, `components/builder/login-card.tsx`): an emailed code, plus Google and
   its one-tap card once `google_client_id` is filled in Admin → Settings. An account only keeps a couple's designs together.
@@ -83,7 +86,9 @@ One Next.js app serves **two sites** from one Docker container on Kev's Hostinge
 
 ## Data
 - SQLite at `DATA_DIR/leads.db` (Docker volume `leads-data`): leads, couple words (shown as
-  "What our happily married couples say"), settings, builder sites, RSVPs. Photos in `DATA_DIR/photos`.
+  "What our happily married couples say"), settings, builder sites, RSVPs, and `kind_notes` (screenshots and voice
+  messages for "What drives us" on the home page, Admin → Couples; hidden until there is one). Photos in `DATA_DIR/photos`,
+  voice messages in `DATA_DIR/voices`.
 - Business facts (prices, add-ons, terms, stats, founders, support, UPI) are edited in **Admin → Settings**
   (`lib/settings.ts`) and appear on the site only when filled in.
 - Live sample invitations are listed in `lib/samples.ts` and linked through `/i/<slug>`.

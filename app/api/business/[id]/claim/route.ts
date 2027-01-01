@@ -9,7 +9,7 @@ import { money } from "@/lib/money";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-/* "I've paid" for an order of gift codes: the UPI transaction ID, for us to check against the bank. */
+/* "I've paid" for an order of gift cards: the UPI transaction ID, for us to check against the bank. */
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const b = (await req.json().catch(() => ({}))) as Record<string, unknown>;
@@ -22,7 +22,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   claimOrder(o.id, ref);
   const due = money(o.amount, o.currency);
   after(() =>
-    notifyStudio(`Paid by UPI? ${o.giver} · ${o.qty} gift codes · ${due}`, [`${o.contact} says they paid ${due} by UPI.`, `Transaction ID: ${ref}`, `Check your bank, then press "Mark paid": ${siteUrl()}/admin/gifts`].join("\n"))
+    notifyStudio(`Paid by UPI? ${o.giver} · ${o.qty} gift cards · ${due}`, [`${o.contact} says they paid ${due} by UPI.`, `Transaction ID: ${ref}`, `Check your bank, then press "Mark paid": ${siteUrl()}/admin/gifts`].join("\n"))
   );
   return json({ ok: true });
 }

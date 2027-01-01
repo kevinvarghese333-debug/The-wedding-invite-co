@@ -1,5 +1,5 @@
 #!/bin/bash
-# Nightly copy of everything couples and guests give us: leads, builder drafts, orders, RSVPs, photos and songs.
+# Nightly copy of everything couples and guests give us: leads, builder drafts, orders, RSVPs, photos, songs and voice messages.
 # Runs on the VPS from /etc/cron.d/wedding-invite-co-backup and keeps the newest 14 copies, readable by root only.
 # Each copy is checked before the oldest one goes, so a failed night never costs an older good copy.
 # To put one back: see "Backing up leads" in README.md.
@@ -21,7 +21,7 @@ docker exec "$APP" node -e "require('better-sqlite3')('/app/data/leads.db').back
 docker cp -q "$APP:/app/data/.nightly.db" "$TMP/leads.db"
 [ "$(sqlite3 "$TMP/leads.db" 'PRAGMA integrity_check;')" = ok ] || { echo "$STAMP FAILED: the database copy didn't pass its check"; exit 1; }
 
-docker exec "$APP" sh -c 'cd /app/data && tar -czf - $(ls -d photos music 2>/dev/null)' > "$TMP/files.tar.gz"
+docker exec "$APP" sh -c 'cd /app/data && tar -czf - $(ls -d photos music voices 2>/dev/null)' > "$TMP/files.tar.gz"
 tar -tzf "$TMP/files.tar.gz" > /dev/null
 cp /opt/wedding-invite-co/.env "$TMP/env"
 (cd "$TMP" && sha256sum leads.db files.tar.gz env > SHA256SUMS)

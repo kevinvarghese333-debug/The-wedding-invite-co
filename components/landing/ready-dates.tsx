@@ -4,8 +4,8 @@ const day = (plus: number) =>
   new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Kolkata" }).format(Date.now() + plus * 86_400_000).replace(",", "");
 
 const ROWS = [
-  ["Made by people, by hand", "Six of us draw, write and check it. Nothing goes out that we haven't opened on our own phones."],
-  ["Changes are part of it", "2 rounds of changes after your preview with The Studio, 3 with The Signature. A new time or venue is free until the wedding day."],
+  ["Made by people, by hand", "We draw, write and check every invitation ourselves. Nothing goes out that we haven't opened on our own phones."],
+  ["Changes are part of it", "2 rounds of changes after your preview with The Studio, 3 with The Signature, 5 with The Atelier. A new time or venue is free until the wedding day."],
   ["One payment, every guest", "No subscription and no price per guest. Send the link to as many people as you like."],
 ];
 
@@ -27,7 +27,7 @@ export function ReadyDates() {
             </li>
           ))}
         </ol>
-        <p className="rd-note">These are the dates for The Studio. With The Signature, they start once we&apos;ve agreed the scope.</p>
+        <p className="rd-note">These are the dates for The Studio. With The Signature and The Atelier, they start once we&apos;ve agreed the scope.</p>
       </div>
       <dl className="rd-facts">
         {ROWS.map(([k, v]) => (

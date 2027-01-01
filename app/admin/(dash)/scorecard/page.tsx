@@ -73,7 +73,7 @@ const METRICS: Metric[] = [
     question: "How many actually purchase",
     value: (w) => w.paid.total,
     show: (w) => String(w.paid.total),
-    hint: (w) => `${w.paid.builder} builder · ${w.paid.studio} Studio or Signature booked`,
+    hint: (w) => `${w.paid.builder} builder · ${w.paid.studio} made by our team`,
   },
   {
     key: "aov",
@@ -276,7 +276,7 @@ export default async function ScorecardPage({ searchParams }: { searchParams: SP
           ]}
         />
         <Funnel
-          title="Studio and Signature"
+          title="Studio, Signature and Atelier"
           note="From a visit to the main site to a booked wedding."
           steps={[
             ["Main site visitors", w.visits ? w.visits.site : null],

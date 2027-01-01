@@ -9,9 +9,9 @@ import { fmtDate } from "@/lib/format";
 import { money } from "@/lib/money";
 import { whatsappHref } from "@/lib/whatsapp";
 
-/* One order of gift codes, for whoever has its link: what to pay, then the codes. */
+/* One order of gift cards, for whoever has its link: what to pay, then the codes. */
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Your gift codes", robots: { index: false, follow: false }, referrer: "no-referrer" as const };
+export const metadata = { title: "Your gift cards", robots: { index: false, follow: false }, referrer: "no-referrer" as const };
 
 export default async function OrderPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ t?: string }> }) {
   const { id } = await params;
@@ -19,9 +19,9 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
   const o = orderFor(id, typeof t === "string" ? t : undefined);
   if (!o) notFound();
   const amount = money(o.amount, o.currency);
-  const what = `${o.qty} ${o.qty === 1 ? "gift code" : "gift codes"} · ${TIER_NAME[o.tier]}`;
+  const what = `${o.qty} ${o.qty === 1 ? "gift card" : "gift cards"} · ${TIER_NAME[o.tier]}`;
   const codes = o.paid_at ? orderCodes(o.id) : [];
-  const upi = !o.paid_at && !o.cancelled_at && o.currency === "INR" ? await upiPayment(o.amount, o.id, `Gift codes ${o.id}`) : null;
+  const upi = !o.paid_at && !o.cancelled_at && o.currency === "INR" ? await upiPayment(o.amount, o.id, `Gift cards ${o.id}`) : null;
   const message = (code: string) =>
     `Congratulations${o.couple ? `, ${o.couple}` : ""}! Your wedding invitation is a gift from ${o.giver}. Choose a design, add your details and publish it, with nothing to pay.\n\nOpen your gift: ${builderUrl()}/gift/${code}`;
   return (
@@ -30,7 +30,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
       <main className="bz-page">
         <p className="bz-kicker">Order {o.id.toUpperCase()}</p>
         <h1 className="heading">
-          {o.cancelled_at ? "This order was cancelled." : o.paid_at ? (o.qty === 1 ? "Your gift code is ready." : "Your gift codes are ready.") : `Thank you, ${o.contact}.`}
+          {o.cancelled_at ? "This order was cancelled." : o.paid_at ? (o.qty === 1 ? "Your gift card is ready." : "Your gift cards are ready.") : `Thank you, ${o.contact}.`}
         </h1>
         <dl className="bz-sum">
           <div>
@@ -57,7 +57,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
         </dl>
         {o.cancelled_at ? (
           <p className="bz-note">
-            Is that a mistake? <a href={whatsappHref(publicWhatsApp(), `Hi! My order ${o.id.toUpperCase()} for gift codes says it was cancelled.`)} target="_blank" rel="noopener">Message us on WhatsApp</a>.
+            Is that a mistake? <a href={whatsappHref(publicWhatsApp(), `Hi! My order ${o.id.toUpperCase()} for gift cards says it was cancelled.`)} target="_blank" rel="noopener">Message us on WhatsApp</a>.
           </p>
         ) : o.paid_at ? (
           <>

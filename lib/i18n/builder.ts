@@ -120,14 +120,6 @@ const S = {
   num_guests: ["Guests delighted", "Begeisterte Gäste", "Invitados encantados", "Invités conquis", "Convidados encantados", "Ospiti conquistati", "खुश मेहमान", "സന്തോഷിച്ച അതിഥികൾ"],
   q7: ["Do I pay for each guest?", "Zahle ich pro Gast?", "¿Pago por cada invitado?", "Dois-je payer par invité ?", "Pago por convidado?", "Pago per ogni ospite?", "क्या हर मेहमान के पैसे देने होंगे?", "ഓരോ അതിഥിക്കും പണമടയ്ക്കണോ?"],
   a7: ["No. One price covers every guest, however long your list is.", "Nein. Ein Preis gilt für alle Gäste, egal wie lang deine Liste ist.", "No. Un solo precio cubre a todos tus invitados, por larga que sea la lista.", "Non. Un seul prix couvre tous vos invités, quelle que soit la longueur de la liste.", "Não. Um preço só cobre todos os convidados, por maior que seja a lista.", "No. Un solo prezzo vale per tutti gli ospiti, per quanto lunga sia la lista.", "नहीं। लिस्ट कितनी भी लंबी हो, एक ही कीमत में सारे मेहमान।", "വേണ്ട. ലിസ്റ്റ് എത്ര നീണ്ടാലും എല്ലാ അതിഥികൾക്കും കൂടി ഒരേയൊരു വില."],
-  team_label: ["Who makes it", "Wer dahintersteckt", "Quién lo hace", "Qui est derrière", "Quem faz", "Chi c'è dietro", "इसे कौन बनाता है", "ഇതൊരുക്കുന്നവർ"],
-  team_h: ["We are a team of six.", "Wir sind ein Team von sechs.", "Somos un equipo de seis.", "Nous sommes une équipe de six.", "Somos uma equipe de seis.", "Siamo una squadra di sei.", "हम छह लोगों की टीम हैं।", "ഞങ്ങൾ ആറുപേരുടെ ടീമാണ്."],
-  team_1: ["Draws the scenes", "Zeichnet die Szenen", "Dibuja las escenas", "Dessine les scènes", "Desenha as cenas", "Disegna le scene", "दृश्य बनाता है", "ചിത്രങ്ങൾ വരയ്ക്കുന്നു"],
-  team_2: ["Picks paper and colour", "Wählt Papier und Farbe", "Elige papel y color", "Choisit papier et couleurs", "Escolhe papel e cor", "Sceglie carta e colori", "काग़ज़ और रंग चुनता है", "നിറവും കടലാസും തിരഞ്ഞെടുക്കുന്നു"],
-  team_3: ["Writes the words", "Schreibt die Texte", "Escribe los textos", "Écrit les textes", "Escreve os textos", "Scrive i testi", "शब्द लिखता है", "വരികൾ എഴുതുന്നു"],
-  team_4: ["Finds the music", "Findet die Musik", "Encuentra la música", "Trouve la musique", "Encontra a música", "Trova la musica", "संगीत ढूँढता है", "സംഗീതം കണ്ടെത്തുന്നു"],
-  team_5: ["Answers your messages", "Beantwortet deine Nachrichten", "Responde tus mensajes", "Répond à vos messages", "Responde suas mensagens", "Risponde ai tuoi messaggi", "आपके मैसेज का जवाब देता है", "സന്ദേശങ്ങൾക്ക് മറുപടി തരുന്നു"],
-  team_6: ["Checks every name and date", "Prüft jeden Namen und jedes Datum", "Revisa cada nombre y fecha", "Vérifie chaque nom et chaque date", "Confere cada nome e data", "Controlla ogni nome e data", "हर नाम और तारीख़ जाँचता है", "ഓരോ പേരും തീയതിയും പരിശോധിക്കുന്നു"],
 
   /* ---------- gift boxes (the gifts page itself is in English) and business ---------- */
   nav_business: ["For business", "Für Unternehmen", "Para empresas", "Pour les pros", "Para empresas", "Per le aziende", "बिज़नेस के लिए", "ബിസിനസുകൾക്ക്"],
@@ -279,6 +271,7 @@ export const OCCASION_NAMES: Record<string, Row> = {
 /** The occasions that scroll under the hero, in this order. */
 const EVENTS: readonly Row[] = [
   ["Engagements", "Verlobungen", "Compromisos", "Fiançailles", "Noivados", "Fidanzamenti", "सगाई", "വിവാഹനിശ്ചയം"],
+  ["Corporate events", "Firmenfeiern", "Eventos de empresa", "Événements d'entreprise", "Eventos corporativos", "Eventi aziendali", "कॉर्पोरेट इवेंट", "കോർപ്പറേറ്റ് ഇവന്റുകൾ"],
   ["Birthdays", "Geburtstage", "Cumpleaños", "Anniversaires", "Aniversários", "Compleanni", "जन्मदिन", "പിറന്നാൾ"],
   ["Housewarmings", "Einweihungen", "Inauguraciones de casa", "Pendaisons de crémaillère", "Inaugurações de casa", "Inaugurazioni di casa", "गृह प्रवेश", "ഗൃഹപ്രവേശം"],
   ["House parties", "Hauspartys", "Fiestas en casa", "Fêtes à la maison", "Festas em casa", "Feste in casa", "हाउस पार्टी", "ഹൗസ് പാർട്ടി"],

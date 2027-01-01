@@ -2,8 +2,8 @@
 import { getDb } from "@/lib/db";
 
 export const SETTING_FIELDS = [
-  { key: "addon_domain", label: "Add-on price: your own web address (The Studio and The Signature)", type: "text", help: "Subject to availability. Empty means ₹1,599." },
-  { key: "addon_links", label: "Add-on price: personal links for up to 15 special guests (The Studio and The Signature)", type: "text", help: "Empty means ₹999." },
+  { key: "addon_domain", label: "Add-on price: your own web address (The Studio and The Signature)", type: "text", help: "Subject to availability. Empty means ₹1,599. Included in The Atelier." },
+  { key: "addon_links", label: "Add-on price: personal links for up to 50 special guests (The Studio and The Signature)", type: "text", help: "Empty means ₹999. Included in The Atelier." },
   { key: "addon_language", label: "Add-on price: Malayalam or bilingual wording", type: "text" },
   { key: "addon_pages", label: "Add-on price: save-the-date and thank-you pages (The Studio)", type: "text" },
   { key: "bundle_price", label: "Third package: invitation + printed QR cards, price", type: "text", help: "For example from ₹7,499. Fill this to show a third package card." },
@@ -36,8 +36,7 @@ export const SETTING_FIELDS = [
   { key: "first_offer", label: "Builder: 10% off for first-timers", type: "toggle", help: "Shows a bar offering 10% off. Couples get a code after giving their names, WhatsApp number and email, and you get them as a lead." },
   { key: "gift_boxes", label: "Gift boxes: one a day until 1 January 2027", type: "toggle", help: "The gift box page at build.theweddinginviteco.xyz/gifts. No page or menu links to it any more. It closes on its own after 1 January." },
   { key: "gift_days", label: "Gift boxes: what's inside each day", type: "textarea", help: "One line per day you want to change, the date and the percentage, for example: 2026-12-24 10. Never more than 10. Days you leave out keep ours, from 5 to 10 (the full list is in Gifts). Changing today's box doesn't change codes people already opened." },
-  { key: "business_tiers", label: "For business: discount when they buy several invitations", type: "textarea", help: "One line per step: how many invitations, then the percentage off. Earlier orders from the same WhatsApp number count too. Empty means: 3 5, 5 8, 10 10 (5% from three invitations, 8% from five, 10% from ten)." },
-  { key: "addon_round", label: "Add-on price: an extra round of changes (The Studio and The Signature)", type: "text", help: "After the rounds included: 2 with The Studio, 3 with The Signature. Empty means ₹999." },
+  { key: "addon_round", label: "Add-on price: an extra round of changes (The Studio and The Signature)", type: "text", help: "Not shown on the site any more, kept for your reference. It applies after the rounds included: 2 with The Studio, 3 with The Signature, 5 with The Atelier." },
   { key: "addon_year", label: "Add-on price: one more year live (The Studio and The Signature)", type: "text", help: "These stay live until a week after the couple's last function. Empty means ₹399." },
   { key: "call_link", label: "Link for “Book a free call”", type: "url", help: "A Calendly or Google Calendar booking link. Empty opens WhatsApp with a message asking for a call." },
   { key: "upi_id", label: "UPI ID for builder payments", type: "text", help: "For example yourname@okbank. Couples see a QR code with the amount filled in, then tell us their transaction ID. Only used while Razorpay keys aren't set." },
@@ -51,7 +50,7 @@ export const SETTING_FIELDS = [
   { key: "wa_reply_hello", label: "WhatsApp answer to any other first message", type: "textarea", help: "Sent once a week at most to the same person. {name}, {studio} and {link} (all our designs) work here. Empty means our usual words." },
 ] as const;
 
-export type SettingKey = (typeof SETTING_FIELDS)[number]["key"] | "addon_b_build" | "addon_chapters" | "offer_ends" | "founder_photo" | "seed_keerthy" | "seed_keerthy2" | "seed_twelve" | "seed_works" | "seed_works2";
+export type SettingKey = (typeof SETTING_FIELDS)[number]["key"] | "gift_offer_ends" | "addon_b_build" | "addon_chapters" | "offer_ends" | "founder_photo" | "seed_keerthy" | "seed_keerthy2" | "seed_twelve" | "seed_works" | "seed_works2";
 export type Settings = Partial<Record<SettingKey, string>>;
 
 const DEFAULTS: Settings = {

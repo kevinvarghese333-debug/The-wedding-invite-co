@@ -19,7 +19,6 @@ import { MotionGate } from "@/components/landing/motion-gate";
 import { Numbers, OccasionsRow, Ticks } from "@/components/landing/occasions";
 import { CoupleWords } from "@/components/landing/couple-words";
 import { ReviewLine } from "@/components/landing/review-line";
-import { TeamFaces } from "@/components/landing/team";
 import { searchConsoleCode } from "@/lib/google-analytics";
 import { JsonLd, graph, orgNode, orgRef, reviewsFor, websiteNode } from "@/lib/schema";
 import { getSettings } from "@/lib/settings";
@@ -324,19 +323,6 @@ export default async function BuilderHome({ searchParams }: { searchParams: Prom
                 </AccordionItem>
               ))}
             </Accordion>
-          </div>
-        </section>
-
-        {/* ---------- the team ---------- */}
-        <section aria-labelledby="team-h" className="border-y border-[#e9dfd3] bg-white/60 py-[clamp(56px,7vw,104px)]">
-          <div className={wrap}>
-            <div className="mx-auto max-w-2xl text-center">
-              <p className="at-label">{t("team_label")}</p>
-              <h2 id="team-h" className="heading mt-3 text-[clamp(34px,4.4vw,54px)] leading-[1.04]">
-                {t("team_h")}
-              </h2>
-            </div>
-            <TeamFaces className="mt-12" jobs={([1, 2, 3, 4, 5, 6] as const).map((i) => t(`team_${i}`))} />
           </div>
         </section>
 

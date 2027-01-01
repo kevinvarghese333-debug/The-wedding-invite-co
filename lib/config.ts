@@ -12,6 +12,7 @@ export function publicWhatsApp() {
 export const PACKAGES = {
   classic: { label: "The Studio", price: "₹4,999" },
   story: { label: "The Signature", price: "From ₹8,490" },
+  atelier: { label: "The Atelier", price: "From ₹15,999" },
   diy: { label: "Do-it-yourself (builder)", price: "" },
   unsure: { label: "Not sure yet", price: "" },
 } as const;

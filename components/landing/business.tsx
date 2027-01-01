@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useRouter } from "next/navigation";
 import { ArrowRight, Check, Copy, Loader2, MessageCircle, Minus, Plus, Smartphone } from "lucide-react";
 import { GiftBox } from "@/components/builder/gift-box";
 import { money, roundAmount, type Currency } from "@/lib/money";
@@ -10,7 +11,7 @@ type Tier = keyof Tiers;
 const EXAMPLE = "YOURSHOP-7K4M9Q";
 
 /* ---------- how it works: four steps, and a phone beside them that shows each one ---------- */
-export function BusinessSteps({ steps, unit, five, zero, off }: { steps: [string, string][]; unit: string; five: string; zero: string; off: number }) {
+export function BusinessSteps({ steps, unit, price, zero, off }: { steps: [string, string][]; unit: string; price: string; zero: string; off: number }) {
   const [on, setOn] = React.useState(0);
   const list = React.useRef<HTMLOListElement>(null);
   React.useEffect(() => {
@@ -24,16 +25,16 @@ export function BusinessSteps({ steps, unit, five, zero, off }: { steps: [string
   }, []);
   const screens = [
     <div key="a" className="bz-s">
-      <p className="bz-s-label">For business</p>
+      <p className="bz-s-label">Gift card</p>
       <p className="heading bz-s-h">Your order</p>
-      <p className="bz-s-row"><span>Studio designs</span><b>5</b></p>
-      <p className="bz-s-row"><span>{off ? `${off}% off` : "Total"}</span><b>{five}</b></p>
+      <p className="bz-s-row"><span>Studio design</span><b>1</b></p>
+      <p className="bz-s-row"><span>{off ? `${off}% off` : "Total"}</span><b>{price}</b></p>
       <p className="bz-s-row"><span>Your name</span><b>Your Shop</b></p>
       <span className="bz-s-btn">Place my order</span>
     </div>,
     <div key="b" className="bz-s">
       <p className="bz-s-label">Paid</p>
-      <p className="heading bz-s-h">Your codes are ready</p>
+      <p className="heading bz-s-h">Your gift card is ready</p>
       <p className="bz-s-code">{EXAMPLE} <Copy aria-hidden /></p>
       <p className="bz-s-msg">Congratulations from all of us at Your Shop! Your wedding invitation is our gift to you. Open it here:<br /><u>build.theweddinginviteco.xyz/gift/{EXAMPLE}</u></p>
       <span className="bz-s-btn bz-s-wa"><MessageCircle aria-hidden /> Send on WhatsApp</span>
@@ -50,7 +51,7 @@ export function BusinessSteps({ steps, unit, five, zero, off }: { steps: [string
       <p className="heading bz-s-h">Ready to send</p>
       <p className="bz-s-row"><span>Studio design</span><b>{unit}</b></p>
       <p className="bz-s-row"><span>Gift from Your Shop</span><b>-{unit}</b></p>
-      <p className="bz-s-row bz-s-total"><span>You pay</span><b className="heading">{money(0, "INR").replace(/^\D+/, unit.replace(/[\d.,\s ]+/g, ""))}</b></p>
+      <p className="bz-s-row bz-s-total"><span>You pay</span><b className="heading">{zero}</b></p>
       <span className="bz-s-btn">Publish, nothing to pay</span>
     </div>,
   ];
@@ -112,28 +113,58 @@ export function BusinessBox() {
 /* ---------- prices and the order form ---------- */
 const NAMES: Record<Tier, string> = { simple: "Simple design", studio: "Studio design" };
 
-export function BusinessOrder({ unit, cur, steps, counts, max, whatsapp }: { unit: Tiers; cur: Currency; steps: [number, number][]; counts: Tiers; max: number; whatsapp: string }) {
+/** Counts down to the offer's real end. `left` comes from the server, so a phone with the wrong time still shows it right. */
+export function OfferClock({ left, until, className = "" }: { left: number; until: string; className?: string }) {
+  const [ms, setMs] = React.useState(left);
+  const router = useRouter();
+  React.useEffect(() => {
+    const from = Date.now();
+    const id = setInterval(() => {
+      const now = left - (Date.now() - from);
+      setMs(Math.max(0, now));
+      if (now < -1500) {
+        clearInterval(id);
+        router.refresh(); // back to the usual price, keeping what they typed in the form
+      }
+    }, 1000);
+    return () => clearInterval(id);
+  }, [left, router]);
+  const s = Math.floor(ms / 1000);
+  return (
+    <div className={`bz-clock ${className}`}>
+      <p className="bz-clock-t" aria-hidden>
+        {[[Math.floor(s / 3600), "hours"], [Math.floor(s / 60) % 60, "min"], [s % 60, "sec"]].map(([n, l]) => (
+          <span key={l}><b className="heading" suppressHydrationWarning>{String(n).padStart(2, "0")}</b>{l}</span>
+        ))}
+      </p>
+      <p className="bz-clock-n">Limited offer. It ends {until}.</p>
+    </div>
+  );
+}
+
+export function BusinessOrder({ unit, cur, off, clock, counts, max, whatsapp }: { unit: Tiers; cur: Currency; off: number; clock: { left: number; until: string } | null; counts: Tiers; max: number; whatsapp: string }) {
   const [tier, setTier] = React.useState<Tier>("studio");
-  const [qty, setQty] = React.useState("5");
+  const [qty, setQty] = React.useState("1");
   const [f, setF] = React.useState({ giver: "", contact: "", couple: "", phone: "", email: "", website: "" });
   const [errors, setErrors] = React.useState<Record<string, string>>({});
   const [error, setError] = React.useState("");
   const [busy, setBusy] = React.useState(false);
+  const [ended, setEnded] = React.useState(false);
+  const percent = ended ? 0 : off;
   const n = Math.min(max, Math.max(1, Math.floor(Number(qty)) || 1));
-  const rows: [number, number][] = [[1, 0], ...steps.filter(([from]) => from > 1)];
-  const at = rows.reduce((k, [from], i) => (n >= from ? i : k), 0);
-  const each = (t: Tier, p: number) => money(roundAmount(unit[t] * (1 - p / 100), cur), cur);
-  const total = roundAmount(unit[tier] * n * (1 - rows[at][1] / 100), cur);
+  const each = (t: Tier) => roundAmount(unit[t] * (1 - percent / 100), cur);
+  const total = roundAmount(each(tier) * n, cur);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setBusy(true);
     setErrors({});
     setError("");
-    const r = await fetch("/api/business", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...f, tier, qty: n, currency: cur }) }).catch(() => null);
+    const r = await fetch("/api/business", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...f, tier, qty: n, currency: cur, total }) }).catch(() => null);
     const j = r ? await r.json().catch(() => ({})) : {};
     if (j.ok) return void (window.location.href = j.url);
     setBusy(false);
+    if (j.ended) setEnded(true);
     setErrors(j.errors || {});
     setError(j.error || (j.errors ? "Please check the highlighted fields." : "Something went wrong. Please try again."));
   };
@@ -147,24 +178,25 @@ export function BusinessOrder({ unit, cur, steps, counts, max, whatsapp }: { uni
   return (
     <div className="bz-order">
       <div className="bz-prices">
+        {clock && percent ? <OfferClock {...clock} /> : null}
         <table>
           <thead>
-            <tr><th scope="col">Invitations</th><th scope="col">Simple</th><th scope="col">Studio</th></tr>
+            <tr><th scope="col">One gift card</th><th scope="col">Price</th></tr>
           </thead>
           <tbody>
-            {rows.map(([from, p], i) => (
-              <tr key={from} data-on={i === at || undefined}>
-                <th scope="row">
-                  {i === rows.length - 1 ? `${from} or more` : rows[i + 1][0] - 1 > from ? `${from} to ${rows[i + 1][0] - 1}` : from}
-                  {p ? <span>{p}% off</span> : null}
-                </th>
-                <td>{each("simple", p)}</td>
-                <td>{each("studio", p)}</td>
+            {(["simple", "studio"] as const).map((t) => (
+              <tr key={t} data-on={tier === t || undefined}>
+                <th scope="row">{NAMES[t]}<span>{t === "simple" ? `Any of our ${counts.simple} simpler designs` : `Any of all ${counts.simple + counts.studio} designs`}</span></th>
+                <td>
+                  {percent ? <s><span className="sr-only">Usual price </span>{money(unit[t], cur)}</s> : null}
+                  {percent ? <span className="sr-only"> Now </span> : null}
+                  {money(each(t), cur)}
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
-        <p>The price is for one invitation. Your earlier orders count too, so coming back costs less than starting again.</p>
+        <p>{percent ? "The same price for every card, whether you buy one or fifty. When the offer ends, the usual price comes back." : "One card covers one invitation, for one couple."}</p>
       </div>
       <form onSubmit={submit} noValidate>
         <fieldset className="bz-tiers">
@@ -193,8 +225,8 @@ export function BusinessOrder({ unit, cur, steps, counts, max, whatsapp }: { uni
         {n === 1 ? field("couple", "The couple's names (optional)", { placeholder: "Anna & Arjun", maxLength: 80, autoComplete: "off" }) : null}
         <input className="sr-only" tabIndex={-1} autoComplete="off" aria-hidden name="website" value={f.website} onChange={(e) => setF({ ...f, website: e.target.value })} />
         <p className="bz-total">
-          <span>{n} × {NAMES[tier].toLowerCase()}{rows[at][1] ? `, ${rows[at][1]}% off` : ""}</span>
-          <b className="heading">{money(total, cur)}</b>
+          <span>{n} × {NAMES[tier].toLowerCase()}{percent ? `, ${percent}% off` : ""}</span>
+          <b className="heading">{percent ? <s>{money(roundAmount(unit[tier] * n, cur), cur)}</s> : null}{money(total, cur)}</b>
         </p>
         {error ? <p role="alert" className="bz-e">{error}</p> : null}
         <button type="submit" className="bz-go" disabled={busy}>
@@ -242,7 +274,7 @@ export function PayOrder({ mail, id, token, amount, upi, claimed, whatsapp }: { 
     if (j.paid) return window.location.reload();
     setSent(ref.trim());
   };
-  const then = `your codes appear on this page${mail ? " and we email them to you" : ", so keep its link"}.`;
+  const then = `your gift cards appear on this page${mail ? " and we email them to you" : ", so keep its link"}.`;
   if (sent)
     return (
       <div className="bz-pay">

@@ -4,16 +4,16 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { cancelOrderAction, payOrderAction } from "@/app/admin/gift-actions";
+import { cancelOrderAction, giftOfferAction, payOrderAction } from "@/app/admin/gift-actions";
 import { CopyText } from "@/components/landing/business";
-import { TIER_NAME, listOrders, orderCodes, type GiftOrder } from "@/lib/builder/business";
+import { OFFER, TIER_NAME, giftOffer, listOrders, orderCodes, type GiftOrder } from "@/lib/builder/business";
 import { giftSeason, giftStats } from "@/lib/builder/gifts";
 import { siteUrl } from "@/lib/config";
 import { fmtDate, fmtPhone, rupees } from "@/lib/format";
 import { INR_PER, money } from "@/lib/money";
 import { whatsappHref } from "@/lib/whatsapp";
 
-/* Gifts: orders for gift codes from /business, and how often each gift box was opened. */
+/* Gifts: orders for gift cards from /business, and how often each gift box was opened. */
 export default async function GiftsAdmin({ searchParams }: { searchParams: Promise<{ saved?: string; error?: string }> }) {
   const sp = await searchParams;
   const orders = listOrders();
@@ -24,32 +24,47 @@ export default async function GiftsAdmin({ searchParams }: { searchParams: Promi
   const season = giftSeason();
   const opened = boxes.reduce((n, b) => n + b.opened, 0);
   const used = boxes.reduce((n, b) => n + b.used, 0);
+  const offer = giftOffer();
   const waiting = real.filter((o) => !o.paid_at);
   return (
     <div className="grid gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="heading text-4xl">Gifts</h1>
-          <p className="text-muted-foreground mt-1 text-sm">Gift codes bought by businesses and families, and the daily gift boxes.</p>
+          <p className="text-muted-foreground mt-1 text-sm">Gift cards bought by businesses and families, and the daily gift boxes.</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" asChild>
             <a href="/business" target="_blank" rel="noopener">
-              <ExternalLink /> Business page
+              <ExternalLink /> Gift card page
             </a>
           </Button>
           <Button variant="outline" asChild>
-            <Link href="/admin/settings">Discounts and dates</Link>
+            <Link href="/admin/settings">Gift box settings</Link>
           </Button>
         </div>
       </div>
       {sp.saved ? <Card className="px-5 py-4 text-sm" role="status">{sp.saved}</Card> : null}
       {sp.error ? <Card className="text-destructive px-5 py-4 text-sm" role="alert">{sp.error}</Card> : null}
+      <Card className="flex-row flex-wrap items-center justify-between gap-4 p-5">
+        <div className="max-w-xl">
+          <h2 className="text-base font-semibold">{OFFER.percent}% off for {OFFER.hours} hours</h2>
+          <p className="text-muted-foreground mt-1 text-sm">
+            {offer
+              ? `On now, until ${new Date(offer.ends).toLocaleString("en-GB", { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" })}. Everyone sees the same countdown, and the usual price comes back by itself.`
+              : "Off. Starting it shows the lower price and a countdown on the gift card page. Leave some weeks between offers, so the deadline stays true."}
+          </p>
+        </div>
+        <form action={giftOfferAction}>
+          <input type="hidden" name="do" value={offer ? "stop" : "start"} />
+          <Button type="submit" variant={offer ? "outline" : "default"}>{offer ? "End it now" : "Start the offer"}</Button>
+        </form>
+      </Card>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[
           [<Wallet key="a" />, "Waiting for payment", waiting.length, waiting.some((o) => o.claim_ref) ? `${waiting.filter((o) => o.claim_ref).length} say they've paid` : ""],
-          [<IndianRupee key="b" />, "Gift code sales", rupees(Math.round(paid.reduce((n, o) => n + o.amount * INR_PER[o.currency], 0))), "Other currencies converted"],
-          [<Ticket key="c" />, "Codes sold", codes.length, `${codes.filter((c) => c.used_at).length} used so far`],
+          [<IndianRupee key="b" />, "Gift card sales", rupees(Math.round(paid.reduce((n, o) => n + o.amount * INR_PER[o.currency], 0))), "Other currencies converted"],
+          [<Ticket key="c" />, "Cards sold", codes.length, `${codes.filter((c) => c.used_at).length} used so far`],
           [<Gift key="d" />, "Gift boxes opened", opened, `${used} used to publish`],
         ].map(([icon, label, value, hint]) => (
           <Card key={String(label)} className="gap-0 p-4 sm:p-5">
@@ -64,9 +79,9 @@ export default async function GiftsAdmin({ searchParams }: { searchParams: Promi
       </div>
 
       <Card className="gap-0 py-0">
-        <h2 className="border-b px-5 py-4 text-base font-semibold">Orders for gift codes</h2>
+        <h2 className="border-b px-5 py-4 text-base font-semibold">Orders for gift cards</h2>
         {orders.length === 0 ? (
-          <p className="text-muted-foreground px-6 py-14 text-center text-sm">No orders yet. They come in from the For business page, and you get an alert for each one.</p>
+          <p className="text-muted-foreground px-6 py-14 text-center text-sm">No orders yet. They come in from the gift card page, and you get an alert for each one.</p>
         ) : (
           <ul className="divide-y">
             {orders.map((o) => (
@@ -153,7 +168,7 @@ function Order({ o }: { o: GiftOrder }) {
         ) : null}
         <CopyText text={link} label="Copy order link" />
         <Button variant="outline" size="sm" asChild>
-          <a href={whatsappHref(o.phone, `Hi ${o.contact}! Here is your order for ${o.qty} gift ${o.qty === 1 ? "code" : "codes"}: ${link}`)} target="_blank" rel="noopener">WhatsApp</a>
+          <a href={whatsappHref(o.phone, `Hi ${o.contact}! Here is your order for ${o.qty} gift ${o.qty === 1 ? "card" : "cards"}: ${link}`)} target="_blank" rel="noopener">WhatsApp</a>
         </Button>
         {!o.cancelled_at ? (
           <details className="text-sm">

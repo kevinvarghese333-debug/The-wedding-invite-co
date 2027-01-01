@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 const GROUPS: [string, string[]][] = [
   ["Support (shown in the builder)", ["support_phone", "support_hours", "support_email", "call_link"]],
   ["Builder payments", ["builder_price", "builder_price_story", "builder_price_was", "addon_b_links", "addon_b_domain", "addon_b_year", "addon_b_language", "addon_b_colours", "addon_b_seal", "addon_b_custom", "addon_b_custom_simple", "intl_prices", "first_offer", "upi_id", "upi_name"]],
-  ["Gift boxes and gift codes", ["gift_boxes", "gift_days", "business_tiers"]],
+  ["Gift boxes", ["gift_boxes", "gift_days"]],
   ["Logging in", ["google_client_id"]],
   ["Google Analytics and Search Console", ["ga_id", "google_site_verification"]],
   ["Prices", ["addon_year", "addon_round", "addon_links", "addon_domain", "addon_language", "addon_pages", "bundle_price", "bundle_note"]],

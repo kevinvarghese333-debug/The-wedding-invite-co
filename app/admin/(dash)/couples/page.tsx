@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -87,6 +88,14 @@ export default async function CouplesPage({ searchParams }: { searchParams: Prom
           <Badge variant="outline">{counts.hidden} hidden</Badge>
         </p>
       </div>
+
+      <Card className="flex-row flex-wrap items-center justify-between gap-3 p-5">
+        <div>
+          <h2 className="text-lg font-semibold">Screenshots and voice messages</h2>
+          <p className="text-muted-foreground text-sm">They show in the &ldquo;What drives us&rdquo; section of the home page.</p>
+        </div>
+        <Button asChild variant="outline"><Link href="/admin/notes">Add or change them</Link></Button>
+      </Card>
 
       {sp.error ? <p className="bg-destructive/10 text-destructive rounded-lg px-4 py-3 text-sm">{sp.error}</p> : null}
       {sp.added ? <p className="rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-800">Added.</p> : null}

@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { clean, cleanPhone, emailOk, json } from "@/lib/builder/api";
 import { clientIp, priceRow } from "@/lib/builder/server";
 import { currencyFrom, getCurrency } from "@/lib/builder/locale";
-import { MAX_CODES, TIER_NAME, boughtBefore, createOrder, isTier, orderTotal, setOrderLead, volumePercent } from "@/lib/builder/business";
+import { MAX_CODES, TIER_NAME, createOrder, giftOffer, isTier, orderTotal, setOrderLead } from "@/lib/builder/business";
 import { createLead } from "@/lib/db";
 import { notifyNewLead, sendMailTo, simpleEmail } from "@/lib/notify";
 import { rateLimited } from "@/lib/auth";
@@ -14,7 +14,7 @@ import { TEAM_COOKIE } from "@/lib/analytics";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-/* An order for gift codes from /business. Prices are worked out here, never taken from the form.
+/* An order for gift cards from /business. Prices are worked out here, never taken from the form.
    They pay on the order's own page; "Mark paid" in Admin → Gifts makes the codes. */
 export async function POST(req: Request) {
   const ip = clientIp(req);
@@ -38,11 +38,13 @@ export async function POST(req: Request) {
 
   const cur = currencyFrom(b.currency, await getCurrency());
   const row = priceRow(cur);
-  const percent = volumePercent(boughtBefore(phone) + qty);
+  const percent = giftOffer()?.percent ?? 0;
   const amount = orderTotal(b.tier === "studio" ? row.story : row.simple, qty, percent, cur);
+  // The offer ended while they were filling in the form: say so, rather than charge more than the page showed.
+  if (Number(b.total) > 0 && amount > Number(b.total)) return json({ ok: false, ended: true, error: `The offer has just ended, so this order is now ${money(amount, cur)}. Press the button again to go ahead.` }, 409);
   const o = createOrder({ giver, contact, couple: couple || null, phone, email, tier: b.tier, qty, percent, amount, currency: cur, team: (await cookies()).get(TEAM_COOKIE)?.value === "1" });
   const url = `/business/order/${o.id}?t=${o.token}`;
-  const what = `${qty} gift ${qty === 1 ? "code" : "codes"} · ${TIER_NAME[b.tier]} · ${money(amount, cur)}`;
+  const what = `${qty} gift ${qty === 1 ? "card" : "cards"} · ${TIER_NAME[b.tier]} · ${money(amount, cur)}`;
   const lead = createLead({
     name: giver === contact ? contact : `${contact} (${giver})`,
     phone,
@@ -59,7 +61,7 @@ export async function POST(req: Request) {
     await notifyNewLead(lead);
     await sendMailTo(
       email,
-      `Your gift codes: ${what}`,
+      `Your order: ${what}`,
       [`Thank you, ${contact}! Your order: ${what}.`, "", "Pay here, and find your codes here once the payment has reached us:", siteUrl() + url, "", STUDIO].join("\n"),
       simpleEmail("Thank you for your order", [`Your order: ${what}.`, "You can pay on this page. Once the payment has reached us, your codes appear there and we email them to you."], { href: siteUrl() + url, label: "Open my order" })
     );

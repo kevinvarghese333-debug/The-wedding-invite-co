@@ -12,9 +12,9 @@ import { cn } from "@/lib/utils";
 import { whatsappHref } from "@/lib/whatsapp";
 import { track } from "@/lib/track";
 
-type Pkg = "classic" | "story" | "unsure";
-/* preview: the general contact form (couples who want a preview first are sent to the builder). setup: The Studio, for a chosen design. brief: The Signature's creative brief. */
-export type EnquiryVariant = "preview" | "setup" | "brief";
+type Pkg = "classic" | "story" | "atelier" | "unsure";
+/* preview: the general contact form (couples who want a preview first are sent to the builder). setup: The Studio, for a chosen design. brief: The Signature. atelier: The Atelier (two invitations). Both ask for a few lines about the couple. */
+export type EnquiryVariant = "preview" | "setup" | "brief" | "atelier";
 type Opts = { variant?: EnquiryVariant; design?: string };
 type Ctx = { open: (pkg?: Pkg, origin?: string, opts?: Opts) => void; whatsapp: string; builder: string };
 
@@ -24,7 +24,8 @@ const HEAD: Record<EnquiryVariant, (design?: string) => [string, string]> = {
     "Set it up with our team",
     `Your names and WhatsApp number are enough to start. We reply with a private preview${design ? ` of ${design}` : ""} with your details. No payment, no obligation.`,
   ],
-  brief: () => ["Start your creative brief", "Tell us a little about the two of you. We reply on WhatsApp with ideas and a first preview. No payment, no obligation."],
+  brief: () => ["Begin your Signature", "Tell us a little about the two of you. We reply on WhatsApp with ideas and a first preview. No payment, no obligation."],
+  atelier: () => ["Begin at The Atelier", "Tell us a little about the two of you and the two functions. We reply on WhatsApp, and plan both invitations with you before anything is paid."],
 };
 const EnquiryContext = React.createContext<Ctx>({ open: () => {}, whatsapp: "", builder: "" });
 export const useEnquiry = () => React.useContext(EnquiryContext);
@@ -90,6 +91,7 @@ export function EnquiryForm({
   compact = false,
   variant = "preview",
   design,
+  submitLabel,
 }: {
   defaultPackage?: Pkg;
   origin?: string;
@@ -98,7 +100,9 @@ export function EnquiryForm({
   variant?: EnquiryVariant;
   /** the design they picked, kept with the enquiry so we know where to start */
   design?: string;
+  submitLabel?: string;
 }) {
+  const story = variant === "brief" || variant === "atelier";
   const [status, setStatus] = React.useState<"idle" | "sending" | "done">("idle");
   const [errors, setErrors] = React.useState<Errors>({});
   const [firstName, setFirstName] = React.useState("");
@@ -178,12 +182,12 @@ export function EnquiryForm({
           Design: <strong className="font-semibold">{design}</strong> <span className="text-muted-foreground">· you can change it later</span>
         </p>
       ) : null}
-      {variant === "brief" ? (
+      {story ? (
         <div className="grid gap-2">
           <Label htmlFor={`${id}-story`}>
-            A few lines about your story <span className="text-muted-foreground font-normal">(optional)</span>
+            {variant === "atelier" ? "Your two functions, and a little about you" : "A few lines about your story"} <span className="text-muted-foreground font-normal">(optional)</span>
           </Label>
-          <Textarea id={`${id}-story`} name="message" rows={4} placeholder="How you met, places that matter to you, the feel you'd like" />
+          <Textarea id={`${id}-story`} name="message" rows={4} placeholder={variant === "atelier" ? "Engagement in May, wedding in August. How you met, and the feel you'd like" : "How you met, places that matter to you, the feel you'd like"} />
         </div>
       ) : null}
       <details className="group rounded-lg border border-dashed px-4 py-3 open:pb-4">
@@ -203,6 +207,7 @@ export function EnquiryForm({
           <NativeSelect id={`${id}-pkg`} name="package" defaultValue={defaultPackage}>
             <option value="classic">The Studio</option>
             <option value="story">The Signature</option>
+            <option value="atelier">The Atelier</option>
             <option value="unsure">Not sure yet</option>
           </NativeSelect>
         </div>
@@ -233,7 +238,7 @@ export function EnquiryForm({
             </Label>
             <Input id={`${id}-loc`} name="location" placeholder="Kochi" />
           </div>
-          {variant === "brief" ? null : <div className="grid gap-2">
+          {story ? null : <div className="grid gap-2">
             <Label htmlFor={`${id}-msg`}>
               Anything else? <span className="text-muted-foreground font-normal">(optional)</span>
             </Label>
@@ -254,7 +259,7 @@ export function EnquiryForm({
       <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
         <Button type="submit" size="lg" disabled={status === "sending"} className="sm:min-w-48">
           {status === "sending" ? <Loader2 className="animate-spin" /> : null}
-          {status === "sending" ? "Sending" : variant === "setup" ? "Request my preview" : variant === "brief" ? "Send my brief" : "Send my details"}
+          {status === "sending" ? "Sending" : variant === "setup" ? "Request my preview" : story ? "Send our story" : (submitLabel ?? "Send my details")}
         </Button>
         <p className="text-muted-foreground text-xs leading-relaxed">No payment, no obligation. We only use your details to reply about your invitation. <a href="/privacy" className="underline underline-offset-2">Privacy</a></p>
       </div>

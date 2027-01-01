@@ -62,13 +62,13 @@ export default async function GiftPage({ params }: { params: Promise<{ code: str
               </>
             ) : (
               <>
-                <p className="gc-label">{busy ? "One moment" : c?.used_at ? "Already used" : "Gift code"}</p>
+                <p className="gc-label">{busy ? "One moment" : c?.used_at ? "Already used" : "Gift card"}</p>
                 <h1 id="gift-h" className="heading">
                   {busy ? "Please try again in an hour." : c?.used_at ? "This gift has been opened and used." : "We can't find this gift."}
                 </h1>
                 <p className="gc-lead">{busy ? "Too many codes were tried from your network." : c?.used_at ? "Its code already belongs to a published invitation. If that invitation isn't yours, ask whoever sent you the gift." : "The code may have a typing mistake in it, or its year is over. Check the link in your message, or ask us."}</p>
                 <div className="gc-acts">
-                  <a className="gc-btn" href={`https://wa.me/${sup.phone}?text=${encodeURIComponent(`Hi! I was given a gift code (${code}) and it doesn't open.`)}`} target="_blank" rel="noopener">Ask on WhatsApp</a>
+                  <a className="gc-btn" href={`https://wa.me/${sup.phone}?text=${encodeURIComponent(`Hi! I was given a gift card (${code}) and it doesn't open.`)}`} target="_blank" rel="noopener">Ask on WhatsApp</a>
                   <a className="gc-btn gc-btn-line" href={`${base}/#designs`}>See the designs</a>
                 </div>
               </>

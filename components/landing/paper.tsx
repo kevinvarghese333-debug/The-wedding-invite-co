@@ -122,7 +122,7 @@ export function PaperHero({ chat, ticks, reviews }: { chat: string; ticks: strin
 
 /* ---------- where it started ---------- */
 
-export function PaperOrigin({ studio, founder, team }: { studio: string; founder?: React.ReactNode; team?: React.ReactNode }) {
+export function PaperOrigin({ studio, founder }: { studio: string; founder?: React.ReactNode }) {
   return (
     <section id="origin" aria-labelledby="origin-h" className="pc-section pc-origin">
       <div className="pc-wrap pc-story-grid">
@@ -160,7 +160,6 @@ export function PaperOrigin({ studio, founder, team }: { studio: string; founder
           {founder}
         </div>
       </div>
-      {team ? <div className="pc-wrap">{team}</div> : null}
     </section>
   );
 }

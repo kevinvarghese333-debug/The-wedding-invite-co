@@ -361,7 +361,7 @@ export function PublishFlow(p: Props) {
               <AddonPicker prices={p.prices} initial={p.addons} onChange={setAddons} mode="publish" coupon={coupon} />
             </Card>
             <Card className="gap-3 p-6">
-              <Label htmlFor="p-code" className="font-semibold">Discount or gift code (optional)</Label>
+              <Label htmlFor="p-code" className="font-semibold">Discount or gift card code (optional)</Label>
               <Input id="p-code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="CODE-XXXXXX" autoCapitalize="characters" autoComplete="off" spellCheck={false} className="max-w-xs font-mono tracking-wider" aria-describedby="p-code-msg" />
               <p id="p-code-msg" role="status" className={cn("text-xs", coupon ? "text-[#2F4A2E]" : codeState === "bad" ? "text-destructive" : "text-muted-foreground")}>
                 {coupon ? (
@@ -371,7 +371,7 @@ export function PublishFlow(p: Props) {
                 ) : codeState === "bad" ? (
                   "That code isn't valid, or it's been used already."
                 ) : (
-                  "A first-timer code, one from a gift box, or a gift code someone sent you. One code per invitation."
+                  "A first-timer code, one from a gift box, or the code on a gift card someone sent you. One code per invitation."
                 )}
               </p>
             </Card>

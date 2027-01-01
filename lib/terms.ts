@@ -30,7 +30,7 @@ export const TERMS: TermsPart[] = [
         id: "what-you-buy",
         title: "What you buy",
         paras: [
-          "A wedding invitation website. In the builder you design it yourself, for free and without an account, and pay once when you publish it. With The Studio and The Signature our team makes it for you.",
+          "A wedding invitation website. In the builder you design it yourself, for free and without an account, and pay once when you publish it. With The Studio, The Signature and The Atelier our team makes it for you.",
           "Your invitation stays live for one year from the day you pay, or two years with the extra year add-on. After that, guests see a short note in its place.",
           "Add-ons, such as personal guest links, your own web address or a second language, are listed with their prices before you pay.",
         ],
@@ -42,7 +42,7 @@ export const TERMS: TermsPart[] = [
           "Prices are shown in your local currency and charged in that currency. They are prices we set for each currency, not a conversion of the rupee price.",
           "You pay once to publish. There is no subscription and nothing renews by itself.",
           "Card and UPI payments are handled by Razorpay. We never see or store your card details.",
-          "For The Studio and The Signature, the price and how you pay it are agreed with you on WhatsApp before we start.",
+          "For The Studio, The Signature and The Atelier, the price and how you pay it are agreed with you on WhatsApp before we start.",
         ],
       },
       {
@@ -79,7 +79,7 @@ export const TERMS: TermsPart[] = [
         id: "no-refunds",
         title: "No refunds once you have paid",
         paras: [
-          "Designing in the builder is free, so you can see exactly what you get before you pay. Once a payment is made, it is not refunded, and that includes The Studio and The Signature.",
+          "Designing in the builder is free, so you can see exactly what you get before you pay. Once a payment is made, it is not refunded, and that includes The Studio, The Signature and The Atelier.",
           "You can stop at any time before paying, at no cost.",
         ],
       },
@@ -123,7 +123,7 @@ export const TERMS: TermsPart[] = [
           "Builder invitations go live at their web address as soon as your payment is confirmed. We email you the link.",
           "If you pay by UPI directly to us, your invitation goes live once we have checked the payment.",
           "Your own web address is set up within 3 working days of payment.",
-          "For The Studio and The Signature, we agree the delivery date with you on WhatsApp before we start.",
+          "For The Studio, The Signature and The Atelier, we agree the delivery date with you on WhatsApp before we start.",
         ],
       },
     ],

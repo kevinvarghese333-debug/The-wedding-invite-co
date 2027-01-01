@@ -49,7 +49,7 @@ export default async function GiftsPage() {
   const terms = [
     "One box opens each day from 16 December 2026 to 1 January 2027. All dates and times are Indian time (IST). A box can be opened only on its own date.",
     `Every box holds a discount code worth ${least === most ? `${most}%` : `${least}% to ${most}%`}, never more than 10%. Everyone who opens the same box gets the same discount, so there is no draw and no luck involved. You don't have to buy anything to open a box.`,
-    "One box per person per day, and one code per invitation. A code can't be added to another discount, a first-timer code or a gift code from a business.",
+    "One box per person per day, and one code per invitation. A code can't be added to another discount, a first-timer code or a gift card from a business.",
     "Codes work until 11:59 PM IST on 1 January 2027. If you have placed your order by then and your UPI payment reaches us a little later, the code still counts.",
     "The discount is for invitations you make yourself at build.theweddinginviteco.xyz, with the extras you add before paying. It doesn't cover The Studio, The Signature, printed cards or orders you have already paid for.",
     "A code has no cash value and can't be sold. If we refund an order, we return what you paid after the discount.",
