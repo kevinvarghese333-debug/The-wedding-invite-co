@@ -5,6 +5,7 @@ description: "How to set up an invitation for an annual day, a product launch, a
 date: 2027-01-01
 author: Kevin Varghese
 status: published
+audience: business
 keywords:
   - corporate event invitation
   - corporate event invitation india
@@ -109,4 +110,4 @@ The names, dates and venues here are examples.
 
 ## What we make
 
-The Wedding Invite Co. makes invitation websites, mostly for weddings and family events in Kerala: every function with its own time and map, separate links for different guests, replies in one list and an opening animation. The same parts fit a company event. Our [invitation builder](https://build.theweddinginviteco.xyz/) is set up for weddings and family occasions today, so if you'd like one made for your annual day, launch or client evening, [message us on WhatsApp](https://wa.me/919744351013) and we'll tell you what we can do.
+The Wedding Invite Co. makes invitation websites, mostly for weddings and family events in Kerala: every function with its own time and map, separate links for different guests, replies in one list and an opening animation. The same parts fit a company event. Our [invitation builder](https://build.theweddinginviteco.xyz/) is set up for weddings and family occasions today, so if you'd like one made for your annual day, launch or client evening, [message us on WhatsApp](https://wa.me/919744351013?text=Hi!%20I%20read%20your%20blog%20and%20we'd%20like%20an%20invitation%20for%20our%20company%20event.%20It's%20for%20) and we'll tell you what we can do.

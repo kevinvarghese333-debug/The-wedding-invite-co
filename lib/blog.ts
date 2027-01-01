@@ -15,8 +15,12 @@ export type BlogPost = {
   keywords: string[];
   cover: string;
   coverAlt: string;
+  /** Who the post is for: couples (the default) or companies (`audience: business`), which changes the box and the chat under it. */
+  audience: BlogAudience;
   body: string; // Markdown
 };
+
+export type BlogAudience = "weddings" | "business";
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const FILE = /^[a-z0-9]+(?:-[a-z0-9]+)*\.(?:jpg|jpeg|png|webp)$/;
@@ -100,6 +104,7 @@ async function loadPost(slug: string): Promise<BlogPost | null> {
       keywords: Array.isArray(d.keywords) ? d.keywords : [],
       cover,
       coverAlt: str(d.cover_alt) || str(d.title),
+      audience: str(d.audience) === "business" ? "business" : "weddings",
       body: parsed.body,
     };
   });
