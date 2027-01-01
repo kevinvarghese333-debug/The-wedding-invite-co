@@ -31,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
   openGraph: {
     title: "Wedding Invitation Websites in Kerala · The Wedding Invite Co.",
     description: "Custom wedding invitation websites sent on WhatsApp: every function, maps and RSVP in one link. From ₹4,999.",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "The Wedding Invite Co. wedding invitation website on a phone, sealed with the TWIC wax seal" }],
+    images: [{ url: "/og.jpg?v=2", width: 1200, height: 630, alt: "The Wedding Invite Co.: Make your first impression unforgettable. A bride and groom hand in hand, seen from behind, under an arch" }],
     type: "website",
     siteName: "The Wedding Invite Co.",
     locale: "en_IN",
@@ -40,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
     card: "summary_large_image",
     title: "Wedding Invitation Websites in Kerala · The Wedding Invite Co.",
     description: "Custom wedding invitation websites sent on WhatsApp: every function, maps and RSVP in one link. From ₹4,999.",
-    images: ["/og.jpg"],
+    images: ["/og.jpg?v=2"],
   },
   };
 }

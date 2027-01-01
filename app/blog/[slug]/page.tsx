@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BlogCta, BlogFooter, BlogHeader } from "@/components/blog/chrome";
+import { BlogCta, BlogFooter, BlogHeader, blogChat } from "@/components/blog/chrome";
 import { blogImageUrl, formatDate, getPost, listPosts, readingMinutes } from "@/lib/blog";
 import { faqPairs, renderMarkdown } from "@/lib/markdown";
 import { builderUrl, siteUrl, STUDIO } from "@/lib/config";
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPost((await params).slug);
   if (!post) return {};
   const url = `${siteUrl()}/blog/${post.slug}`;
-  const image = post.cover ? `${siteUrl()}${blogImageUrl(post.slug, post.cover)}` : `${siteUrl()}/og.jpg`;
+  const image = post.cover ? `${siteUrl()}${blogImageUrl(post.slug, post.cover)}` : `${siteUrl()}/og.jpg?v=2`;
   return {
     title: { absolute: post.title },
     description: post.description,
@@ -67,7 +67,7 @@ export default async function BlogPostPage({ params }: Props) {
       "@type": "BlogPosting",
       headline: post.title,
       description: post.description,
-      image: [post.cover ? `${base}${blogImageUrl(post.slug, post.cover)}` : `${base}/og.jpg`],
+      image: [post.cover ? `${base}${blogImageUrl(post.slug, post.cover)}` : `${base}/og.jpg?v=2`],
       datePublished: post.date || undefined,
       dateModified: post.updated || post.date || undefined,
       author: { "@type": "Person", name: post.author },
@@ -97,7 +97,7 @@ export default async function BlogPostPage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
-      <BlogHeader origin={`blog-${post.slug}`} />
+      <BlogHeader origin={`blog-${post.slug}`} chat={blogChat(post.audience)} />
       <main className="mx-auto w-full max-w-[760px] px-[clamp(16px,5vw,40px)] pt-[clamp(28px,5vw,56px)] pb-24">
         <nav aria-label="Breadcrumb" className="text-muted-foreground text-sm">
           <a href="/" className="hover:text-foreground">Home</a>
@@ -123,7 +123,7 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="blog-prose mt-10" dangerouslySetInnerHTML={{ __html: html }} />
         </article>
 
-        <BlogCta origin={`blog-${post.slug}`} />
+        <BlogCta origin={`blog-${post.slug}`} audience={post.audience} />
 
         {others.length ? (
           <section className="mt-16">

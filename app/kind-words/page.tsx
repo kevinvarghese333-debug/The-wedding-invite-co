@@ -1,15 +1,24 @@
 import { Logo } from "@/components/landing/art";
 import { KindWordsForm } from "@/components/landing/kind-words-form";
-import { STUDIO } from "@/lib/config";
+import { STUDIO, siteUrl } from "@/lib/config";
 
 // Rendered per request so canonical and share links use the live SITE_URL.
 export const dynamic = "force-dynamic";
 
-export const metadata = {
-  title: "Share your words", // the site adds " · The Wedding Invite Co."
-  description: "Tell us how your invitation went. We'd love to share it with couples who are planning theirs.",
-  robots: { index: false },
-};
+const DESCRIPTION = "Tell us how your invitation went. It takes a minute, and you can add a photo of the two of you.";
+const OG = "/kind-words/og.jpg";
+
+/* This link is sent to couples after their wedding, so its WhatsApp preview thanks them instead of selling to them. */
+export function generateMetadata() {
+  const title = "Congratulations, you two";
+  return {
+    title: "Share your words", // the site adds " · The Wedding Invite Co."
+    description: DESCRIPTION,
+    robots: { index: false },
+    openGraph: { title, description: DESCRIPTION, siteName: STUDIO, url: `${siteUrl()}/kind-words`, images: [{ url: OG, width: 1200, height: 630, alt: "A thank-you note with five gold stars in an envelope with the TWIC wax seal" }] },
+    twitter: { card: "summary_large_image" as const, title, description: DESCRIPTION, images: [OG] },
+  };
+}
 
 export default function KindWordsPage() {
   return (

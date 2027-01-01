@@ -3,12 +3,16 @@ import { WhatsAppButton } from "@/components/landing/cta";
 import { AUDIENCES } from "@/lib/audiences";
 import { builderUrl, publicWhatsApp, STUDIO } from "@/lib/config";
 import { whatsappHref } from "@/lib/whatsapp";
+import type { BlogAudience } from "@/lib/blog";
 
 /* Header and footer for the blog pages, in the same style as the landing pages. */
 
 export const blogWrap = "mx-auto w-full max-w-[1100px] px-[clamp(16px,5vw,40px)]";
 
-export function blogChat() {
+export function blogChat(audience: BlogAudience = "weddings") {
+  if (audience === "business") {
+    return whatsappHref(publicWhatsApp(), "Hi! I read your blog and we'd like an invitation for our company event. It's for ");
+  }
   return whatsappHref(publicWhatsApp(), "Hi! I read your blog and we'd love an invitation for our wedding. Our names are ");
 }
 
@@ -35,7 +39,25 @@ export function BlogFooter() {
   );
 }
 
-export function BlogCta({ origin }: { origin: string }) {
+export function BlogCta({ origin, audience = "weddings" }: { origin: string; audience?: BlogAudience }) {
+  if (audience === "business") {
+    return (
+      <aside className="bg-card mt-14 rounded-2xl border p-[clamp(20px,4vw,36px)] text-center">
+        <p className="text-clay-ink text-xs tracking-[0.24em] uppercase">{STUDIO}</p>
+        <h2 className="heading mt-3 text-[clamp(28px,4vw,40px)] leading-[1.08]">
+          Put your event into an <em className="text-clay-ink font-normal">invitation website.</em>
+        </h2>
+        <p className="text-muted-foreground mx-auto mt-3 max-w-[52ch] leading-relaxed">
+          Every session with its time, venue and map, separate links for staff, clients and partners, and replies in one list, sent on WhatsApp. Tell us about your event and we'll tell you what we can do.
+        </p>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <WhatsAppButton href={blogChat("business")} origin={origin} className="min-h-11 rounded-full bg-[#6b1420] px-6 text-white hover:bg-[#55101a]">
+            Tell us about your event
+          </WhatsAppButton>
+        </div>
+      </aside>
+    );
+  }
   return (
     <aside className="bg-card mt-14 rounded-2xl border p-[clamp(20px,4vw,36px)] text-center">
       <p className="text-clay-ink text-xs tracking-[0.24em] uppercase">{STUDIO}</p>

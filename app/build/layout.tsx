@@ -22,9 +22,9 @@ export async function generateMetadata(): Promise<Metadata> {
       description: t("hero_text"),
       siteName: "The Wedding Invite Co.",
       type: "website",
-      images: [{ url: `${home}/og.jpg`, width: 1200, height: 630, alt: "The Wedding Invite Co. wedding invitation website on a phone, sealed with the TWIC wax seal" }],
+      images: [{ url: `${home}/og.jpg?v=2`, width: 1200, height: 630, alt: "The Wedding Invite Co.: Make your first impression unforgettable. A bride and groom hand in hand, seen from behind, under an arch" }],
     },
-    twitter: { card: "summary_large_image", title: `${t("meta_title")} · The Wedding Invite Co.`, description: t("hero_text"), images: [`${home}/og.jpg`] },
+    twitter: { card: "summary_large_image", title: `${t("meta_title")} · The Wedding Invite Co.`, description: t("hero_text"), images: [`${home}/og.jpg?v=2`] },
   };
 }
 

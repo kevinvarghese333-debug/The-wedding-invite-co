@@ -164,7 +164,7 @@ export function workPoster(w: Work): Pick<WorkCard, "poster" | "posterSet" | "wi
     const p = `/work/${w.slug}`;
     return { poster: `${p}-480.webp`, posterSet: `${p}-480.webp 480w, ${p}.webp 936w`, widePoster: w.wide && BUILT_IN.get(w.slug) ? `${p}-wide.webp` : undefined, stills: [`${p}-2.webp`, `${p}-3.webp`] };
   }
-  return { poster: w.design && findDesign(w.design) ? designThumb(w.design) : "/og.jpg", stills: [] };
+  return { poster: w.design && findDesign(w.design) ? designThumb(w.design) : "/og.jpg?v=2", stills: [] };
 }
 
 export function workCard(w: Work): WorkCard | null {
