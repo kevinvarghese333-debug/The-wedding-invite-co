@@ -36,7 +36,7 @@ export function orgNode(extra: Node = {}): Node {
     alternateName: "TWIC",
     url: `${site}/`,
     logo: { "@type": "ImageObject", url: `${site}/media/seal.webp`, width: 480, height: 480 },
-    image: `${site}/og.jpg`,
+    image: `${site}/og.jpg?v=2`,
     description: "Wedding invitation websites from Kerala, sent on WhatsApp: every function, maps, RSVP and your story in one link. Made by our team, or by the couple in our builder.",
     telephone: phone,
     email: s.support_email || undefined,

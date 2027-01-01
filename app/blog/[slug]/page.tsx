@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPost((await params).slug);
   if (!post) return {};
   const url = `${siteUrl()}/blog/${post.slug}`;
-  const image = post.cover ? `${siteUrl()}${blogImageUrl(post.slug, post.cover)}` : `${siteUrl()}/og.jpg`;
+  const image = post.cover ? `${siteUrl()}${blogImageUrl(post.slug, post.cover)}` : `${siteUrl()}/og.jpg?v=2`;
   return {
     title: { absolute: post.title },
     description: post.description,
@@ -67,7 +67,7 @@ export default async function BlogPostPage({ params }: Props) {
       "@type": "BlogPosting",
       headline: post.title,
       description: post.description,
-      image: [post.cover ? `${base}${blogImageUrl(post.slug, post.cover)}` : `${base}/og.jpg`],
+      image: [post.cover ? `${base}${blogImageUrl(post.slug, post.cover)}` : `${base}/og.jpg?v=2`],
       datePublished: post.date || undefined,
       dateModified: post.updated || post.date || undefined,
       author: { "@type": "Person", name: post.author },

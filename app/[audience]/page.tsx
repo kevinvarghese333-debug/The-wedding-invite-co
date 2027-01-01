@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ audience:
     title: { absolute: a.title },
     description: a.description,
     alternates: { canonical: `${siteUrl()}/${a.slug}` },
-    openGraph: { title: a.title, description: a.description, url: `${siteUrl()}/${a.slug}`, images: [{ url: "/og.jpg", width: 1200, height: 630 }] },
+    openGraph: { title: a.title, description: a.description, url: `${siteUrl()}/${a.slug}`, images: [{ url: "/og.jpg?v=2", width: 1200, height: 630 }] },
   };
 }
 

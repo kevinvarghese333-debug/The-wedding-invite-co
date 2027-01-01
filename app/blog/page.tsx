@@ -13,7 +13,7 @@ const DESCRIPTION = "Invitation wording you can copy, guest lists, WhatsApp mess
 export async function generateMetadata(): Promise<Metadata> {
   const posts = await listPosts();
   const first = posts.find((p) => p.cover);
-  const image = first ? `${siteUrl()}${blogImageUrl(first.slug, first.cover)}` : `${siteUrl()}/og.jpg`;
+  const image = first ? `${siteUrl()}${blogImageUrl(first.slug, first.cover)}` : `${siteUrl()}/og.jpg?v=2`;
   return {
     title: { absolute: TITLE },
     description: DESCRIPTION,
@@ -33,7 +33,7 @@ export default async function BlogIndex() {
     url: `${base}/blog`,
     description: DESCRIPTION,
     publisher: { "@type": "Organization", "@id": `${base}/#org`, name: STUDIO, url: `${base}/`, logo: { "@type": "ImageObject", url: `${base}/media/seal.webp`, width: 480, height: 480 } },
-    blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `${base}/blog/${p.slug}`, datePublished: p.date, author: { "@type": "Person", name: p.author }, image: p.cover ? `${base}${blogImageUrl(p.slug, p.cover)}` : `${base}/og.jpg` })),
+    blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `${base}/blog/${p.slug}`, datePublished: p.date, author: { "@type": "Person", name: p.author }, image: p.cover ? `${base}${blogImageUrl(p.slug, p.cover)}` : `${base}/og.jpg?v=2` })),
   };
 
   return (
