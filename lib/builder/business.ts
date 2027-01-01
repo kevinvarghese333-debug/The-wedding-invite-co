@@ -1,7 +1,7 @@
 /* Gift cards that businesses (and families) buy for couples: an order for a number of invitations of one kind, paid by
    UPI or over WhatsApp, marked paid in Admin → Gifts, which makes the codes. Each code covers one invitation: the couple
    types it at publishing (or opens /gift/<code>) and pays nothing, or only the difference for a dearer design and add-ons.
-   One price per card, and 25% less while the 48-hour offer runs. Server only. */
+   One price per card, and 25% less while the offer is on (48 hours on, 24 off). Server only. */
 import crypto from "node:crypto";
 import { getDb } from "@/lib/db";
 import { getSettings, setSetting } from "@/lib/settings";
@@ -80,15 +80,27 @@ function db() {
 }
 
 /* ---------- prices ---------- */
-/** The 48-hour offer. It's a real deadline: started in Admin → Gifts, the same end for everyone, and the price goes
-    back up when it's over. Nothing restarts it by itself. */
-export const OFFER = { percent: 25, hours: 48 };
-export function giftOffer(): { percent: number; ends: number } | null {
-  const ends = Date.parse(getSettings().gift_offer_ends || "");
-  return ends > Date.now() ? { percent: OFFER.percent, ends } : null;
+/** The gift card offer: 48 hours at the lower price, 24 hours at the usual one, and round again until it's stopped in
+    Admin → Gifts. Worked out from when it was started, so each end is real, the same for everyone, and the price
+    does go back up. Because it comes back, never call it "last chance" or "one time only". */
+export const OFFER = { percent: 25, hours: 48, pause: 24 };
+const HOUR = 3_600_000;
+
+/** Null when it's stopped. `on` is false during a break, and `next` is when the following 48 hours start. */
+export function offerCycle(from = getSettings().gift_offer_from, now = Date.now()): { on: boolean; ends: number; next: number } | null {
+  const start = Date.parse(from || "");
+  if (!(start <= now)) return null;
+  const round = (OFFER.hours + OFFER.pause) * HOUR;
+  const began = start + Math.floor((now - start) / round) * round;
+  const ends = began + OFFER.hours * HOUR;
+  return { on: now < ends, ends, next: began + round };
 }
-export const startGiftOffer = () => setSetting("gift_offer_ends", new Date(Date.now() + OFFER.hours * 3_600_000).toISOString());
-export const stopGiftOffer = () => setSetting("gift_offer_ends", null);
+export function giftOffer(): { percent: number; ends: number } | null {
+  const c = offerCycle();
+  return c?.on ? { percent: OFFER.percent, ends: c.ends } : null;
+}
+export const startGiftOffer = () => setSetting("gift_offer_from", new Date().toISOString());
+export const stopGiftOffer = () => setSetting("gift_offer_from", null);
 
 export const cardPrice = (unit: number, percent: number, cur: Currency) => roundAmount(unit * (1 - percent / 100), cur);
 export const orderTotal = (unit: number, qty: number, percent: number, cur: Currency) => roundAmount(cardPrice(unit, percent, cur) * qty, cur);

@@ -59,8 +59,9 @@ One Next.js app serves **two sites** from one Docker container on Kev's Hostinge
   not a game of chance (prize draws are regulated). Since 26 Dec 2026 no page, menu or sitemap leads there; the page itself closes
   after 1 January.
 - For business (`/business`, `lib/builder/business.ts`, Admin → Gifts): photographers, planners and friends buy gift cards, one
-  price per card. "25% off for 48 hours" is started in Admin → Gifts (`gift_offer_ends`): one real end time for everyone, and
-  nothing restarts it by itself (no fake countdowns). Each card's code opens at `/gift/<CODE>` on the builder. Paid by UPI, or on
+  price per card. 25% off is started in Admin → Gifts (`gift_offer_from`) and repeats until it's stopped: 48 hours on,
+  24 hours at the usual price (`offerCycle`). One real end for everyone and the price does go back up, so never write "last
+  chance" or "one time only". Each card's code opens at `/gift/<CODE>` on the builder. Paid by UPI, or on
   WhatsApp while no UPI ID is set.
 - Logging in is optional (`lib/accounts.ts`, `lib/google.ts`, `components/builder/login-card.tsx`): an emailed code, plus Google and
   its one-tap card once `google_client_id` is filled in Admin → Settings. An account only keeps a couple's designs together.

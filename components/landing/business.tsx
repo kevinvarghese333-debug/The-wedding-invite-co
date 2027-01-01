@@ -137,7 +137,7 @@ export function OfferClock({ left, until, className = "" }: { left: number; unti
           <span key={l}><b className="heading" suppressHydrationWarning>{String(n).padStart(2, "0")}</b>{l}</span>
         ))}
       </p>
-      <p className="bz-clock-n">Limited offer. It ends {until}.</p>
+      <p className="bz-clock-n">This price ends on {until}.</p>
     </div>
   );
 }

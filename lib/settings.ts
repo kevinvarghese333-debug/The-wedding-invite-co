@@ -50,7 +50,7 @@ export const SETTING_FIELDS = [
   { key: "wa_reply_hello", label: "WhatsApp answer to any other first message", type: "textarea", help: "Sent once a week at most to the same person. {name}, {studio} and {link} (all our designs) work here. Empty means our usual words." },
 ] as const;
 
-export type SettingKey = (typeof SETTING_FIELDS)[number]["key"] | "gift_offer_ends" | "addon_b_build" | "addon_chapters" | "offer_ends" | "founder_photo" | "seed_keerthy" | "seed_keerthy2" | "seed_twelve" | "seed_works" | "seed_works2";
+export type SettingKey = (typeof SETTING_FIELDS)[number]["key"] | "gift_offer_from" | "addon_b_build" | "addon_chapters" | "offer_ends" | "founder_photo" | "seed_keerthy" | "seed_keerthy2" | "seed_twelve" | "seed_works" | "seed_works2";
 export type Settings = Partial<Record<SettingKey, string>>;
 
 const DEFAULTS: Settings = {

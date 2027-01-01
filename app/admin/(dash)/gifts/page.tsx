@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { cancelOrderAction, giftOfferAction, payOrderAction } from "@/app/admin/gift-actions";
 import { CopyText } from "@/components/landing/business";
-import { OFFER, TIER_NAME, giftOffer, listOrders, orderCodes, type GiftOrder } from "@/lib/builder/business";
+import { OFFER, TIER_NAME, listOrders, offerCycle, orderCodes, type GiftOrder } from "@/lib/builder/business";
 import { giftSeason, giftStats } from "@/lib/builder/gifts";
 import { siteUrl } from "@/lib/config";
 import { fmtDate, fmtPhone, rupees } from "@/lib/format";
@@ -24,7 +24,8 @@ export default async function GiftsAdmin({ searchParams }: { searchParams: Promi
   const season = giftSeason();
   const opened = boxes.reduce((n, b) => n + b.opened, 0);
   const used = boxes.reduce((n, b) => n + b.used, 0);
-  const offer = giftOffer();
+  const offer = offerCycle();
+  const at = (t: number) => new Date(t).toLocaleString("en-GB", { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" });
   const waiting = real.filter((o) => !o.paid_at);
   return (
     <div className="grid gap-6">
@@ -48,16 +49,18 @@ export default async function GiftsAdmin({ searchParams }: { searchParams: Promi
       {sp.error ? <Card className="text-destructive px-5 py-4 text-sm" role="alert">{sp.error}</Card> : null}
       <Card className="flex-row flex-wrap items-center justify-between gap-4 p-5">
         <div className="max-w-xl">
-          <h2 className="text-base font-semibold">{OFFER.percent}% off for {OFFER.hours} hours</h2>
+          <h2 className="text-base font-semibold">{OFFER.percent}% off: {OFFER.hours} hours on, {OFFER.pause} hours off</h2>
           <p className="text-muted-foreground mt-1 text-sm">
-            {offer
-              ? `On now, until ${new Date(offer.ends).toLocaleString("en-GB", { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" })}. Everyone sees the same countdown, and the usual price comes back by itself.`
-              : "Off. Starting it shows the lower price and a countdown on the gift card page. Leave some weeks between offers, so the deadline stays true."}
+            {!offer
+              ? `Off. Starting it shows the lower price and a countdown on the gift card page for ${OFFER.hours} hours, then the usual price for ${OFFER.pause} hours, and so on until you stop it.`
+              : offer.on
+                ? `On now, until ${at(offer.ends)}. Then the usual price for ${OFFER.pause} hours, and it starts again on ${at(offer.next)}.`
+                : `On a break, with the usual price showing. It starts again on ${at(offer.next)}.`}
           </p>
         </div>
         <form action={giftOfferAction}>
           <input type="hidden" name="do" value={offer ? "stop" : "start"} />
-          <Button type="submit" variant={offer ? "outline" : "default"}>{offer ? "End it now" : "Start the offer"}</Button>
+          <Button type="submit" variant={offer ? "outline" : "default"}>{offer ? "Stop the offer" : "Start the offer"}</Button>
         </form>
       </Card>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">

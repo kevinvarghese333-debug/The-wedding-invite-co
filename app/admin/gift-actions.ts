@@ -45,12 +45,12 @@ export async function cancelOrderAction(fd: FormData) {
   back("?saved=" + encodeURIComponent(o?.paid_at ? "Cancelled. Codes that weren't used yet have stopped working." : "Order cancelled."));
 }
 
-/* The 48-hour offer on /business: starts now, or ends early. */
+/* The offer on /business: starts now and repeats (48 hours on, 24 off), or stops for good. */
 export async function giftOfferAction(fd: FormData) {
   await requireAdmin();
   const start = fd.get("do") === "start";
   if (start) startGiftOffer();
   else stopGiftOffer();
   revalidatePath("/business");
-  back("?saved=" + encodeURIComponent(start ? "The offer is on, and the countdown is running." : "The offer is over. Gift cards are back to the usual price."));
+  back("?saved=" + encodeURIComponent(start ? "The offer is on, and the countdown is running. It repeats by itself until you stop it." : "The offer is stopped and won't come back by itself. Gift cards are at the usual price."));
 }

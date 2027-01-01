@@ -5,7 +5,7 @@ import { BusinessBox, BusinessOrder, BusinessSteps, OfferClock } from "@/compone
 import { MotionGate } from "@/components/landing/motion-gate";
 import { getCurrency, indianTimeScript, pickedCurrency } from "@/lib/builder/locale";
 import { priceRow } from "@/lib/builder/server";
-import { MAX_CODES, cardPrice, giftOffer } from "@/lib/builder/business";
+import { MAX_CODES, OFFER, cardPrice, giftOffer } from "@/lib/builder/business";
 import { DESIGNS } from "@/lib/builder/designs";
 import { TEMPLATES } from "@/lib/builder/templates";
 import { publicWhatsApp, siteUrl, STUDIO } from "@/lib/config";
@@ -96,7 +96,7 @@ export default async function BusinessPage() {
               <p className="gc-lead">For wedding planners, photographers, venues, jewellers and families. You buy a gift card. The couple makes their own invitation website and has nothing to pay.</p>
               {clock ? (
                 <div className="bz-offer">
-                  <p className="heading">{off}% off every gift card</p>
+                  <p className="heading">{off}% off every gift card, for {OFFER.hours} hours</p>
                   <OfferClock {...clock} />
                 </div>
               ) : null}
