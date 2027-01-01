@@ -16,8 +16,8 @@ export function generateMetadata() {
     title: "Our work", // the site adds " · The Wedding Invite Co."
     description: DESCRIPTION,
     alternates: { canonical: `${siteUrl()}/work` },
-    openGraph: { title: `Our work · ${STUDIO}`, description: DESCRIPTION, url: `${siteUrl()}/work`, images: [{ url: "/work/og.jpg", width: 1200, height: 630 }] },
-    twitter: { card: "summary_large_image" as const, title: `Our work · ${STUDIO}`, description: DESCRIPTION, images: ["/work/og.jpg"] },
+    openGraph: { title: `Our work · ${STUDIO}`, description: DESCRIPTION, url: `${siteUrl()}/work`, images: [{ url: "/work/og.jpg?v=2", width: 1200, height: 630 }] },
+    twitter: { card: "summary_large_image" as const, title: `Our work · ${STUDIO}`, description: DESCRIPTION, images: ["/work/og.jpg?v=2"] },
   };
 }
 

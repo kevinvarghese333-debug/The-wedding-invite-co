@@ -12,6 +12,9 @@ import { AUDIENCES, findAudience } from "@/lib/audiences";
 import { SAMPLES, sampleHref } from "@/lib/samples";
 import { builderUrl, publicWhatsApp, siteUrl, STUDIO } from "@/lib/config";
 import { whatsappHref } from "@/lib/whatsapp";
+import { getCurrency } from "@/lib/builder/locale";
+import { priceRow } from "@/lib/builder/server";
+import { DEFAULT_PRICES, money } from "@/lib/money";
 
 // Rendered per request so canonical and share links use the live SITE_URL.
 import { JsonLd, breadcrumbNode, faqNode, graph, orgRef } from "@/lib/schema";
@@ -38,6 +41,11 @@ export default async function AudiencePage({ params }: { params: Promise<{ audie
   if (!a) notFound();
   const wa = publicWhatsApp();
   const chat = whatsappHref(wa, "Hi! We said yes. Now we need an invitation that says it beautifully. Our names are ");
+  // Prices in the visitor's own currency (the builder's), so couples abroad see what they'd pay.
+  const cur = await getCurrency();
+  const row = priceRow(cur);
+  const m = (n: number) => money(n, cur);
+  const team = cur === "INR" ? DEFAULT_PRICES.INR : row;
   const samples = SAMPLES.filter((s) => s.tags.includes(a.tag)).slice(0, 6);
   const wrap = "mx-auto w-full max-w-[1100px] px-[clamp(16px,5vw,40px)]";
   const url = `${siteUrl()}/${a.slug}`;
@@ -64,7 +72,9 @@ export default async function AudiencePage({ params }: { params: Promise<{ audie
               <CreateButton origin={`${a.slug}-hero`} size="lg" variant="clay" className="min-h-11 rounded-full" />
               <WhatsAppButton href={chat} origin={`${a.slug}-hero`} variant="link" className="min-h-11 p-0 text-[#F4D9C8] underline underline-offset-4" />
             </div>
-            <p className="mt-6 text-sm text-[#F7E6DC]/70">The Studio ₹4,999 · The Signature from ₹8,490 · one-time</p>
+            <p className="mt-6 text-sm text-[#F7E6DC]/70">
+              Make it yourself from {m(Math.min(row.simple, row.story))} · The Studio {m(team.studio)} · The Signature from {m(team.signature)} · one-time
+            </p>
           </div>
         </section>
 

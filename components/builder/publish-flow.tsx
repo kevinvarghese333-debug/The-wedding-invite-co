@@ -11,7 +11,8 @@ import { useBase, useLocale } from "@/components/builder/base";
 import { AddonPicker } from "@/components/builder/funnel";
 import { ADDONS, totalFor, type AddonId, type Prices } from "@/lib/builder/addons";
 import { cn } from "@/lib/utils";
-import { applyCode, money, type CodeInfo } from "@/lib/money";
+import { applyCode, minorUnits, money, type CodeInfo, type Currency } from "@/lib/money";
+import { track } from "@/lib/track";
 
 type Props = {
   siteId: string;
@@ -53,6 +54,9 @@ function loadCheckout() {
 }
 
 /** Shows a new screen from its heading, and tells screen readers about it. */
+/** Set just before the page reloads on a UPI payment we've already confirmed, so the reloaded page counts the sale. */
+const justPaidKey = (siteId: string) => `twic_paid_${siteId}`;
+
 function toTop() {
   window.scrollTo({ top: 0, behavior: "instant" });
   const h = document.querySelector<HTMLElement>("#publish h1");
@@ -91,6 +95,29 @@ export function PublishFlow(p: Props) {
     const was = before.current;
     before.current = stage;
     if (was !== stage && stage !== "paying" && !(was === "paying" && stage === "form")) toTop();
+  }, [stage]);
+
+  // Tells Meta and Google about a sale once, when this page sees the invitation become paid,
+  // so ads can be judged by the invitations they sell. A later visit to a paid page sends nothing.
+  const sale = React.useRef<{ value: number; currency: string; id: string } | null>(null);
+  const lastStage = React.useRef(stage);
+  React.useEffect(() => {
+    const was = lastStage.current;
+    lastStage.current = stage;
+    if (stage !== "done") return;
+    let fresh = was !== "done";
+    try {
+      if (sessionStorage.getItem(justPaidKey(p.siteId))) {
+        sessionStorage.removeItem(justPaidKey(p.siteId));
+        fresh = true;
+      }
+      if (!fresh || localStorage.getItem(`twic_bought_${p.siteId}`)) return;
+      localStorage.setItem(`twic_bought_${p.siteId}`, "1");
+    } catch {
+      if (!fresh) return;
+    }
+    const s = sale.current ?? { value: net, currency: cur, id: p.siteId };
+    track("Purchase", { value: s.value, currency: s.currency, transaction_id: s.id, content_name: "builder", content_type: "product" });
   }, [stage]);
 
   // Check a typed code: first-timer, gift box or one from a business.
@@ -137,6 +164,7 @@ export function PublishFlow(p: Props) {
     setError("");
     setErrors({});
     setStage("paying");
+    track("InitiateCheckout", { content_name: "builder", value: net, currency: cur });
     const r = await fetch(`/api/build/sites/${p.siteId}/checkout`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ slug, ...f, addons, currency: cur, coupon: coupon?.code ?? null }) }).catch(() => null);
     const j = r ? await r.json().catch(() => ({})) : { error: "You seem to be offline. Check your connection and try again." };
     if (!r?.ok || !j.ok) {
@@ -146,6 +174,7 @@ export function PublishFlow(p: Props) {
       return;
     }
     if (j.paid) {
+      sale.current = { value: 0, currency: cur, id: p.siteId };
       setUrl(j.url);
       setStage("done");
       return;
@@ -176,6 +205,7 @@ export function PublishFlow(p: Props) {
         const v = await fetch(`/api/build/sites/${p.siteId}/verify`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(resp) });
         const vj = await v.json().catch(() => ({}));
         if (v.ok && vj.ok) {
+          sale.current = { value: j.amount / minorUnits(j.currency as Currency), currency: j.currency, id: j.orderId || resp.razorpay_order_id };
           setUrl(vj.url || j.url);
           setStage("done");
         } else {
@@ -475,7 +505,12 @@ function UpiPay({
     const j = r ? await r.json().catch(() => ({})) : { error: "You seem to be offline. Check your connection and try again." };
     setBusy(false);
     if (!r?.ok || !j.ok) return setError(j.error || "Something went wrong. Please try again.");
-    if (j.paid) return window.location.reload();
+    if (j.paid) {
+      try {
+        sessionStorage.setItem(justPaidKey(siteId), "1");
+      } catch {}
+      return window.location.reload();
+    }
     setClaimed(ref.trim());
   };
   const had = React.useRef(claimed);
