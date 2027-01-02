@@ -2,6 +2,7 @@
   "var": "INVITE",
   "file": "config.js",
   "config": {
+    "car": "convertible",
     "couple": {
       "one": "Ammu",
       "two": "Unni"

@@ -4,6 +4,13 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 root.classList.add('js');
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
+/* ---------- which car ----------
+   w: width on the map, up: how far its top sits above its place on the road, glass: bottom of the windscreen */
+const AUTO = C.car === 'auto', CAR = AUTO ? { pic: 'auto', dash: 'dash', w: 112, up: 112, glass: 288 } : { pic: 'car', dash: 'car-dash', w: 122, up: 79, glass: 326 };
+$('#stage').classList.add(AUTO ? 'is-auto' : 'is-car');
+$('#af').src = `assets/${CAR.pic}-front.webp`; $('#at').src = `assets/${CAR.pic}-turn.webp`;
+for (const k of ['top', 'mid', 'bot']) $(`.frame .${k}`).src = `assets/${CAR.dash}-${k}.webp`;
+
 /* ---------- fill in the words ---------- */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), ONE = C.couple.one, TWO = C.couple.two;
 document.querySelectorAll('[data-t]').forEach(e => e.textContent = e.dataset.t.split('.').reduce((o, k) => o?.[k], C) ?? '');
@@ -71,8 +78,8 @@ $('#gate').innerHTML = g + post(128) + post(272) + post(14) + post(386);
 /* ---------- sound: only ever after a tap ---------- */
 let ac; const audio = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch { ac = null; } return ac; };
 function tone(f, t, len, vol, type = 'square') { const o = ac.createOscillator(), g = ac.createGain(), l = ac.createBiquadFilter(); o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * .86, t + len); l.type = 'lowpass'; l.frequency.value = 1500; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(l).connect(g).connect(ac.destination); o.start(t); o.stop(t + len); }
-const paam = () => { if (!audio()) return; const t = ac.currentTime; [0, .2].forEach(k => { tone(330, t + k, .17, .09); tone(415, t + k, .17, .07); }); };
-const putput = () => { if (!audio()) return; for (let i = 0; i < 26; i++) tone(62 + Math.random() * 10, ac.currentTime + .1 + i * .1, .08, .12, 'sawtooth'); };
+const paam = () => { if (!audio()) return; const t = ac.currentTime; if (AUTO) [0, .2].forEach(k => { tone(330, t + k, .17, .09); tone(415, t + k, .17, .07); }); else [[0, .16], [.24, .42]].forEach(([k, n]) => { tone(294, t + k, n, .09); tone(370, t + k, n, .07); }); };
+const putput = () => { if (!audio()) return; if (AUTO) for (let i = 0; i < 26; i++) tone(62 + Math.random() * 10, ac.currentTime + .1 + i * .1, .08, .12, 'sawtooth'); else for (let i = 0; i < 44; i++) tone(48 + Math.random() * 5, ac.currentTime + .1 + i * .055, .09, i < 8 ? .14 : .07, 'sawtooth'); };
 
 /* ---------- music: starts with the key, once the engine has caught ---------- */
 const song = $('#song'), mb = $('#music'); let wantSong = false;
@@ -94,7 +101,7 @@ function drive() {
   y = calm ? want : Math.abs(dy) < .15 ? want : y + dy * .16;
   const i = Math.round(y), x = xs[i], slope = (xs[Math.min(3690 + S, i + 34)] - xs[Math.max(0, i - 6)]) / 40;
   lean += (Math.max(-7, Math.min(7, slope * -5)) - lean) * .2;
-  auto.style.transform = `translate3d(${(x - 56) * u}px,${(y - 112) * u}px,0) rotate(${lean.toFixed(2)}deg)`;
+  auto.style.transform = `translate3d(${(x - CAR.w / 2) * u}px,${(y - CAR.up) * u}px,0) rotate(${lean.toFixed(2)}deg)`;
   const turned = auto.classList.contains('turn'), t = Math.abs(slope) > (turned ? .2 : .34);
   auto.classList.toggle('turn', t); if (t) auto.classList.toggle('right', slope > 0);
   auto.classList.toggle('parked', y > 3570 + S);
@@ -111,7 +118,7 @@ const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 function plant() {
   W = cock.clientWidth; H = cock.clientHeight; const dpr = Math.min(2, devicePixelRatio || 1), k = W / 400;
   fc.width = W * dpr; fc.height = H * dpr; fx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  glassB = H - 288 * k; F = []; seed = 11; const st = 31 * k, pick = [0, 1, 2, 3, 4, 5, 0, 7, 1, 6, 4, 3, 8, 5, 0, 2, 6];
+  glassB = H - CAR.glass * k; F = []; seed = 11; const st = 31 * k, pick = [0, 1, 2, 3, 4, 5, 0, 7, 1, 6, 4, 3, 8, 5, 0, 2, 6];
   for (let yy = -10 * k; yy < glassB + 30 * k; yy += st) for (let xx = 0; xx < W + st; xx += st)
     F.push({ x: xx + (rnd() - .5) * st * .95, y: yy + (rnd() - .5) * st * .95, r: rnd() * 6.3, s: (40 + rnd() * 24) * k, i: pick[Math.floor(rnd() * pick.length)], t: rnd(), vx: 0, vy: 0, vr: 0, f: 0 });
   F.sort((a, b) => b.t - a.t); paint();

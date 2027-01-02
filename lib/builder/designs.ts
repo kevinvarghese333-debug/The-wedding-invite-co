@@ -69,6 +69,8 @@ export type Design = {
   events?: string;
   /** settings couples shouldn't see or change */
   hide?: string[];
+  /** settings picked from a short list, by path: each has a picture in the design's own folder */
+  choices?: Record<string, { value: string; label: string; image: string }[]>;
   /** a short note shown at the top of the editor */
   tip?: string;
 };
@@ -639,7 +641,13 @@ export const DESIGNS: Design[] = [
       music: "music",
       song: { id: "lanterns", title: "Lanterns", by: "Music box and strings", src: "/builder/music/lanterns.mp3" },
       hide: ["rsvp.whatsapp"],
-      tip: "Each function gets its own road sign, and the road grows longer when you add more. Fill in the day on a sign only when that function is on a different date. The goat, the uncle, the aunties and the photographer each have a line under Roadside: make them sound like your own family, or leave one empty to keep them quiet.",
+      choices: {
+        car: [
+          { value: "convertible", label: "Convertible", image: "assets/car-turn.webp" },
+          { value: "auto", label: "Auto-rickshaw", image: "assets/auto-turn.webp" },
+        ],
+      },
+      tip: "Pick your car first: the dashboard, the horn and the drive all change with it. Each function gets its own road sign, and the road grows longer when you add more. Fill in the day on a sign only when that function is on a different date. The goat, the uncle, the aunties and the photographer each have a line under Roadside: make them sound like your own family, or leave one empty to keep them quiet.",
     },
     weddingDrive
   ),

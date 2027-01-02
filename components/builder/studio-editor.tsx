@@ -479,6 +479,27 @@ function Field({ path, k, value, sample, set, library, siteId, design }: { path:
   ) : null;
   const v = value === null || value === undefined ? "" : value;
 
+  const choices = design.choices?.[path];
+  if (choices)
+    return (
+      <fieldset className="grid gap-1.5">
+        <legend className="mb-1.5 text-[13px] font-medium">{label}</legend>
+        <div className="grid grid-cols-2 gap-2">
+          {choices.map((c) => (
+            <label
+              key={c.value}
+              className="hover:bg-accent/60 has-checked:border-primary has-checked:bg-accent has-checked:ring-primary has-focus-visible:outline-ring grid cursor-pointer justify-items-center gap-2 rounded-xl border p-3 text-center text-[13px] font-medium has-checked:ring-1 has-focus-visible:outline-2 has-focus-visible:outline-offset-2"
+            >
+              <input type="radio" name={id} value={c.value} checked={v === c.value} onChange={() => set(path, c.value)} className="sr-only" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={designBase(design.id) + c.image} alt="" className="h-20 w-full object-contain" />
+              {c.label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    );
+
   if (kind === "bool")
     return (
       <div className="flex items-center justify-between gap-3">

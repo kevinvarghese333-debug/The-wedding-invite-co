@@ -1,4 +1,5 @@
 window.INVITE = {
+  "car": "convertible",
   "couple": {
     "one": "Ammu",
     "two": "Unni"

@@ -106,6 +106,10 @@ export function cleanConfig(design: Design, input: unknown): Config {
     const v = getPath(design.sample, h);
     if (v !== undefined) out = setPath(out, h, v);
   }
+  for (const [path, list] of Object.entries(design.choices || {})) {
+    const v = getPath(design.sample, path);
+    if (v !== undefined && !list.some((c) => c.value === getPath(out, path))) out = setPath(out, path, v);
+  }
   return out;
 }
 
