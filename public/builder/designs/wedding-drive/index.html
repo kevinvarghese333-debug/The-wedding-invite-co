@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We're getting married. Get in the auto.</title>
+<meta name="claude:search" content="Playful illustrated wedding invitation you drive yourself. Turn the key of a flower-covered Kerala auto-rickshaw, watch the wipers clear the petals, then scroll to drive the couple past houseboats, elephants with the date and countdown, a stubborn goat, event signs, venue and dress code to an RSVP by a lotus pond.">
+<meta name="description" content="A wedding invitation you drive yourself.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Ammu &amp; Unni are getting married">
+<meta property="og:description" content="Turn the key and drive them to the wedding.">
+<meta property="og:image" content="https://theweddinginviteco.xyz/ammu-unni/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6c21c">
+<link rel="preload" as="image" href="assets/dash-bot.webp">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<main class="stage" id="stage">
+
+  <section class="hero" aria-label="Invitation">
+    <p class="mono" lang="ml" data-t="opening.above"></p>
+    <h1><span data-t="couple.one" data-fit></span><small>and</small><span data-t="couple.two" data-fit></span></h1>
+    <p class="tag" data-t="opening.line"></p>
+    <img class="skyline" src="assets/skyline.webp" alt="A Kerala village with tiled roofs and coconut palms">
+  </section>
+
+  <section class="map" id="map" aria-label="The road to the wedding">
+    <svg id="road" viewBox="0 0 400 4450" aria-hidden="true">
+      <defs>
+        <pattern id="pr" width="180" height="180" patternUnits="userSpaceOnUse"><image href="assets/t-road.webp" width="180" height="180"/></pattern>
+        <pattern id="pw" width="240" height="240" patternUnits="userSpaceOnUse"><image href="assets/t-water.webp" width="240" height="240"/></pattern>
+        <pattern id="pg" width="240" height="240" patternUnits="userSpaceOnUse"><image href="assets/t-grass.webp" width="240" height="240"/></pattern>
+      </defs>
+      <!-- backwater -->
+      <path d="M0 442Q60 428 120 440T240 436T400 444V872Q330 884 260 872T120 878T0 870Z" fill="url(#pw)"/>
+      <path d="M0 442Q60 428 120 440T240 436T400 444M400 872Q330 884 260 872T120 878T0 870" fill="none" stroke="#f7edcf" stroke-width="7"/>
+      <path d="M0 438Q60 424 120 436T240 432T400 440M400 876Q330 888 260 876T120 882T0 874" fill="none" stroke="#5a4433" stroke-width="1.2" opacity=".6"/>
+      <!-- garden -->
+      <path class="end" d="M0 3658H400V4450H0Z" fill="url(#pg)"/>
+      <!-- road: outline, kerb, bricks -->
+      <g fill="none" stroke-linejoin="round" id="roads">
+        <path class="r" stroke="#4b3427" stroke-width="150"/>
+        <path class="r" stroke="#fbf1d8" stroke-width="147"/>
+        <path class="r" stroke="#8a6a50" stroke-width="131"/>
+        <path class="r" stroke="url(#pr)" stroke-width="129"/>
+      </g>
+      <!-- forecourt at the gate -->
+      <g class="end"><path d="M0 3566Q131 3566 131 3486H269Q269 3566 400 3566V3660H0Z" fill="url(#pr)"/><path d="M0 3566Q131 3566 131 3486M269 3486Q269 3566 400 3566" fill="none" stroke="#4b3427" stroke-width="10"/><path d="M0 3566Q131 3566 131 3486M269 3486Q269 3566 400 3566" fill="none" stroke="#fbf1d8" stroke-width="7.5"/></g>
+      <!-- bridge -->
+      <rect x="112" y="446" width="176" height="424" fill="url(#pr)"/><g id="bridge"></g>
+      <!-- gate -->
+      <g class="end"><g id="gate" transform="translate(0 550)"></g></g>
+    </svg>
+
+    <div id="props"></div>
+
+    <p class="onroad" data-t="invite" style="--x:200;--y:500"></p>
+
+    <div class="banner" style="--x:200;--y:838">
+      <img src="assets/elephants.webp" alt="Two small elephants holding up a cloth banner">
+      <div class="banner__in">
+        <p class="day" id="day"></p>
+        <p class="date"><b id="dnum"></b><span id="dmon"></span></p>
+        <p class="count" id="count" role="timer"></p>
+      </div>
+    </div>
+
+    <button class="goat" id="goat" type="button" style="--x:200;--y:1196" aria-label="A goat is blocking the road. Tap to move it.">
+      <span class="bubble" id="goatsay"></span><img src="assets/goat.webp" alt="">
+    </button>
+
+    <div id="signs"></div>
+
+    <div class="place" style="--x:290;--y:2345;--wd:208">
+      <img src="assets/venue.webp" alt="A traditional Kerala house decorated with marigolds">
+      <h2 data-t="venue.name"></h2>
+      <p data-t="venue.place"></p>
+      <a id="maplink" target="_blank" rel="noopener">Open the map</a>
+    </div>
+
+    <div class="place" style="--x:110;--y:2915;--wd:196">
+      <div class="shop"><img src="assets/shop.webp" alt="A textile shop with wedding clothes in the window"><span class="board">Dress code</span></div>
+      <h2 data-t="dress.title"></h2>
+      <p data-t="dress.note"></p>
+    </div>
+
+    <form class="rsvp" id="rsvp" style="--x:200;--y:3690" novalidate>
+      <div id="ask">
+        <h2 data-t="rsvp.title"></h2>
+        <label for="name">Your name</label>
+        <input id="name" name="name" autocomplete="name" maxlength="60" required>
+        <p class="seats"><span id="sl">How many?</span><button type="button" id="less" aria-label="One fewer">−</button><output id="seats" aria-labelledby="sl">1</output><button type="button" id="plus" aria-label="One more">+</button></p>
+        <p class="err" id="err" role="alert"></p>
+        <div class="btns">
+          <button class="yes" type="submit">Yes, save me a seat</button>
+          <button class="no" id="no" type="button">I can't</button>
+        </div>
+      </div>
+      <div id="done" hidden tabindex="-1"><h2 id="dh"></h2><p id="dp"></p><a id="wa" target="_blank" rel="noopener" hidden>Send on WhatsApp</a></div>
+    </form>
+
+    <img class="pond" src="assets/pond.webp" alt="A lotus pond with two ducks wearing marigold garlands" style="--x:200;--y:4042">
+    <p class="bye" style="--x:200;--y:4390" data-t="closing"></p>
+    <p class="made" style="--x:200;--y:4424">Made by The Wedding Invite Co.</p>
+
+    <button class="auto" id="auto" type="button" aria-label="Honk the horn">
+      <span class="auto__in"><img id="af" src="assets/auto-front.webp" alt=""><img id="at" src="assets/auto-turn.webp" alt=""></span>
+      <span class="toot" id="toot" aria-hidden="true">PAAM!</span>
+    </button>
+  </section>
+
+  <canvas id="petals" aria-hidden="true"></canvas>
+  <button class="music" id="music" type="button" aria-label="Pause music" hidden><i></i><i></i><i></i></button>
+  <audio id="song" loop preload="none"></audio>
+
+  <section class="cockpit" id="cockpit" aria-label="Start the auto">
+    <canvas id="flowers" aria-hidden="true"></canvas>
+    <i class="wiper l"></i><i class="wiper r"></i>
+    <div class="frame" aria-hidden="true"><img src="assets/dash-top.webp" alt=""><img class="mid" src="assets/dash-mid.webp" alt=""><img class="bot" src="assets/dash-bot.webp" alt=""></div>
+    <button class="key" id="key" type="button" aria-label="Turn the key to open the invitation"><img src="assets/key.webp" alt=""><span>Turn<br>me</span></button>
+  </section>
+</main>
+<noscript><style>body.locked{overflow:auto}.cockpit{display:none}</style><p style="padding:2rem">Please turn on JavaScript to open this invitation.</p></noscript>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

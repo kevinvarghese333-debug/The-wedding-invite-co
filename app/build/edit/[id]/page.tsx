@@ -67,7 +67,7 @@ export default async function EditPage({ params, searchParams }: { params: Promi
   const price = money(siteDue(site, { cur }).prices.base, cur, await getLang());
   const design = findDesign(site.template);
   if (design)
-    return <StudioEditor site={editorSite} design={design} initial={studioConfig(site) ?? design.sample} html={designHtml(design.id)} library={design.song ? [design.song, ...library()] : library()} price={price} />;
+    return <StudioEditor site={editorSite} design={design} initial={studioConfig(site) ?? design.sample} html={designHtml(design.id)} library={design.song ? [design.song, ...library().filter((x) => x.src !== design.song?.src)] : library()} price={price} />;
   // New simple designs start with six questions; "All settings" (?all=1) is the full editor.
   if (site.guide && !site.paid_at && !all)
     return (

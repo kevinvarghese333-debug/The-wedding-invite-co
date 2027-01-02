@@ -37,6 +37,7 @@ import templeBell from "@/lib/builder/designs/temple-bell.json";
 import blueEnvelope from "@/lib/builder/designs/blue-envelope.json";
 import parentsStory from "@/lib/builder/designs/parents-story.json";
 import thousandLamps from "@/lib/builder/designs/thousand-lamps.json";
+import weddingDrive from "@/lib/builder/designs/wedding-drive.json";
 
 export type Json = string | number | boolean | null | Json[] | { [k: string]: Json };
 export type Config = { [k: string]: Json };
@@ -623,6 +624,24 @@ export const DESIGNS: Design[] = [
       tip: "Your names, date and place update throughout. Two to six story photos hang in the courtyard, and upright ones (3:4) fit the brass frames best. Dress colours are written as colour codes with commas between them. The feast serves up to eleven dishes in the order you list them.",
     },
     thousandLamps
+  ),
+  D(
+    {
+      id: "wedding-drive",
+      name: "The Wedding Drive",
+      blurb: "Petals cover the windscreen. Your guest turns the key, the wipers clear the view, and they drive you down a painted Kerala road, over the backwater, past two little elephants holding your date and a goat that won't move until you honk.",
+      tags: ["Kerala", "Playful", "Illustrated", "Any faith"],
+      one: "couple.one",
+      two: "couple.two",
+      date: "date",
+      place: "venue.place",
+      endpoint: "rsvp.endpoint",
+      music: "music",
+      song: { id: "lanterns", title: "Lanterns", by: "Music box and strings", src: "/builder/music/lanterns.mp3" },
+      hide: ["rsvp.whatsapp"],
+      tip: "Each function gets its own road sign, and the road grows longer when you add more. Fill in the day on a sign only when that function is on a different date. The goat, the uncle, the aunties and the photographer each have a line under Roadside: make them sound like your own family, or leave one empty to keep them quiet.",
+    },
+    weddingDrive
   ),
 ];
 
